@@ -30,8 +30,11 @@ import { DIRECTIONS, PPU } from '../constants.js';
  * shoulders lowered, a kneel the legs folded): the same outlines, ramps and light as every villager.
  */
 
-/** The festival pose columns 6–14, in column order. */
-export const FESTIVAL_POSE_NAMES = Object.freeze(['cower', 'cheer0', 'cheer1', 'dance0', 'dance1', 'dance2', 'dance3', 'kneel', 'bow']);
+/** The festival pose columns 6–20, in column order (including Anatolian dergâh poses). */
+export const FESTIVAL_POSE_NAMES = Object.freeze([
+  'cower', 'cheer0', 'cheer1', 'dance0', 'dance1', 'dance2', 'dance3', 'kneel', 'bow',
+  'niyaz', 'kneel_sit', 'meditate', 'tesbih_kiss', 'sit_alert', 'hand_raise',
+]);
 
 const FW = 32;
 const FH = 32;
@@ -47,6 +50,8 @@ const combatCol = (name) => PLAIN + COMBAT_POSE_NAMES.indexOf(name);
  * shoulders lowered by n px (and `fwd` px forward in a side view).
  * @typedef {{ src: string, dy?: number, flip?: boolean, fold?: number, lower?: number, fwd?: number }} PoseRecipe
  */
+
+const DERGAH_POSE_SET = new Set(['niyaz', 'kneel_sit', 'meditate', 'tesbih_kiss', 'sit_alert', 'hand_raise']);
 
 /** @type {Record<string, { front: PoseRecipe, side: PoseRecipe }>} */
 const RECIPES = {
@@ -68,6 +73,12 @@ const FESTIVAL_ANIMS = {
   cower: { frames: ['cower'], fps: 1 },
   kneel: { frames: ['kneel'], fps: 1 },
   bow: { frames: ['bow'], fps: 1 },
+  niyaz: { frames: ['niyaz'], fps: 1 },
+  kneel_sit: { frames: ['kneel_sit'], fps: 1 },
+  meditate: { frames: ['meditate'], fps: 1 },
+  tesbih_kiss: { frames: ['tesbih_kiss'], fps: 1 },
+  sit_alert: { frames: ['sit_alert'], fps: 1 },
+  hand_raise: { frames: ['hand_raise'], fps: 1 },
 };
 
 /**
@@ -99,12 +110,17 @@ export function createFestivalSheet(spec = {}) {
   DIRECTIONS.forEach((dir, row) => {
     const side = dir === 'left' || dir === 'right';
     FESTIVAL_POSE_NAMES.forEach((name, i) => {
+      const dx = (PLAIN + i) * FW;
+      const dy = row * FH;
+      if (DERGAH_POSE_SET.has(name)) {
+        const poseCanvas = _painterKit.drawDergahPose(spec, name, dir);
+        g.drawImage(poseCanvas, dx, dy);
+        return;
+      }
       const r = RECIPES[name][side ? 'side' : 'front'];
       const sc = r.src === 'idle0' ? 0 : combatCol(r.src);
       const sx = sc * FW;
       const sy = row * FH;
-      const dx = (PLAIN + i) * FW;
-      const dy = row * FH;
       /** draw rows [y0, y1) of the source frame at (ox, oy) in the target frame */
       const rows = (y0, y1, ox, oy) => {
         if (y1 <= y0) return;

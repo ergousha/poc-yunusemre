@@ -524,7 +524,7 @@ export async function loadContentTables(lang, o = {}) {
     for (const t of tables) n += sizeOf(t);
     return { lang, tables: tables.map((t) => t.id), strings: n, warnings, chain: tables };
   };
-  if (typeof lang !== 'string' || !LANG_CODE.test(lang) || lang === 'en') return done([]);
+  if (typeof lang !== 'string' || !LANG_CODE.test(lang) || lang === 'en' || lang === 'tr') return done([]);
   const base = o.base ?? `${baseUrl()}i18n/`;
   const fetchFn = o.fetch ?? (typeof fetch === 'function' ? fetch : null);
   /** @type {(path: string) => Promise<unknown>} the parsed JSON of `path`, or null */

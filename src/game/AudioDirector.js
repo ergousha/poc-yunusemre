@@ -70,13 +70,14 @@ export class AudioDirector {
   /**
    * @param {{ audio: AudioSystem, lighting: LightingSystem, weather: Weather, tileMap: TileMap,
    *           fires?: {x:number, z:number}[], falls?: {x:number, z:number}[], blazes?: Blaze[],
-   *           npcs?: CrowdMember[], focus?: {x:number, y:number, z:number}|null, env?: (() => any)|null }} ctx
+   *           npcs?: CrowdMember[], focus?: {x:number, y:number, z:number}|null, env?: (() => any)|null,
+   *           storyFlag?: ((name: string) => number)|null }} ctx
    *   fires: campfire positions; falls: foot of every roaring waterfall (both may be empty);
    *   blazes: the big fires (World's list, `blazeOf`), npcs: the villagers, focus: the camera's
    *   focus point (live; the listener when absent) — the last three for the crowd / blaze layers;
    *   env: the level's environment as it stands (Game `envNow`; absent: none of Evermere's)
    */
-  constructor({ audio, lighting, weather, tileMap, fires = [], falls = [], blazes = [], npcs = [], focus = null, env = null }) {
+  constructor({ audio, lighting, weather, tileMap, fires = [], falls = [], blazes = [], npcs = [], focus = null, env = null, storyFlag = null }) {
     this.audio = audio;
     this.lighting = lighting;
     this.weather = weather;
@@ -87,6 +88,10 @@ export class AudioDirector {
     this.focus = focus;
     /** @type {(() => any)|null} the environment as it stands (Evermere's `frost` and `season`) */
     this.env = env;
+    /** @type {((name: string) => number)|null} optional story flag reader for reactive ambience */
+    this.storyFlag = storyFlag;
+    this._lastHush = false;
+    this._lastDoorClosed = false;
     this.enabled = false;
     this._timer = 0;
     // water sample points: the centre of every water tile (river, pool, pond, stream), packed
@@ -94,7 +99,7 @@ export class AudioDirector {
     const pts = [];
     tileMap.forEachTile((i, j, t) => { if (t.water) pts.push(i + 0.5, j + 0.5); });
     this.waterXZ = Float32Array.from(pts);
-    this.levels = { wind: 0, birds: 0, crickets: 0, fire: 0, water: 0, crowd: 0, blaze: 0 };
+    this.levels = { wind: 0, birds: 0, crickets: 0, fire: 0, water: 0, crowd: 0, blaze: 0, wind_muffled: 0, zikir: 0 };
     /**
      * 0..1: how much a fight is going on (COMBAT.md §12.2). Birds are scaled by (1 − 0.8·i) so
      * they fall silent while the player is engaged; combat sets 1 while engaged and eases it back
@@ -144,6 +149,26 @@ export class AudioDirector {
     // (The Bells of Evermere: its pack directs the frozen year once it is here)
     const env = this.env?.();
     if (env?.frost || env?.season) this.audio.evPack?.direct(this, listener, L);
+    // Interior and Anatolian Dergâh acoustic atmosphere
+    if (env?.interior) {
+      L.birds = 0;
+      L.crickets = 0;
+      if (env?.dergah) {
+        const doorClosed = (this.storyFlag?.('dergah_door_closed') ?? 0) > 0;
+        const hushed = (this.storyFlag?.('dergah_hush') ?? 0) > 0;
+        L.wind = 0;
+        L.wind_muffled = doorClosed ? 0.34 : 0.64;
+        L.zikir = hushed ? 0 : 0.8;
+        L.fire = Math.max(L.fire, 0.44);
+      } else {
+        L.wind *= 0.35;
+        L.wind_muffled = 0;
+        L.zikir = 0;
+      }
+    } else {
+      L.wind_muffled = 0;
+      L.zikir = 0;
+    }
     return L;
   }
 
@@ -179,6 +204,18 @@ export class AudioDirector {
 
   update(dt, listener) {
     if (!this.enabled) return;
+    const env = this.env?.();
+    if (env?.dergah && this.storyFlag) {
+      const hushed = this.storyFlag('dergah_hush') > 0;
+      const doorClosed = this.storyFlag('dergah_door_closed') > 0;
+      if (hushed !== this._lastHush || doorClosed !== this._lastDoorClosed) {
+        this._lastHush = hushed;
+        this._lastDoorClosed = doorClosed;
+        this._timer = 0.25;
+        this.audio.setAmbience(this.compute(listener), { fade: hushed ? 0.05 : 0.55 });
+        return;
+      }
+    }
     this._timer -= dt;
     if (this._timer > 0) return;
     this._timer = 0.25;

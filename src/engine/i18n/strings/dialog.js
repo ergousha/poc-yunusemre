@@ -41,5 +41,13 @@ const table = {
     end: '结束',
     'prompt.talk': '交谈',
   },
+  tr: {
+    window: 'Diyalog',
+    choices: 'Seçenekler',
+    portrait: '{name} portresi',
+    next: 'Devam',
+    end: 'Son',
+    'prompt.talk': 'Konuş',
+  },
 };
 export default table;

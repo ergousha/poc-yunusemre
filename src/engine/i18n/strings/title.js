@@ -71,5 +71,20 @@ const table = {
     langSwitch: '切换',
     langBack: '返回',
   },
+  tr: {
+    name: 'Luminati',
+    pressAnyKey: 'Başlamak için bir tuşa bas',
+    credit: 'Luminati 2.5D Piksel Sanat Motoru · three.js',
+    chooseLevel: 'Bölüm seç',
+    travelTo: '{label} konumuna git',
+    prevLevel: 'Önceki bölüm',
+    nextLevel: 'Sonraki bölüm',
+    choose: 'Seç',
+    start: 'Başla',
+    menu: 'Başlangıç menüsü',
+    language: 'Dil',
+    langSwitch: 'Değiştir',
+    langBack: 'Geri',
+  },
 };
 export default table;

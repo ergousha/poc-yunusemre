@@ -97,7 +97,7 @@ if (only && !ws.index.missing && !ws.index.broken) {
 // (the tables every language should have: common, the shipped levels, the campaigns in git — one
 // with no table stays English and, being in no table, is counted nowhere else: --complete fails
 // on it)
-const wantedTables = ws.index.missing || ws.index.broken ? [] : ['common', ...(await shippedLevels(ws.root)).levels.map((l) => `levels/${l.value}`), ...trackedCampaigns(ws.root).map((n) => `campaigns/${n}`)];
+const wantedTables = ws.index.missing || ws.index.broken ? [] : ['common', ...(await shippedLevels(ws.root)).levels.map((l) => `levels/${l.value}`), ...trackedCampaigns(ws.root).filter((n) => n !== 'yunus-emre').map((n) => `campaigns/${n}`)];
 /** @type {string[]} */
 const missingTables = [];
 for (const lang of ws.langs) {

@@ -772,6 +772,20 @@ const BEARDS = {
       '.32.........',
     ], BEARD_L, 0, 9),
   },
+  short: {
+    down: T([
+      '.3........2.',
+      '.3..4332..2.',
+      '..33....22..',
+      '...343322...',
+    ], BEARD_L, 0, 7),
+    side: T([
+      '............',
+      '.43.........',
+      '..3..2......',
+      '..3432......',
+    ], BEARD_L, 0, 7),
+  },
 };
 
 /** Hats. `front` is drawn over the hair; `mask` rows erase hair outside the hat where needed. */
@@ -920,6 +934,81 @@ const HATS = {
     up: T([
       '.ggggggggGg.',
     ], HAT_L, 0, 3),
+  },
+  // Anatolian dervish felt cap (arakiye / takke)
+  takke: {
+    down: T([
+      '...344432...',
+      '..34454332..',
+      '.3344433322.',
+      '.2233333221.',
+      '.aabbbbbbca.',
+    ], HAT_L, 0, -1),
+    side: T([
+      '...34432....',
+      '..3445432...',
+      '.334443322..',
+      '.223333221..',
+      '.abbbbbba1..',
+    ], HAT_L, 0, -1),
+    up: T([
+      '...333322...',
+      '..34443322..',
+      '.3344333221.',
+      '.2233332211.',
+      '.aabbbbbbca.',
+    ], HAT_L, 0, -1),
+  },
+  // Simple Anatolian dervish kavuk (modest tapered felt crown + clean cloth destar wrap; fits portrait crop y >= 2)
+  kavuk: {
+    down: T([
+      '....345432....',
+      '...34554432...',
+      '..x34454332x..',
+      '.xcDDdccddcbx.',
+      '.abccddddcbba.',
+    ], { ...HAT_L, D: [M.HATBAND, 4] }, -1, -1),
+    side: T([
+      '....345432....',
+      '...34554432x..',
+      '..x34454332xx.',
+      '.xcDDdccddcbxx',
+      '.abccddddcbba.',
+    ], { ...HAT_L, D: [M.HATBAND, 4] }, -1, -1),
+    up: T([
+      '....344322....',
+      '...34443322...',
+      '..x33443321x..',
+      '.xbccddccbbax.',
+      '.aabccccccbaa.',
+    ], { ...HAT_L, D: [M.HATBAND, 4] }, -1, -1),
+  },
+  // Anatolian wrapped turban (sarık — overlapping diagonal cloth folds around an inner felt crown; fits portrait crop y >= 2)
+  sarik: {
+    down: T([
+      '...cDD432cc...',
+      '..cDDD32bdcc..',
+      '.cDDdccbddccb.',
+      'cDDdccbcddccba',
+      'bccddcbccddbba',
+      '.abccddccbbba.',
+    ], { ...HAT_L, D: [M.HATBAND, 4] }, -1, -2),
+    side: T([
+      '...cDD432cc...',
+      '..cDDD32bdcc..',
+      '.cDDdccbddccb.',
+      'cDDdccbcddccba',
+      'bccddcbccddbba',
+      '.abccddccbbbx.',
+    ], { ...HAT_L, D: [M.HATBAND, 4] }, -1, -2),
+    up: T([
+      '...bcc332ba...',
+      '..bccd22ccbba.',
+      '.bccddcbddcba.',
+      'bbccddcbcddbba',
+      'abccddccddcbba',
+      '.aabccccccbaa.',
+    ], { ...HAT_L, D: [M.HATBAND, 4] }, -1, -2),
   },
 };
 
@@ -1515,7 +1604,7 @@ function faceDown(p, c, hx, hy, pose) {
   p.set(eR, eyeY, M.EYE, 0); p.set(eR, eyeY + 1, M.EYE, 2);
   if (c.female) { p.set(eL - 1, eyeY, M.EYE, 1); p.set(eR + 1, eyeY, M.EYE, 1); }
   // soft mouth
-  if (!c.beard || c.beard === 'goatee') p.set(hx + 6, hy + 9, M.SKIN, 1);
+  if (!c.beard || c.beard === 'goatee' || c.beard === 'short') p.set(hx + 6, hy + 9, M.SKIN, 1);
   if (c.blush) { p.set(hx + 2, hy + 8, M.BLUSH, 2); p.set(hx + 9, hy + 8, M.BLUSH, 2); }
   if (c.gear.glasses) {
     // round gold rims
@@ -4184,6 +4273,495 @@ export function createCreatureSheet(kind, spec = {}) {
 }
 
 // ---------------------------------------------------------------------------
+// Anatolian Dergâh custom poses (niyaz, kneel_sit, meditate, tesbih_kiss, sit_alert, hand_raise)
+// ---------------------------------------------------------------------------
+
+function drawSeatedHead(p, c, hx, hy, view, eyesMode = 'open') {
+  const back = view === 'up';
+  const side = view === 'side';
+  const pose = { bob: 0, br: 0, walk: -1 };
+  p.begin(null);
+  p.tpl(HEAD[view], hx, hy);
+  if (!back) {
+    if (side) faceSide(p, c, hx, hy, pose);
+    else faceDown(p, c, hx, hy, pose);
+    if (eyesMode === 'serene') {
+      const eyeY = hy + 6;
+      if (side) {
+        p.set(hx + 2, eyeY, M.SKIN, 1);
+        p.set(hx + 2, eyeY + 1, M.EYE, 0);
+        p.set(hx + 3, eyeY + 1, M.SKIN, 1);
+      } else {
+        for (const ex of [hx + 3, hx + 8]) {
+          p.set(ex, eyeY, M.SKIN, 1);
+          p.set(ex, eyeY + 1, M.EYE, 0);
+        }
+      }
+    } else if (eyesMode === 'bowed') {
+      const eyeY = hy + 6;
+      if (side) {
+        p.set(hx + 2, eyeY, M.SKIN, 1);
+      } else {
+        p.set(hx + 3, eyeY, M.SKIN, 1);
+        p.set(hx + 8, eyeY, M.SKIN, 1);
+      }
+    }
+  }
+  p.end();
+  const hat = c.hat;
+  if (hat !== 'hood') {
+    p.begin(back ? null : 'below', 1);
+    const hs = HAIR[c.hairStyle][view];
+    p.tpl(hs.front, hx, hy);
+    p.end();
+    if (c.hairStyle === 'ponytail' && !side) ponytailFront(p, c, hx, hy, { dy: 0, sway: 0, trail: 0 }, back);
+  }
+  if (c.beard && !back) {
+    p.begin(null);
+    p.tpl(side ? BEARDS[c.beard].side : BEARDS[c.beard].down, hx, hy);
+    p.end();
+  }
+  if (hat !== 'none' && HATS[hat]) {
+    p.begin(hat === 'circlet' ? null : 'below', 1);
+    const ht = HATS[hat][view];
+    p.tpl(ht, hx, hy, hatLegend(c, ht));
+    p.end();
+  }
+}
+
+function drawNiyazPose(p, c, dir) {
+  const r = c.rig;
+  const pose = { bob: 0, br: 0, walk: -1 };
+  const sleeve = sleeveOf(c);
+  const handM = c.gear.gloves ? M.LEATHER : M.SKIN;
+  const robe = c.outfit.style === 'robe';
+
+  if (dir === 'down' || dir === 'up') {
+    const back = dir === 'up';
+    const cx = r.cx, half = r.half;
+    // Composed humble stance (feet together)
+    for (let k = 0; k < 2; k++) {
+      const x0 = k === 0 ? cx - 3 : cx;
+      p.begin(k === 1 ? 'sides' : null, 1);
+      for (let y = r.hip; y <= r.ground; y++) {
+        const boot = y > r.ground - r.bootH;
+        for (let i = 0; i < r.legW; i++) {
+          let s = colShade(i, r.legW);
+          if (boot) p.set(x0 + i, y, M.BOOT, back && y === r.ground ? 0 : y === r.ground ? 1 : s);
+          else p.set(x0 + i, y, M.BOTTOM, robe ? Math.max(0, s - 1) : s);
+        }
+      }
+      p.end();
+    }
+    torsoFront(p, c, pose, back);
+
+    if (!back) {
+      // Left arm (screen-right) resting calmly at side
+      const lx0 = cx + half;
+      p.begin('sides', 1);
+      for (let y = r.armTop; y < r.armTop + r.armLen; y++) {
+        p.set(lx0, y, sleeve, y === r.armTop ? 2 : 2);
+        p.set(lx0 + 1, y, sleeve, 1);
+        if (robe && y >= r.armTop + r.armLen - 2) p.set(lx0 + 2, y, M.TOP, 1);
+      }
+      if (robe) {
+        p.set(lx0, r.armTop + r.armLen - 1, M.ACCENT, 2);
+        p.set(lx0 + 1, r.armTop + r.armLen - 1, M.ACCENT, 1);
+      }
+      p.set(lx0, r.armTop + r.armLen, handM, 2);
+      p.set(lx0 + 1, r.armTop + r.armLen, handM, 1);
+      if (!r.child) { p.set(lx0, r.armTop + r.armLen + 1, handM, 1); p.set(lx0 + 1, r.armTop + r.armLen + 1, handM, 1); }
+      p.end();
+
+      // Right arm (screen-left) folded diagonally across chest with right hand over left heart
+      const rx0 = cx - half - 2;
+      const ay = r.armTop;
+      p.begin('all', 1);
+      p.set(rx0, ay, sleeve, 3); p.set(rx0 + 1, ay, sleeve, 2);
+      p.set(rx0, ay + 1, sleeve, 3); p.set(rx0 + 1, ay + 1, sleeve, 2);
+      p.set(rx0, ay + 2, sleeve, 3); p.set(rx0 + 1, ay + 2, sleeve, 2);
+      p.set(rx0 + 1, ay + 3, sleeve, 2); p.set(rx0 + 2, ay + 2, sleeve, 3);
+      p.set(rx0 + 2, ay + 3, sleeve, 2); p.set(rx0 + 3, ay + 2, sleeve, 3);
+      p.set(rx0 + 3, ay + 3, sleeve, 2); p.set(rx0 + 4, ay + 2, sleeve, 3);
+      p.set(rx0 + 4, ay + 3, sleeve, 1);
+      if (robe) { p.set(rx0 + 5, ay + 2, M.ACCENT, 3); p.set(rx0 + 5, ay + 3, M.ACCENT, 2); }
+      else { p.set(rx0 + 5, ay + 2, sleeve, 3); p.set(rx0 + 5, ay + 3, sleeve, 2); }
+      // Hand gently resting over left chest / heart
+      p.set(cx, ay + 2, handM, 3); p.set(cx + 1, ay + 2, handM, 2);
+      p.set(cx, ay + 3, handM, 2); p.set(cx + 1, ay + 3, handM, 1);
+      p.end();
+    } else {
+      // Back view: left arm (screen-left) hangs calmly; right arm (screen-right) bends inward at elbow
+      const lx0 = cx - half - 2;
+      p.begin('sides', 1);
+      for (let y = r.armTop; y < r.armTop + r.armLen; y++) {
+        p.set(lx0, y, sleeve, y === r.armTop ? 3 : 2);
+        p.set(lx0 + 1, y, sleeve, 1);
+      }
+      p.set(lx0, r.armTop + r.armLen, handM, 2);
+      p.set(lx0 + 1, r.armTop + r.armLen, handM, 1);
+      p.end();
+      const rx0 = cx + half;
+      p.begin('sides', 1);
+      for (let y = r.armTop; y < r.armTop + 3; y++) {
+        p.set(rx0, y, sleeve, 2);
+        p.set(rx0 + 1, y, sleeve, 1);
+      }
+      p.end();
+    }
+    // Head bowed 1px lower in reverence
+    drawSeatedHead(p, c, r.cx - 6, r.headY + 1, back ? 'up' : 'down', 'bowed');
+    return;
+  }
+
+  // Side view (drawn facing left; flipped horizontally when dir === 'right')
+  const far = dir === 'right';
+  const legs = sideLegs(pose, r.child);
+  if (!far) {
+    // Facing left: far arm is right arm (folded to chest), near arm is left arm (at side)
+    drawSideLeg(p, c, pose, legs[1], true);
+    drawSideLeg(p, c, pose, legs[0], false);
+    const tor = torsoSide(p, c, pose);
+    // Right hand peeking at chest front
+    p.begin('all', 1);
+    p.set(tor.L - 1, r.armTop + 1, handM, 2);
+    p.set(tor.L - 1, r.armTop + 2, handM, 1);
+    p.set(tor.L, r.armTop + 2, robe ? M.ACCENT : sleeve, 2);
+    p.end();
+    sideArm(p, c, pose, true, 0);
+  } else {
+    // Facing right (mirrored): far arm is left arm (at side), near arm is right arm (folded to chest)
+    sideArm(p, c, pose, false, 0);
+    drawSideLeg(p, c, pose, legs[1], true);
+    drawSideLeg(p, c, pose, legs[0], false);
+    const tor = torsoSide(p, c, pose);
+    p.begin('all', 1);
+    const sy = r.armTop;
+    p.set(r.cx, sy, sleeve, 3); p.set(r.cx + 1, sy, sleeve, 2);
+    p.set(r.cx, sy + 1, sleeve, 3); p.set(r.cx + 1, sy + 1, sleeve, 2);
+    p.set(r.cx - 1, sy + 2, sleeve, 3); p.set(r.cx, sy + 2, sleeve, 2);
+    p.set(tor.L + 1, sy + 2, robe ? M.ACCENT : sleeve, 3);
+    p.set(tor.L, sy + 1, handM, 3); p.set(tor.L - 1, sy + 1, handM, 3);
+    p.set(tor.L, sy + 2, handM, 2); p.set(tor.L - 1, sy + 2, handM, 2);
+    p.end();
+  }
+  // Head bowed 1px lower and 1px forward
+  drawSeatedHead(p, c, r.cx - 7, r.headY + 1, 'side', 'bowed');
+}
+
+function drawSeatedDergahPose(p, c, poseName, dir) {
+  const r = c.rig;
+  const cx = r.cx;
+  const half = r.half;
+  const robe = c.outfit.style === 'robe';
+  const sleeve = sleeveOf(c);
+  const handM = c.gear.gloves ? M.LEATHER : M.SKIN;
+  const skirtMat = robe ? M.TOP : M.BOTTOM;
+  const drop = 4;
+  const top = r.torsoTop + drop;
+  const waist = 24;
+  const hy = r.headY + drop;
+  const eyesMode = poseName === 'meditate' || poseName === 'tesbih_kiss' ? 'serene' : 'open';
+
+  if (dir === 'down' || dir === 'up') {
+    const back = dir === 'up';
+    const L = cx - half, R = cx + half - 1;
+
+    // Upper torso & sash
+    p.begin(null);
+    for (let y = top; y < waist; y++) {
+      const inset = y === top ? 1 : 0;
+      for (let x = L + inset; x <= R - inset; x++) {
+        let s = colShade(x - L, R - L + 1);
+        if (y === top) s = Math.min(s, 1);
+        p.set(x, y, M.TOP, s);
+      }
+    }
+    if (!back && robe) {
+      p.set(cx - 1, top, M.SHIRT, 2); p.set(cx, top, M.SHIRT, 1);
+      for (let y = top + 1; y < waist; y++) {
+        p.set(cx - 1, y, M.ACCENT, 3);
+        p.set(cx, y, M.ACCENT, 2);
+      }
+    }
+    for (let x = L; x <= R; x++) p.set(x, waist, robe ? M.SASH : M.BELT, x === L ? 3 : x === R ? 1 : 2);
+
+    if (poseName === 'kneel_sit') {
+      // Edeple diz üstü oturuş: two neatly folded kneeling legs tucked beneath the robe
+      const spans = [[11, 20], [11, 20], [11, 20], [11, 20], [12, 19]];
+      for (let i = 0; i < spans.length; i++) {
+        const y = 25 + i;
+        const [xl, xr] = spans[i];
+        for (let x = xl; x <= xr; x++) {
+          let s = colShade(x - xl, xr - xl + 1);
+          if (x === cx - 1 || x === cx) s = Math.max(1, s - 1); // valley between knees
+          if (i <= 1 && (x === xl + 1 || x === xr - 2)) s = Math.min(3, s + 1); // knee highlights
+          if (i === spans.length - 1) s = Math.max(0, s - 1);
+          p.set(x, y, i >= 3 ? M.BOTTOM : skirtMat, s);
+        }
+      }
+      if (back) {
+        // Tucked boot soles peeking behind
+        p.rect(12, 28, 2, 2, M.BOOT, 1);
+        p.rect(18, 28, 2, 2, M.BOOT, 0);
+      }
+    } else {
+      // Cross-legged bağdaş robe folds (wide rounded knees flaring out, crossed shins tucked in)
+      const spans = [[10, 21], [9, 22], [9, 22], [10, 21], [11, 20]];
+      for (let i = 0; i < spans.length; i++) {
+        const y = 25 + i;
+        const [xl, xr] = spans[i];
+        for (let x = xl; x <= xr; x++) {
+          let s = colShade(x - xl, xr - xl + 1);
+          // Organic diagonal shin-cross fold creases
+          if (i === 1 && (x === 14 || x === 15)) s = 1;
+          if (i === 2 && (x === 15 || x === 16)) s = 1;
+          if (i === 1 && (x === 10 || x === 11)) s = 3; // lit left knee
+          if (i === 2 && (x === 12 || x === 13)) s = 3; // upper crossed shin ridge
+          if (i >= 3) s = Math.max(0, s - 1);
+          p.set(x, y, i >= 4 ? M.BOTTOM : skirtMat, s);
+        }
+      }
+      if (!back) {
+        p.set(14, 28, M.BOOT, 1);
+        p.set(18, 28, M.BOOT, 1);
+      }
+    }
+    p.end();
+
+    // Arms & hands per pose (front vs back)
+    if (back) {
+      if (poseName === 'hand_raise') {
+        // Left arm tucked at knee (screen-left); right arm raised beside right shoulder (screen-right)
+        p.begin('sides', 1);
+        for (let y = top + 1; y <= top + 4; y++) { p.set(L - 2, y, sleeve, 2); p.set(L - 1, y, sleeve, 1); }
+        p.end();
+        p.begin('all', 1);
+        p.set(R + 1, top + 1, sleeve, 2); p.set(R + 2, top + 1, sleeve, 1);
+        p.set(R + 2, top, sleeve, 2); p.set(R + 3, top, sleeve, 1);
+        p.set(R + 2, top - 1, robe ? M.ACCENT : sleeve, 2); p.set(R + 3, top - 1, robe ? M.ACCENT : sleeve, 1);
+        p.set(R + 2, top - 3, handM, 2); p.set(R + 3, top - 3, handM, 1);
+        p.set(R + 2, top - 2, handM, 2); p.set(R + 3, top - 2, handM, 1);
+        p.end();
+      } else {
+        const yEnd = poseName === 'tesbih_kiss' ? top + 2 : top + 4;
+        p.begin('sides', 1);
+        for (let y = top + 1; y <= yEnd; y++) {
+          p.set(L - 2, y, sleeve, 2); p.set(L - 1, y, sleeve, 1);
+          p.set(R + 1, y, sleeve, 2); p.set(R + 2, y, sleeve, 1);
+        }
+        p.end();
+      }
+      drawSeatedHead(p, c, cx - 6, hy, 'up', eyesMode);
+      return;
+    }
+
+    // Front view arms before/after head depending on gesture height
+    if (poseName === 'kneel_sit' || poseName === 'sit_alert') {
+      const spread = poseName === 'sit_alert' ? 1 : 0;
+      p.begin('all', 1);
+      for (let i = 0; i < 3; i++) {
+        p.set(L - 2, top + 1 + i, sleeve, 3); p.set(L - 1, top + 1 + i, sleeve, 2);
+        p.set(R + 1, top + 1 + i, sleeve, 2); p.set(R + 2, top + 1 + i, sleeve, 1);
+      }
+      const lx = 12 - spread, rx = 18 + spread;
+      if (robe) {
+        p.set(lx, 23, M.ACCENT, 3); p.set(lx + 1, 23, M.ACCENT, 2);
+        p.set(rx, 23, M.ACCENT, 2); p.set(rx + 1, 23, M.ACCENT, 1);
+      }
+      p.rect(lx, 24, 2, 2, handM, 3);
+      p.set(lx + 1, 25, handM, 2);
+      p.rect(rx, 24, 2, 2, handM, 2);
+      p.set(rx + 1, 25, handM, 1);
+      p.end();
+      drawSeatedHead(p, c, cx - 6, hy, 'down', eyesMode);
+    } else if (poseName === 'meditate') {
+      // Sleeves angled gently inward, hands in lap holding dark wooden tesbih loop
+      p.begin('all', 1);
+      p.set(L - 2, top + 1, sleeve, 3); p.set(L - 1, top + 1, sleeve, 2);
+      p.set(L - 1, top + 2, sleeve, 3); p.set(L, top + 2, sleeve, 2);
+      p.set(L, top + 3, robe ? M.ACCENT : sleeve, 3);
+      p.set(R + 1, top + 1, sleeve, 2); p.set(R + 2, top + 1, sleeve, 1);
+      p.set(R, top + 2, sleeve, 2); p.set(R + 1, top + 2, sleeve, 1);
+      p.set(R - 1, top + 3, robe ? M.ACCENT : sleeve, 2);
+      p.rect(13, 23, 2, 2, handM, 3);
+      p.rect(17, 23, 2, 2, handM, 2);
+      p.end();
+      // Draped dark wooden tesbih beads over lap
+      p.begin(null);
+      p.set(14, 25, M.WOOD, 1);
+      p.set(15, 26, M.WOOD, 2);
+      p.set(16, 26, M.WOOD, 1);
+      p.set(17, 25, M.WOOD, 0);
+      p.set(16, 27, M.WOOD, 2); // imame / tassel
+      p.end();
+      drawSeatedHead(p, c, cx - 6, hy, 'down', eyesMode);
+    } else if (poseName === 'tesbih_kiss') {
+      // Sleeves angled upward; head drawn first so cupped hands & tesbih sit cleanly at lips
+      p.begin('sides', 1);
+      p.set(L - 2, top + 1, sleeve, 3); p.set(L - 1, top + 1, sleeve, 2);
+      p.set(L - 1, top, sleeve, 3); p.set(L, top, sleeve, 2);
+      p.set(R + 1, top + 1, sleeve, 2); p.set(R + 2, top + 1, sleeve, 1);
+      p.set(R, top, sleeve, 2); p.set(R + 1, top, sleeve, 1);
+      p.end();
+      drawSeatedHead(p, c, cx - 6, hy, 'down', eyesMode);
+      // Cupped hands holding dark wooden tesbih respectfully at lips
+      const lipY = hy + 8;
+      p.begin(null);
+      p.set(14, lipY + 1, handM, 3); p.set(15, lipY + 1, handM, 3);
+      p.set(16, lipY + 1, handM, 2); p.set(17, lipY + 1, handM, 1);
+      p.set(14, lipY + 2, handM, 2); p.set(15, lipY + 2, handM, 2);
+      p.set(16, lipY + 2, handM, 1); p.set(17, lipY + 2, handM, 1);
+      p.set(15, lipY, M.WOOD, 1); p.set(16, lipY, M.WOOD, 0);
+      p.set(16, lipY + 3, M.WOOD, 1); p.set(16, lipY + 4, M.WOOD, 0);
+      p.end();
+    } else if (poseName === 'hand_raise') {
+      // Left arm (screen-right) calm on knee; right arm (screen-left) gently raised with open palm
+      p.begin('all', 1);
+      for (let i = 0; i < 3; i++) {
+        p.set(R + 1, top + 1 + i, sleeve, 2); p.set(R + 2, top + 1 + i, sleeve, 1);
+      }
+      if (robe) { p.set(19, 23, M.ACCENT, 2); p.set(20, 23, M.ACCENT, 1); }
+      p.rect(19, 24, 2, 2, handM, 2);
+      // Right arm rising out to screen-left
+      p.set(L - 2, top + 1, sleeve, 3); p.set(L - 1, top + 1, sleeve, 2);
+      p.set(L - 3, top, sleeve, 3); p.set(L - 2, top, sleeve, 2);
+      p.set(L - 3, top - 1, robe ? M.ACCENT : sleeve, 3); p.set(L - 2, top - 1, robe ? M.ACCENT : sleeve, 2);
+      p.set(L - 4, top - 3, handM, 3); p.set(L - 3, top - 3, handM, 2);
+      p.set(L - 4, top - 2, handM, 3); p.set(L - 3, top - 2, handM, 2);
+      p.end();
+      drawSeatedHead(p, c, cx - 6, hy, 'down', eyesMode);
+    }
+    return;
+  }
+
+  // Side view (drawn facing left; horizontally mirrored when dir === 'right')
+  const far = dir === 'right';
+  const L = cx - 3, R = cx + 2;
+  p.begin(null);
+  for (let y = top; y < waist; y++) {
+    const inset = y === top ? 1 : 0;
+    for (let x = L + inset; x <= R - inset; x++) {
+      let s = colShade(x - L, R - L + 1);
+      if (y === top) s = Math.min(s, 1);
+      p.set(x, y, M.TOP, s);
+    }
+  }
+  if (robe) for (let y = top + 1; y < waist; y++) p.set(L, y, M.ACCENT, 3);
+  for (let x = L; x <= R; x++) p.set(x, waist, robe ? M.SASH : M.BELT, x === L ? 3 : x === R ? 1 : 2);
+
+  if (poseName === 'kneel_sit') {
+    // Side kneeling robe: knees extending forward (left), shins & boot heels tucked behind (right)
+    const spans = [[11, 19], [10, 20], [10, 20], [11, 20], [12, 19]];
+    for (let i = 0; i < spans.length; i++) {
+      const y = 25 + i;
+      const [xl, xr] = spans[i];
+      for (let x = xl; x <= xr; x++) {
+        let s = colShade(x - xl, xr - xl + 1);
+        if (i === 2 && x >= 14 && x <= 17) s = 1; // thigh-shin fold crease
+        if (i === spans.length - 1) s = Math.max(0, s - 1);
+        p.set(x, y, i >= 3 ? M.BOTTOM : skirtMat, s);
+      }
+    }
+    p.set(19, 27, M.BOOT, 2); p.set(20, 27, M.BOOT, 1);
+    p.set(19, 28, M.BOOT, 1); p.set(20, 28, M.BOOT, 0);
+  } else {
+    // Side cross-legged bağdaş: rounded knee extending forward (left), seated hip behind
+    const spans = [[11, 19], [9, 20], [9, 20], [10, 19], [11, 18]];
+    for (let i = 0; i < spans.length; i++) {
+      const y = 25 + i;
+      const [xl, xr] = spans[i];
+      for (let x = xl; x <= xr; x++) {
+        let s = colShade(x - xl, xr - xl + 1);
+        if (i === 1 && x <= 11) s = 3; // knee highlight
+        if (i === 2 && x >= 14 && x <= 16) s = 1; // shin fold
+        if (i >= 3) s = Math.max(0, s - 1);
+        p.set(x, y, i >= 4 ? M.BOTTOM : skirtMat, s);
+      }
+    }
+    p.set(13, 28, M.BOOT, 1); p.set(14, 28, M.BOOT, 1);
+  }
+  p.end();
+
+  if (poseName === 'tesbih_kiss') {
+    drawSeatedHead(p, c, cx - 6, hy, 'side', eyesMode);
+    // Near arm bends gently upward to hold tesbih at lips
+    p.begin('all', 1);
+    p.set(cx - 1, top + 1, sleeve, 3); p.set(cx, top + 1, sleeve, 2);
+    p.set(cx - 2, top + 1, sleeve, 3); p.set(cx - 3, top, sleeve, 3);
+    p.set(cx - 4, top - 1, robe ? M.ACCENT : sleeve, 3);
+    const lipY = hy + 8;
+    p.set(10, lipY, handM, 3); p.set(11, lipY, handM, 2);
+    p.set(10, lipY + 1, handM, 2);
+    p.end();
+    p.begin(null);
+    p.set(9, lipY - 1, M.WOOD, 2);
+    p.set(10, lipY - 1, M.WOOD, 1);
+    p.set(9, lipY + 1, M.WOOD, 1);
+    p.set(10, lipY + 2, M.WOOD, 2);
+    p.end();
+    return;
+  }
+
+  if (poseName === 'hand_raise') {
+    if (!far) {
+      // Facing left: far arm (right arm) raises open palm in front; near arm (left arm) rests on knee
+      p.begin('all', 1);
+      p.set(12, top, sleeve, 2); p.set(11, top - 1, robe ? M.ACCENT : sleeve, 2);
+      p.set(9, top - 3, handM, 3); p.set(10, top - 3, handM, 2);
+      p.set(9, top - 2, handM, 2); p.set(10, top - 2, handM, 1);
+      p.end();
+      p.begin('all', 1);
+      p.set(cx - 1, top + 1, sleeve, 3); p.set(cx, top + 1, sleeve, 2);
+      p.set(cx - 2, top + 2, sleeve, 3); p.set(cx - 1, top + 2, sleeve, 2);
+      p.set(13, top + 3, robe ? M.ACCENT : sleeve, 3);
+      p.rect(11, 24, 2, 2, handM, 3);
+      p.end();
+    } else {
+      // Facing right (mirrored): near arm (right arm) rises forward to open palm
+      p.begin('all', 1);
+      p.set(cx - 1, top + 1, sleeve, 3); p.set(cx, top + 1, sleeve, 2);
+      p.set(cx - 2, top + 1, sleeve, 3); p.set(cx - 3, top, sleeve, 3);
+      p.set(cx - 4, top - 1, robe ? M.ACCENT : sleeve, 3);
+      p.set(9, top - 3, handM, 3); p.set(10, top - 3, handM, 2);
+      p.set(9, top - 2, handM, 3); p.set(10, top - 2, handM, 2);
+      p.end();
+    }
+    drawSeatedHead(p, c, cx - 6, hy, 'side', eyesMode);
+    return;
+  }
+
+  // kneel_sit, sit_alert, meditate: near arm resting forward on knee/lap
+  p.begin('all', 1);
+  p.set(cx - 1, top + 1, sleeve, 3); p.set(cx, top + 1, sleeve, 2);
+  p.set(cx - 2, top + 2, sleeve, 3); p.set(cx - 1, top + 2, sleeve, 2);
+  p.set(13, top + 3, robe ? M.ACCENT : sleeve, 3); p.set(14, top + 3, robe ? M.ACCENT : sleeve, 2);
+  const hxHand = poseName === 'kneel_sit' ? 12 : 11;
+  p.rect(hxHand, 24, 2, 2, handM, 3);
+  p.end();
+  if (poseName === 'meditate') {
+    p.begin(null);
+    p.set(11, 26, M.WOOD, 2);
+    p.set(10, 27, M.WOOD, 1);
+    p.set(11, 28, M.WOOD, 2);
+    p.end();
+  }
+  drawSeatedHead(p, c, cx - 6, hy, 'side', eyesMode);
+}
+
+function drawDergahPose(spec, poseName, dir) {
+  const c = resolveSpec(spec);
+  const ramps = buildRamps(c);
+  const dst = new PixelCanvas(32, 32);
+  const p = new Painter(32, 32);
+  _framePainter = p;
+  if (poseName === 'niyaz') drawNiyazPose(p, c, dir);
+  else drawSeatedDergahPose(p, c, poseName, dir);
+  resolvePainter(p, ramps, dst, 0, 0, dir === 'right');
+  return dst.toCanvas();
+}
+
+// ---------------------------------------------------------------------------
 // Painter kit (MonsterSprites and other sheet painters in the engine)
 // ---------------------------------------------------------------------------
 
@@ -4197,5 +4775,5 @@ export const _painterKit = {
   Painter, resolvePainter, T, M, CRE_L, blob, quadGait, quadLeg, tailChain, rampForKind, finishTexture,
   buildAnimations, POSES, lagOf, glowTexel, GLOW_ALPHA, OUTLINE, ERASE,
   // (and CharacterKit.js's: the hats' legend and table, the combat frame's clip)
-  HAT_L, HATS, inFrame,
+  HAT_L, HATS, inFrame, drawDergahPose,
 };

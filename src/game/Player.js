@@ -136,12 +136,12 @@ export class Player {
   /**
    * @param {{ tileMap: TileMap, rig: CameraRig, particles: Particles, audio: AudioSystem,
    *           spawn: {x:number, z:number, facing?:string}, combat?: boolean, look?: PlayerLook|null,
-   *           festival?: boolean, kit?: CampaignPlayer['kit'] }} ctx
+   *           festival?: boolean, kit?: CampaignPlayer['kit'], noRun?: boolean, walkSpeed?: number|null }} ctx
    *   look: the player's look (a campaign's `player`, docs/contracts/DRAGON_CAMPAIGN.md §5.1); null
    *   or absent: the traveler, as before; kit: the player's combat kit (a campaign's `player.kit`),
    *   which picks the weapon on combat levels (`playerSpec`)
    */
-  constructor({ tileMap, rig, particles, audio, spawn, combat = false, look = null, festival = false, kit = 'traveler' }) {
+  constructor({ tileMap, rig, particles, audio, spawn, combat = false, look = null, festival = false, kit = 'traveler', noRun = false, walkSpeed = null }) {
     this.tileMap = tileMap;
     this.rig = rig;
     this.particles = particles;
@@ -179,6 +179,10 @@ export class Player {
     this.scripted = null;
     /** Walk / run speed multiplier (1 on peaceful levels). */
     this.speedMul = 1;
+    /** Disable sprinting (used inside modest interiors like the dergâh). */
+    this.noRun = !!noRun;
+    /** Optional custom walk speed (u/s); null uses WALK_SPEED. */
+    this.walkSpeed = Number.isFinite(walkSpeed) && walkSpeed > 0 ? walkSpeed : null;
     this._move = { x: 0, z: 0 };
     this._dir = new THREE.Vector3();
     this._stepToggle = false;
@@ -192,8 +196,14 @@ export class Player {
       if (frame !== 0 && frame !== 2) return; // contact frames
       this._stepToggle = !this._stepToggle;
       const ground = this._groundKind();
-      const pitch = ground === 'wood' ? 1.25 : ground === 'stone' ? 1.1 : ground === 'sand' ? 0.85 : 1;
-      this.audio?.playSfx('step', { volume: running ? 0.55 : 0.4, pitch: pitch * (this._stepToggle ? 1 : 0.94) });
+      if (ground === 'carpet') {
+        this.audio?.playSfx('stepKilim', { volume: 0.42, pitch: this._stepToggle ? 1 : 0.95 });
+      } else if (ground === 'leaves') {
+        this.audio?.playSfx('stepLeaves', { volume: running ? 0.52 : 0.36, pitch: this._stepToggle ? 1 : 0.93 });
+      } else {
+        const pitch = ground === 'wood' ? 1.25 : ground === 'stone' ? 1.1 : ground === 'sand' ? 0.85 : 1;
+        this.audio?.playSfx('step', { volume: running ? 0.55 : 0.4, pitch: pitch * (this._stepToggle ? 1 : 0.94) });
+      }
       if (running) this.particles.burst('footstep', this.position, 4);
     };
     this.sprite.play('idle');
@@ -293,11 +303,18 @@ export class Player {
   _groundKind() {
     const tm = this.tileMap;
     const p = this.position;
-    // (a walk surface is a wooden deck — unless it says it is stone: a marble viaduct's, `ground`)
-    for (const r of tm.walkSurfaces) if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) return /** @type {{ ground?: string }} */ (r).ground === 'stone' ? 'stone' : 'wood';
+    // (a walk surface is a wooden deck — unless it says 'stone' or 'carpet')
+    for (const r of tm.walkSurfaces) {
+      if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) {
+        const g = /** @type {{ ground?: string }} */ (r).ground;
+        if (g === 'carpet') return 'carpet';
+        return g === 'stone' ? 'stone' : 'wood';
+      }
+    }
     const t = tm.tileAt(Math.floor(p.x), Math.floor(p.z));
     if (!t) return 'grass';
     const top = t.type.top;
+    if (top === 'fallen_leaves' || top === 'autumn_grass') return 'leaves';
     if (top === 'cobblestone' || top === 'stone_tiles' || top === 'moss_stone') return 'stone';
     // (the sky city's marble floors: docs/contracts/SKY_CITY.md §4.5)
     if (top === 'sky_paving' || top === 'sky_plaza' || top === 'sky_inlay') return 'stone';
@@ -406,9 +423,10 @@ export class Player {
       d.normalize();
       // a lock-on strafe (faceOverride) always walks: it plays the walk cycle (§6.9), and running
       // speed under a walk cycle slid the feet
-      if (face) run = false;
+      if (face || this.noRun) run = false;
       this.running = run;
-      const speed = (run ? RUN_SPEED : WALK_SPEED) * mag * this.speedMul;
+      const baseWalk = this.walkSpeed ?? WALK_SPEED;
+      const speed = (run ? RUN_SPEED : baseWalk) * mag * this.speedMul;
       const out = tm.move(p, d.x * speed * dt, d.z * speed * dt, RADIUS, 0.55, this._move);
       const moved = Math.hypot(out.x - p.x, out.z - p.z);
       p.x = out.x;

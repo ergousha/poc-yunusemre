@@ -69,7 +69,7 @@ import {
  * @type {Readonly<Record<string, readonly [readonly string[], string]>>}
  */
 export const SPEC_NAMES = Object.freeze({
-  hat: [['none', 'hood', 'wide', 'cap', 'helmet', 'circlet', 'crown', 'greathelm'], 'no hat'],
+  hat: [['none', 'hood', 'wide', 'cap', 'helmet', 'circlet', 'takke', 'kavuk', 'sarik', 'crown', 'greathelm'], 'no hat'],
   hairStyle: [['short', 'spiky', 'long', 'ponytail', 'bun', 'bald'], 'the short cut'],
   weapon: [['none', 'sword', 'staff', 'bow', 'lute', 'spear', 'cane', 'holystaff', 'icestaff', 'greatshield', 'hammer'], 'no weapon'],
   build: [['normal', 'stout', 'elder', 'child'], 'the normal build'],

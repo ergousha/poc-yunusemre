@@ -128,7 +128,7 @@ export function speakerTitle(npc) {
 }
 
 /** The title screen's language row (PIXEL_UI.md §8.1): each language in its own script. */
-const LANGUAGE_LABELS = Object.freeze({ en: 'EN', ja: '日本語', zh: '中文' });
+const LANGUAGE_LABELS = Object.freeze({ en: 'EN', ja: '日本語', zh: '中文', tr: 'TR' });
 
 const INTERACT_RANGE = 1.6;
 /** An interactable's `lookSpan` (a door's leaf) counts when the player faces it within 60°. */
@@ -590,7 +590,7 @@ export class Game {
    * Build everything (async; reports progress for the loading indicator).
    * @param {(fraction:number, label:string) => void} [onProgress]
    */
-  async init(onProgress = () => {}) {
+  async init(onProgress = () => { }) {
     const t0 = performance.now();
     // a right click opens no browser menu anywhere in the game (the loading screen, the title, the
     // world, the UI) — a text field (the debug panel's) keeps its own; combat levels also read the
@@ -674,13 +674,29 @@ export class Game {
     // (folded without its tab until enterGameplay opens the legend — or, on a campaign that opens
     // with a cutscene, the tab: no tab flashing up for the moment before the legend comes)
     ui.hud.showHelp(false, { tab: false });
-    ui.prompt.keyHint = 'Space';
-    ui.dialog.speed = 55;
-    ui.dialog.onSound = (name) => this.audio.playSfx(name, { volume: 0.7 });
+    this._syncDergahBindings();
+    const isDergahUi = () => !!(this.envNow?.dergah || this.campaign?.campaign?.name?.startsWith('Yunus Can'));
+    const uiSfx = (name, vol) => {
+      if (isDergahUi()) {
+        const mapped = name === 'open' ? 'neyOpen'
+          : name === 'close' || name === 'cancel' ? 'neyClose'
+            : name === 'confirm' ? 'neyNext'
+              : name === 'blip' ? 'neyBlip' : name;
+        this.audio.playSfx(mapped, { volume: vol });
+      } else {
+        this.audio.playSfx(name, { volume: vol });
+      }
+    };
+    ui.dialog.onSound = (name) => uiSfx(name, 0.72);
     let blip = 0;
     ui.dialog.onChar = (ch) => {
       if (ch === ' ' || (blip++ & 1)) return;
-      this.audio.playSfx('blip', { volume: 0.22, pitch: 0.94 + Math.random() * 0.12 });
+      if (isDergahUi()) {
+        if ((blip & 3) !== 1) return;
+        this.audio.playSfx('neyBlip', { volume: 0.45, pitch: 0.96 + Math.random() * 0.08 });
+      } else {
+        this.audio.playSfx('blip', { volume: 0.22, pitch: 0.94 + Math.random() * 0.12 });
+      }
     };
     buildDebugControls(this);
 
@@ -842,6 +858,8 @@ export class Game {
         this.spriteManager.add(s);
       }
       this.player.arrive(spawn);
+      this.player.noRun = !!(this.env.noRun || this.env.walkOnly);
+      this.player.walkSpeed = Number.isFinite(this.env.walkSpeed) ? this.env.walkSpeed : null;
       this.lighting.followTarget(this.player.sprite);
       this._ensureStandingSpawn({ quiet: spawn !== this.level.spawn });
     } else {
@@ -861,7 +879,13 @@ export class Game {
       if (needsFestival(this.level, posed)) await loadFestival();
       // The Bells of Evermere's sprite parts (a chunk of their own) where a character here uses them
       await characterKitFor({ level: this.level, look: this.playerLook, combat: this.combatEnabled, kit: this.playerKit, records: this.party?.records });
-      this.player = new Player({ tileMap: this.tileMap, rig: this.rig, particles: this.particles, audio: this.audio, spawn, combat: this.combatEnabled, look: this.playerLook, kit: this.playerKit, festival: !this.combatEnabled && posed.has('player') });
+      this.player = new Player({
+        tileMap: this.tileMap, rig: this.rig, particles: this.particles, audio: this.audio, spawn,
+        combat: this.combatEnabled, look: this.playerLook, kit: this.playerKit,
+        festival: !this.combatEnabled && posed.has('player'),
+        noRun: !!(this.env.noRun || this.env.walkOnly),
+        walkSpeed: Number.isFinite(this.env.walkSpeed) ? this.env.walkSpeed : null,
+      });
       scene.add(this.player.sprite);
       this.spriteManager.add(this.player.sprite);
       this.lighting.followTarget(this.player.sprite);
@@ -892,7 +916,7 @@ export class Game {
         groups: this.level.objects.filter((o) => o.type === 'critters'),
       });
     }
-    this.npcById = new Map(this.npcs.map((n) => /** @type {[string, Npc]} */ ([n.id, n])));
+    this.npcById = new Map(this.npcs.map((n) => /** @type {[string, Npc]} */([n.id, n])));
     // chickens scatter from the player and from villagers who chase them
     this._threats = [this.player.position, ...this.npcs.filter((n) => n.behaviour === 'chase').map((n) => n.position)];
     this._npcCtx = { player: this.player.position, chickens: this.critters.chickens, game: this };
@@ -923,7 +947,7 @@ export class Game {
     this._actorEmissives = [];
     for (const s of actors) {
       // (character sprites are lit: MeshLambertMaterial)
-      this._actorEmissives.push(this.lighting.registerEmissive(/** @type {THREE.MeshLambertMaterial} */ (s.material), SPRITE_FILL));
+      this._actorEmissives.push(this.lighting.registerEmissive(/** @type {THREE.MeshLambertMaterial} */(s.material), SPRITE_FILL));
       if (kept) continue;
       // big / combat level: the sun-facing shadow quad (it draws nothing in the colour pass) only
       // takes a draw call in the shadow pass
@@ -945,10 +969,12 @@ export class Game {
       // (The Bells of Evermere: the frozen year's ambience and music read the environment as it
       // stands — EvermereAudio.js `direct`)
       env: () => this.envNow,
+      storyFlag: (name) => this.story?.state?.get(name) ?? 0,
     });
 
     // ---- HUD ----
     const ui = this.ui;
+    this._syncDergahBindings();
     ui.hud.setControls(this._controls());
     // combat: the combat legend (with the journal line when there is a story, the party's once
     // someone joined), vitals and skill slots
@@ -1120,7 +1146,7 @@ export class Game {
    *   set aside to attach again; keep: set the level left aside instead of releasing it
    * @returns {Promise<{ aside: KeptLevel|null }>} aside: the level left, set aside (`keep`)
    */
-  async swapLevel(level, { spawn = level.spawn, source = '', onProgress = () => {}, prepared = null, kept = null, keep = false } = {}) {
+  async swapLevel(level, { spawn = level.spawn, source = '', onProgress = () => { }, prepared = null, kept = null, keep = false } = {}) {
     const prevMode = this.mode;
     this.mode = 'travel';
     this.toggleMap(false);
@@ -1931,7 +1957,22 @@ export class Game {
     this.engine.input.addBindings({ journal: ['KeyB'] });
     const { storyUIClasses } = await import('./story/storyUI.js');
     this.ui.useStoryUI(storyUIClasses());
-    if (this.ui.journal) this.ui.journal.onSound = (name) => this.audio.playSfx(name, { volume: 0.5 });
+    if (this.ui.endCard) {
+      this.ui.endCard.onSound = (name) => {
+        if (this.envNow?.dergah) this.audio.playSfx(name === 'confirm' ? 'neyClose' : 'neyBlip', { volume: 0.6 });
+        else this.audio.playSfx(name, { volume: 0.6 });
+      };
+    }
+    if (this.ui.journal) {
+      this.ui.journal.onSound = (name) => {
+        if (this.envNow?.dergah) {
+          const mapped = name === 'open' ? 'neyOpen' : name === 'close' ? 'neyClose' : name === 'confirm' ? 'neyNext' : 'neyBlip';
+          this.audio.playSfx(mapped, { volume: 0.55 });
+        } else {
+          this.audio.playSfx(name, { volume: 0.5 });
+        }
+      };
+    }
   }
 
   /**
@@ -2013,7 +2054,14 @@ export class Game {
   _controls() {
     const party = this.party?.count ? [PARTY_CONTROL] : [];
     // (the keys a campaign turned off are left out: `controls`)
-    const rows = this._keysOn(CONTROLS);
+    let rows = this._keysOn(CONTROLS);
+    if (this.env?.dergah || this.env?.interactKey === 'E') {
+      rows = rows
+        .filter((r) => !(r.id === 'run' && (this.env?.noRun || this.env?.walkOnly)))
+        .map((r) => (r.id === 'talk' ? { ...r, keys: 'E/Space' }
+          : r.id === 'choose' ? { ...r, keys: 'E/F/Enter' }
+            : r.id === 'camera' ? { ...r, keys: 'Q/C' } : r));
+    }
     // (the journal's and the party's lines come after the world map's)
     const at = rows.findIndex((r) => r.id === 'map') + 1;
     if (this.story) return controlRows([...rows.slice(0, at), JOURNAL_CONTROL, ...party, ...rows.slice(at)]);
@@ -2029,6 +2077,27 @@ export class Game {
   _legendExtra() {
     const toggles = this._togglesSplit() ? this._keysOn(CONTROLS.filter((r) => ['time', 'weather', 'photo', 'music'].includes(r.id))) : [];
     return controlRows([...toggles, ...(this.story ? [JOURNAL_CONTROL] : []), ...(this.party?.count ? [PARTY_CONTROL] : [])]);
+  }
+
+  /** Sync `[E]` interaction prompt & Turkish-keyboard-friendly `Q/C` camera bindings for Dergâh levels. */
+  _syncDergahBindings() {
+    const useE = !!(this.env?.interactKey === 'E' || this.env?.dergah);
+    if (this.ui?.prompt) this.ui.prompt.keyHint = useE ? 'E' : 'Space';
+    const b = this.engine?.input?.bindings;
+    if (!b) return;
+    if (useE) {
+      if (!b.confirm.includes('KeyE')) b.confirm.push('KeyE');
+      if (!b.choose.includes('KeyE')) b.choose.push('KeyE');
+      b.camRight = b.camRight.filter((c) => c !== 'KeyE');
+      if (!b.camRight.includes('KeyC')) b.camRight.push('KeyC');
+      if (!b.camRight.includes('BracketRight')) b.camRight.push('BracketRight');
+    } else {
+      b.confirm = b.confirm.filter((c) => c !== 'KeyE');
+      b.choose = b.choose.filter((c) => c !== 'KeyE');
+      b.camRight = b.camRight.filter((c) => c !== 'KeyC' && c !== 'BracketRight');
+      if (!b.camRight.includes('KeyE')) b.camRight.push('KeyE');
+    }
+    if (this.ui?.dialog) this.ui.dialog.speed = 55;
   }
 
   /** Has a campaign turned T or R off (`controls`): the combat legend's toggles row is split? */

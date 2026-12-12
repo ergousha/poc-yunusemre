@@ -1,39 +1,150 @@
 {
   "format": "luminati-story",
   "version": 1,
-  "vars": {},
+  "vars": {
+    "toplam_odun": 0,
+    "duz_odun": 0,
+    "egri_odun": 0
+  },
   "items": {
-    "yol-feneri": {
-      "name": "Yol Feneri",
-      "text": "Gece yolunu aydinlatan kucuk bakir bir fener.",
-      "key": true
+    "urgan": {
+      "name": "Hasır Urgan",
+      "text": "Odunları sırtına bağlamak için sağlam, el örgü bir hasır ip.",
+      "key": true,
+      "textKeys": {
+        "text": "03D6C971543269BC294C6FFB40E33F6F"
+      }
+    },
+    "balta": {
+      "name": "Odun Baltası",
+      "text": "Dergâhın eski ama ağzı keskin baltası.",
+      "key": true,
+      "textKeys": {
+        "text": "D0F8EDB72DD35BD82F084E3CB751C715"
+      }
+    },
+    "odun": {
+      "name": "Odun",
+      "text": "Dergâhın ocağı için ormandan toplanan meşe odunu.",
+      "textKeys": {
+        "text": "B076DC1F81F48629D5C63EB358150A29"
+      }
     }
   },
   "quests": {
-    "ilk-adim": {
-      "title": "Ilk Adim",
-      "text": "Koy meydanindaki rehberle konus ve yolculuga hazirlan.",
+    "ocagin-niyeti": {
+      "title": "Dergâhın Ocağı",
+      "text": "Kapı yanından urganı ve baltayı al, yukarıki ormandan dergâh için odun topla.",
       "stages": [
         {
-          "id": "basladi",
-          "text": "Rehber sana bir Yol Feneri verdi. Level Editor uzerinden haritayi ve hikayeyi buyutebilirsin."
+          "id": "hazirlik",
+          "text": "Kapı yanından urganı al ve ormandan dergâh için odun topla."
+        },
+        {
+          "id": "orman",
+          "text": "Yukarıki sonbahar ormanından dergâhın ocağı için 5 yük odun topla."
+        },
+        {
+          "id": "donus",
+          "text": "Sırtındaki yük tamam. Dergâh avlusuna dön ve odunları odunluğa bırak."
         }
       ],
       "goals": [
         {
-          "text": "Yol Fenerini al",
-          "done": "item:yol-feneri >= 1"
+          "text": "Kapı yanından urganı al",
+          "done": "has_rope"
+        },
+        {
+          "text": "Kapı yanından baltayı al",
+          "done": "has_axe"
+        },
+        {
+          "text": "Ormandan odun topla (${toplam_odun} / 5)",
+          "done": "toplam_odun >= 5"
+        },
+        {
+          "text": "Odunları dergâh avlusuna bırak",
+          "done": "odunlar_birakildi"
         }
-      ]
+      ],
+      "textKeys": {
+        "text": "024B8282759BC276E7B1580E40AF4041",
+        "stages": {
+          "hazirlik": "8B3FCB9ED4078563948D00FEDFEBBE52",
+          "orman": "7B797EE9ED68A71B3F11A7E577BEBC57",
+          "donus": "56C10FE743BDE16BE36D78DA1E376D66"
+        },
+        "goals": [
+          "EB654176E22B64B733DFEE2EFCC0D1B8",
+          "EF111D659EFCBFFF060C9D3C01D9BF44",
+          "83F6C3407F3E93BAEF2752E38835E8F7",
+          "9517CC171B921EEB69C16F39E0EF9951"
+        ]
+      }
     }
   },
   "actors": {
-    "rehber": {
-      "name": "Rehber",
+    "yunus": {
+      "name": "Yunus Can",
+      "preset": "traveler",
+      "portraitColor": "#b79263",
+      "spec": {
+        "preset": "traveler",
+        "skin": "#dfb089",
+        "hair": "#583b26",
+        "hairStyle": "bald",
+        "beard": "short",
+        "beardColor": "#583b26",
+        "hat": "kavuk",
+        "hatColor": "#b59268",
+        "hatBand": "#ebe2cf",
+        "weapon": "none",
+        "cape": false,
+        "outfit": {
+          "style": "robe",
+          "top": "#8c6d4f",
+          "bottom": "#5a4431",
+          "accent": "#4a3525",
+          "shirt": "#cfc2ab"
+        },
+        "gear": {
+          "sash": "#4a3525",
+          "boots": "#3c2b1e",
+          "satchel": false
+        }
+      }
+    },
+    "taptuk": {
+      "name": "Taptuk Emre",
       "preset": "elder",
       "portraitColor": "#c9a45c",
-      "talk": "rehber"
+      "talk": "taptuk_konus",
+      "spec": {
+        "preset": "elder",
+        "build": "elder",
+        "skin": "#dcb18c",
+        "hair": "#e5e0d5",
+        "hairStyle": "bald",
+        "beard": "full",
+        "beardColor": "#ece7dd",
+        "hat": "sarik",
+        "hatColor": "#4a392c",
+        "hatBand": "#2e6b43",
+        "weapon": "none",
+        "cape": false,
+        "outfit": {
+          "style": "robe",
+          "top": "#443b33",
+          "bottom": "#2f2822",
+          "accent": "#c8b89a",
+          "shirt": "#e3dac8"
+        },
+        "gear": {
+          "sash": "#7c6a53",
+          "boots": "#2e241c",
+          "satchel": false
+        }
+      }
     }
-  },
-  "events": []
+  }
 }

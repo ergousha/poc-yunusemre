@@ -645,6 +645,49 @@ export class HUD {
   }
 
   /**
+   * Serene calligraphic/hat-inspired corner quest notification (used in the Anatolian Dergâh demo).
+   * @param {string} title
+   * @param {string} [detail]
+   * @param {number} [seconds]
+   */
+  showHatNotice(title, detail = '', seconds = 7.5) {
+    this._hatNotice?.remove();
+    const box = document.createElement('div');
+    box.className = 'lu-hat-notice';
+    const topRule = document.createElement('div');
+    topRule.className = 'lu-hat-notice__rule';
+    const h = document.createElement('div');
+    h.className = 'lu-hat-notice__title';
+    h.textContent = String(title ?? '');
+    box.append(topRule, h);
+    if (detail) {
+      const p = document.createElement('div');
+      p.className = 'lu-hat-notice__detail';
+      p.textContent = String(detail);
+      box.appendChild(p);
+    }
+    const botRule = document.createElement('div');
+    botRule.className = 'lu-hat-notice__rule lu-hat-notice__rule--bot';
+    box.appendChild(botRule);
+    this._parent.appendChild(box);
+    this._hatNotice = box;
+    void box.offsetWidth;
+    box.classList.add('is-on');
+    const t1 = setTimeout(() => {
+      this._timers.delete(t1);
+      box.classList.add('is-off');
+      const t2 = setTimeout(() => {
+        this._timers.delete(t2);
+        if (this._hatNotice === box) this._hatNotice = null;
+        box.remove();
+      }, 650);
+      this._timers.add(t2);
+    }, Math.max(2, seconds) * 1000);
+    this._timers.add(t1);
+    return box;
+  }
+
+  /**
    * Per-frame hook (reserved; the HUD is event driven). UI.update passes `dt`, unused so far.
    * @type {(dt?: number) => void}
    */
@@ -658,6 +701,7 @@ export class HUD {
     this._timers.clear();
     this._toastSpecs.clear();
     this._toasts.remove();
+    this._hatNotice?.remove();
     this.element.remove();
   }
 

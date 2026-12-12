@@ -147,7 +147,8 @@ async function boot() {
   // the language before anything renders, the core string tables (the loading screen's texts are
   // in them: t('game.…') works before the UI exists), and the fonts — Google first, else the dist/
   // copies — loading in parallel with the level (docs/specs/I18N.md §1, §5)
-  const lang = setLang(resolveLang());
+  const explicitLang = params.get('lang');
+  const lang = setLang(explicitLang ? resolveLang() : campaignName === 'yunus-emre' ? 'tr' : resolveLang());
   registerCoreStrings();
   const fonts = startFonts({ lang, px: artScale({ w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio || 1 }).px });
   exposeHook({ fonts: fonts.report });
@@ -255,7 +256,7 @@ async function boot() {
  * for it. English loads nothing (the Latin set holds every glyph).
  * @param {import('./engine/ui/FontLoader.js').FontLoader} fonts
  * @param {import('./engine/i18n/ContentText.js').ContentTable[]} chain
- * @param {'en'|'ja'|'zh'} lang
+ * @param {'en'|'ja'|'zh'|'tr'} lang
  */
 function prefetchGlyphs(fonts, chain, lang) {
   if (!isCJK(lang) || typeof fonts?.ensure !== 'function') return;

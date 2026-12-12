@@ -1042,6 +1042,82 @@ export const OBJECT_TYPES = {
       { key: 'minY', label: 'Only above height, world units (blank = any)', type: 'number', min: -40, max: 60, step: 0.1, nullable: true },
     ],
   },
+  // Anatolian Dergâh props (src/engine/world/DergahKit.js)
+  sheepskin: {
+    label: 'Sheepskin (Post)', category: 'Interior', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '◌', color: '#f3ede0', radius: 0.75, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: { width: 1.35, length: 1.65 } },
+    fields: [
+      ROT,
+      { key: 'opts.width', label: 'Width', type: 'number', min: 0.8, max: 2.6, step: 0.05 },
+      { key: 'opts.length', label: 'Length', type: 'number', min: 0.9, max: 3.0, step: 0.05 },
+    ],
+  },
+  rahle: {
+    label: 'Rahle', category: 'Interior', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '⋈', color: '#6b472b', radius: 0.3, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: { tasbih: false } },
+    fields: [
+      ROT,
+      { key: 'opts.tasbih', label: 'Tasbih on rahle', type: 'bool' },
+    ],
+  },
+  kilim: {
+    label: 'Anatolian Kilim', category: 'Interior', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '❖', color: '#8f3126', radius: 1.5, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: { width: 2.6, length: 3.8, style: 'anatolian', fringe: true, seed: 1 } },
+    fields: [
+      ROT,
+      { key: 'opts.width', label: 'Width', type: 'number', min: 1, max: 8, step: 0.1 },
+      { key: 'opts.length', label: 'Length', type: 'number', min: 1, max: 10, step: 0.1 },
+      { key: 'opts.style', label: 'Pattern', type: 'select', options: ['anatolian', 'runner'] },
+      { key: 'opts.fringe', label: 'Fringe', type: 'bool' },
+      SEED,
+    ],
+  },
+  dergah_door: {
+    label: 'Dergâh Door', category: 'Interior', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '▯', color: '#5c3c24', radius: 0.8, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: { width: 1.5, height: 2.35 } },
+    fields: [
+      ROT,
+      { key: 'opts.width', label: 'Width', type: 'number', min: 1, max: 2.4, step: 0.1 },
+      { key: 'opts.height', label: 'Height', type: 'number', min: 1.8, max: 3.2, step: 0.05 },
+    ],
+  },
+  ceiling_beam: {
+    label: 'Ceiling Beam', category: 'Interior', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '═', color: '#47301f', radius: 1.0, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: { length: 12, height: 4.3, thickness: 0.28 } },
+    fields: [
+      ROT,
+      { key: 'opts.length', label: 'Length', type: 'number', min: 2, max: 24, step: 0.25 },
+      { key: 'opts.height', label: 'Height', type: 'number', min: 2.2, max: 8, step: 0.1 },
+      { key: 'opts.thickness', label: 'Thickness', type: 'number', min: 0.14, max: 0.5, step: 0.02 },
+    ],
+  },
+  rope_coil: {
+    label: 'Rope Coil (Urgan)', category: 'Props', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '◎', color: '#b49263', radius: 0.35, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: {} },
+    fields: [ROT],
+  },
+  wood_axe: {
+    label: 'Wood Axe (Balta)', category: 'Props', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '⚒', color: '#8d7d6c', radius: 0.3, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: {} },
+    fields: [ROT],
+  },
+  wood_log: {
+    label: 'Firewood Log', category: 'Props', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '▬', color: '#704f34', radius: 0.65, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: { kind: 'straight', seed: 1 } },
+    fields: [
+      ROT,
+      { key: 'opts.kind', label: 'Kind', type: 'select', options: ['straight', 'crooked'] },
+      SEED,
+    ],
+  },
+  woodpile_drop: {
+    label: 'Courtyard Woodpile', category: 'Props', placement: 'point', kind: 'prop', owner: 'dergah', glyph: '▤', color: '#6b4c32', radius: 1.0, rotatable: true, snap: 0.25,
+    defaults: { rotation: 0, opts: { filled: 'none' } },
+    fields: [
+      ROT,
+      { key: 'opts.filled', label: 'Filled', type: 'select', options: ['none', 'straight', 'crooked'] },
+    ],
+  },
 };
 
 // every type's inspector ends with the story conditions (STORY_FIELDS)

@@ -53,5 +53,18 @@ const table = {
     'item.givenCount': '交出：{item} ×{n}',
     'ending.default': '完',
   },
+  tr: {
+    'quest.start': 'Yeni görev: {title}',
+    'quest.stage': 'Görev güncellendi: {title}',
+    'quest.done': 'Görev tamamlandı: {title}',
+    'quest.fail': 'Görev başarısız: {title}',
+    'gold.received': '{n} akçe alındı',
+    'gold.given': '{n} akçe verildi',
+    'item.received': 'Alındı: {item}',
+    'item.receivedCount': 'Alındı: {item} ×{n}',
+    'item.given': 'Verildi: {item}',
+    'item.givenCount': 'Verildi: {item} ×{n}',
+    'ending.default': 'Son',
+  },
 };
 export default table;
