@@ -98,9 +98,9 @@ export class Banner {
     this._visible = true;
     this._announce();
     this._t1 = setTimeout(() => this.hide(), Math.max(1.2, duration) * 1000);
-    // Japanese and Chinese faces come in slices: measure again once this text's are in
+    // Non-ASCII and CJK faces come in slices: measure again once this text's are in
     const fonts = currentFonts();
-    if (fonts && isCJK()) {
+    if (fonts && (isCJK() || /[^\x00-\x7f]/.test(ti + su))) {
       fonts.ensure(`${ti}\n${su}`).then(() => {
         if (this._visible && this._titleText === ti && this._subText === su) this._render();
       }, () => {});

@@ -72,6 +72,8 @@ export const VARY_MODES = /** @type {const} */ (['cycle', 'seq', 'pick']);
  * `victory` a raised weapon, `ready` a combat stance, `none` back to normal.
  */
 export const POSE_NAMES = /** @type {const} */ (['cheer', 'dance', 'cower', 'kneel', 'bow', 'victory', 'ready', 'cast', 'none']);
+/** Additional Anatolian dergâh poses accepted by `pose <who> <pose>`. */
+export const DERGAH_POSE_NAMES = /** @type {const} */ (['niyaz', 'kneel_sit', 'meditate', 'tesbih_kiss', 'sit_alert', 'hand_raise']);
 /**
  * Named visual effects an `effect <name> <where>` plays (DRAGON_CAMPAIGN.md §5.5; the runtime's
  * registry: src/game/story/Effects.js): `fireball` falls from the sky and explodes, `roar` is a
@@ -426,11 +428,11 @@ function commandArgs(op, rest) {
       const flags = new Set();
       const pos = [];
       for (let k = 1; k < W.length; k++) {
-        if ((op === 'walk' && isWord(k, 'run', 'nowait')) || (op === 'teleport' && isWord(k, ...SCRIPT_FACINGS))) flags.add(W[k].text);
+        if ((op === 'walk' && isWord(k, 'run', 'nowait', 'back')) || (op === 'teleport' && isWord(k, ...SCRIPT_FACINGS))) flags.add(W[k].text);
         else pos.push(k);
       }
       const base = op === 'walk'
-        ? { who: actor, run: flags.has('run'), wait: !flags.has('nowait') }
+        ? { who: actor, run: flags.has('run'), ...(flags.has('back') ? { back: true } : {}), wait: !flags.has('nowait') }
         : { who: actor, facing: SCRIPT_FACINGS.find((f) => flags.has(f)) ?? '' };
       if (pos.length === 2 && isNum(pos[0]) && isNum(pos[1])) return { ...base, x: num(w[pos[0]]), z: num(w[pos[1]]) };
       if (pos.length === 1) return { ...base, to: who(pos[0], 'place') };
@@ -532,7 +534,9 @@ function commandArgs(op, rest) {
       if (w.length < 2 || w.length > 3) throw new Error(`${usage} — poses: ${POSE_NAMES.join(', ')}`);
       const actor = who(0, 'actor');
       const p = W[1];
-      if (p.quoted || !POSE_NAMES.includes(/** @type {any} */ (p.text))) throw notOneOf(p.text, 'a pose', POSE_NAMES, { quoted: p.quoted, usage });
+      if (p.quoted || (!POSE_NAMES.includes(/** @type {any} */ (p.text)) && !DERGAH_POSE_NAMES.includes(/** @type {any} */ (p.text)))) {
+        throw notOneOf(p.text, 'a pose', POSE_NAMES, { quoted: p.quoted, usage });
+      }
       if (w.length === 3 && !isNum(2)) throw new Error(`${usage}: "${w[2]}" is not a time in seconds`);
       return { who: actor, pose: p.text, seconds: seconds(w[2], 0) };
     }

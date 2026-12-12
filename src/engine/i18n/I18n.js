@@ -21,29 +21,30 @@ export const LANGS = Object.freeze({
   en: Object.freeze({ tag: 'en', name: 'English' }),
   ja: Object.freeze({ tag: 'ja', name: '日本語' }),
   zh: Object.freeze({ tag: 'zh-Hans', name: '简体中文' }),
+  tr: Object.freeze({ tag: 'tr', name: 'Türkçe' }),
 });
 /** The language codes, in the title screen's order. */
-export const LANG_CODES = Object.freeze(['en', 'ja', 'zh']);
+export const LANG_CODES = Object.freeze(['en', 'ja', 'zh', 'tr']);
 /** localStorage key of the saved choice. */
 export const LANG_KEY = 'luminati.lang';
 
 const hasOwn = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 
 /**
- * A language code from a loose value ('ja-JP' → 'ja', 'zh-CN' / 'zh-Hans' → 'zh'), or null.
+ * A language code from a loose value ('ja-JP' → 'ja', 'zh-CN' / 'zh-Hans' → 'zh', 'tr-TR' → 'tr'), or null.
  * @param {unknown} v
- * @returns {'en'|'ja'|'zh'|null}
+ * @returns {'en'|'ja'|'zh'|'tr'|null}
  */
 export function normalizeLang(v) {
   if (typeof v !== 'string') return null;
   const p = v.trim().toLowerCase().split(/[-_]/)[0];
-  return p === 'en' || p === 'ja' || p === 'zh' ? p : null;
+  return p === 'en' || p === 'ja' || p === 'zh' || p === 'tr' ? p : null;
 }
 
 /**
  * The language for this page load: `?lang=` (not saved), else the saved choice, else 'en'.
  * @param {{ search?: string, storage?: { getItem(k: string): string|null } | null }} [o] defaults: the page's
- * @returns {'en'|'ja'|'zh'}
+ * @returns {'en'|'ja'|'zh'|'tr'}
  */
 export function resolveLang({ search, storage } = {}) {
   const q = search ?? (typeof location !== 'undefined' ? location.search : '');
@@ -57,7 +58,7 @@ export function resolveLang({ search, storage } = {}) {
   return 'en';
 }
 
-let current = /** @type {'en'|'ja'|'zh'} */ ('en');
+let current = /** @type {'en'|'ja'|'zh'|'tr'} */ ('en');
 
 /** The current language. */
 export const getLang = () => current;
@@ -87,7 +88,7 @@ export function saveLang(lang) {
 }
 
 /** @typedef {string | ((vars: Record<string, any>) => string)} StringEntry */
-/** @typedef {{ en: Record<string, StringEntry>, ja?: Record<string, StringEntry>, zh?: Record<string, StringEntry> }} StringTable */
+/** @typedef {{ en: Record<string, StringEntry>, ja?: Record<string, StringEntry>, zh?: Record<string, StringEntry>, tr?: Record<string, StringEntry> }} StringTable */
 
 /** ns → lang → key → entry (prototype-less maps: keys can be anything a level names). */
 const TABLES = new Map();

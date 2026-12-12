@@ -38,6 +38,15 @@ export const OWNED = Object.freeze({
     treeKinds: ['skycypress'],
     behaviours: [],
   }),
+  dergah: Object.freeze({
+    types: ['sheepskin', 'rahle', 'kilim', 'dergah_door', 'ceiling_beam', 'rope_coil', 'wood_axe', 'wood_log', 'woodpile_drop'],
+    kinds: [],
+    effects: [],
+    weathers: [],
+    stones: [],
+    treeKinds: [],
+    behaviours: [],
+  }),
 });
 
 /**

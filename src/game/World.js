@@ -14,6 +14,7 @@ import { boxUnion } from '../engine/world/Props.js';
 import { levelNeedsSetPieceKit, loadSetPieceKit, setPieceKit } from '../engine/world/SetPieceKit.js';
 import { levelNeedsSeasonKit, loadSeasonKit, seasonKit } from '../engine/world/SeasonKit.js';
 import { levelNeedsSkyKit, loadSkyKit, skyKit } from '../engine/world/SkyKit.js';
+import { levelNeedsDergahKit, loadDergahKit, dergahKit } from '../engine/world/DergahKit.js';
 import { SMOKE, DUST_BOX, SMALL_LEVEL, BIG_FOLIAGE_INSTANCES, waterfallMist, southGap, godRayLayout, groundDetailArgs, forestBorderOn, outerSceneryOn, climateOf, seasonOf, frostOf, skyOf } from './LevelLook.js';
 import { LIVE_STORY_TYPES, hasStoryCondition } from '../engine/level/Travel.js';
 import { LEVEL_MAP_TYPES } from '../engine/level/LevelMap.js';
@@ -456,6 +457,8 @@ export class World {
     // into the void, the islands' undersides, the cloud sea and the sky surroundings, its textures:
     // src/engine/world/SkyKit.js, docs/contracts/SKY_CITY.md §6.6), likewise
     if (!skyKit() && levelNeedsSkyKit(level)) yield { wait: loadSkyKit() };
+    // Anatolian Dergâh kit (Yunus Emre demo props & textures: src/engine/world/DergahKit.js)
+    if (!dergahKit() && levelNeedsDergahKit(level)) yield { wait: loadDergahKit() };
 
     yield* step(0.08, t('game.load.textures'));
     this.textures.preload();

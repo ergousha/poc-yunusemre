@@ -180,6 +180,12 @@ const POSE_PLAYS = Object.freeze({
   victory: [{ cols: ['wind', 'cast'], fps: 6, loop: false }, { anim: 'cheer' }],
   ready: [{ cols: ['wind'] }],
   cast: [{ cols: ['cast'] }],
+  niyaz: [{ cols: ['niyaz'] }, { cols: ['bow'] }],
+  kneel_sit: [{ cols: ['kneel_sit'] }, { cols: ['kneel'] }],
+  meditate: [{ cols: ['meditate'] }, { cols: ['kneel'] }],
+  tesbih_kiss: [{ cols: ['tesbih_kiss'] }, { cols: ['kneel'] }],
+  sit_alert: [{ cols: ['sit_alert'] }, { cols: ['kneel'] }],
+  hand_raise: [{ cols: ['hand_raise'] }, { cols: ['kneel'] }],
 });
 /**
  * Effect names a script line starts (`effect <name> …`, also as an alternative of a `cycle` / `seq` /
@@ -1870,9 +1876,13 @@ export class StoryRunner {
         // dismissed, scene and music fade out under the card's fade and the title comes; the
         // villagers' own cries off it and quiet under it: `_hush`, Npc `_bark`)
         this._hush();
+        const rawTitle = a.title ? interpolate(loc(n.tk, a.title, 'title'), this.reader) : t('story.ending.default');
+        const bar = rawTitle.indexOf('|');
+        const endTitle = bar >= 0 ? rawTitle.slice(0, bar).trim() : rawTitle;
+        const endSub = bar >= 0 ? rawTitle.slice(bar + 1).trim() : term(g.campaign?.campaign.name ?? g.level.name);
         await g.ui.endCard?.show({
-          title: a.title ? interpolate(loc(n.tk, a.title, 'title'), this.reader) : t('story.ending.default'),
-          subtitle: term(g.campaign?.campaign.name ?? g.level.name),
+          title: endTitle,
+          subtitle: endSub,
         });
         if (g.ui.endCard) {
           g.audio?.stopMusic?.({ fade: ENDING_FADE });
@@ -1896,7 +1906,7 @@ export class StoryRunner {
         const to = a.to !== undefined ? this._place(a.to) : { x: a.x, z: a.z };
         if (!to) throw new Error(`line ${n.line}: "${a.to}" names no place here`);
         const [wx, wz] = this._onMap(to.x, to.z);
-        const p = this._walk(actor, wx, wz, a.run, run);
+        const p = this._walk(actor, wx, wz, a.run, run, a.back);
         if (a.wait) await p;
         return '';
       }
@@ -2545,7 +2555,7 @@ export class StoryRunner {
     const key = moved > 0 ? (count > 1 ? 'story.item.receivedCount' : 'story.item.received') : count > 1 ? 'story.item.givenCount' : 'story.item.given';
     // (the name looked up only when the toast shows it: a skipped cutscene's records no miss)
     if (!run.fast) g.ui.hud.toast(t(key, { item: term(this.itemName(id)), n: count }), 2.2, { kind: 'item' });
-    if (moved > 0) this._sfx('chime', 0.5);
+    if (moved > 0) this._sfx(this.game.envNow?.dergah ? 'neyChime' : 'chime', 0.5);
   }
 
   /**
@@ -2623,7 +2633,17 @@ export class StoryRunner {
     });
     if (!what) return;
     const title = term(this.questTitle(a.id));
-    this.game.ui.hud.toast(t(`story.quest.${what}`, { title }), 2.8, { kind: 'quest' });
+    if (this.game.envNow?.dergah && typeof this.game.ui.hud.showHatNotice === 'function') {
+      const qDef = ownValue(this.story?.quests ?? {}, a.id);
+      const st = stage ? qDef?.stages?.find((s) => s.id === a.stage) : null;
+      const detail = (a.text ? interpolate(a.text, this.reader) : '') || st?.text || qDef?.text || '';
+      const heading = what === 'done' ? `Görev Tamamlandı: ${title}` : `Görev: ${title}`;
+      this.game.ui.hud.showHatNotice(heading, detail, 7.5);
+      this._sfx(what === 'fail' ? 'neyClose' : 'neyChime', 0.65);
+      return;
+    } else {
+      this.game.ui.hud.toast(t(`story.quest.${what}`, { title }), 2.8, { kind: 'quest' });
+    }
     this._sfx(what === 'fail' ? 'cancel' : 'chime', 0.55);
   }
 
@@ -3051,7 +3071,7 @@ export class StoryRunner {
    * Walk an actor to (x, z) along the walk grid. Resolves when it arrives (or, stuck, is put there).
    * @returns {Promise<void>}
    */
-  _walk(actor, x, z, running, run) {
+  _walk(actor, x, z, running, run, back = false) {
     const g = this.game;
     // (the main lane takes the villager from the background lane; a background run that wants the
     // main lane's villager stops here, before it ends anyone's walk)
@@ -3072,9 +3092,11 @@ export class StoryRunner {
       points = [[x, z]];
     }
     if (actor !== g.player) actor.direct();
+    const keepFacing = back && actor === g.player ? { x: g.player.facing.x, z: g.player.facing.z } : null;
+    if (keepFacing) g.player.faceOverride = keepFacing;
     let resolve;
     const promise = new Promise((r) => { resolve = r; });
-    this.walks.set(actor, { points, i: 0, running: !!running, resolve, promise, stuck: 0, last: Infinity, goal: [x, z], run, legs: 0 });
+    this.walks.set(actor, { points, i: 0, running: !!running, keepFacing, resolve, promise, stuck: 0, last: Infinity, goal: [x, z], run, legs: 0 });
     return promise;
   }
 
@@ -3134,8 +3156,10 @@ export class StoryRunner {
   /** A walk is over (arrived, replaced, the run ended: `snap` puts the actor at its goal). */
   _endWalk(actor, job, snap) {
     if (snap) this._teleport(actor, job.goal[0], job.goal[1]);
-    if (actor === this.game.player) this.game.player.scripted = null;
-    else actor.stopWalk?.();
+    if (actor === this.game.player) {
+      this.game.player.scripted = null;
+      if (job.keepFacing && this.game.player.faceOverride === job.keepFacing) this.game.player.faceOverride = null;
+    } else actor.stopWalk?.();
     this.walks.delete(actor);
     job.resolve();
     // (a finished background run's walk: the villager is its own again)

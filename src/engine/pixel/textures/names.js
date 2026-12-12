@@ -64,3 +64,9 @@ export const SKY_TEXTURE_NAMES = Object.freeze([
  * kit's olive tufts, shrubs and flowers on them (src/game/GroundDetail.js) instead of the green ones.
  */
 export const SKY_LAWN_TOPS = Object.freeze(['sky_lawn', 'sky_lawn_flowers']);
+
+/** Anatolian Dergâh campaign texture names (./dergah.js, loaded by src/engine/world/DergahKit.js). */
+export const DERGAH_TEXTURE_NAMES = Object.freeze([
+  'kilim_anatolian', 'kilim_runner', 'sheepskin_wool', 'dergah_stone', 'dergah_beam',
+  'wood_straight', 'wood_crooked',
+]);

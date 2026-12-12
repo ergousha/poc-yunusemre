@@ -366,7 +366,7 @@ begin('villager sprite names (EVM-28)');
   eq('… unset: undefined, null, false, \'\'', specIssues({ hat: false, hairStyle: '', weapon: null, build: undefined, cape: false, outfit: 3, gear: 'x' }), []);
   const bad = specIssues({ hat: 'straw', hairStyle: 'mohawk', weapon: 'pitchfork', build: 'tall', outfit: { style: 'coat' }, cape: { style: 'mantle' }, gear: { crest: 'wyvern' } });
   eq('every unknown name: one message each, in the fields\' order', bad.map((m) => m.split(' ')[1]), ['hat', 'hairStyle', 'weapon', 'build', 'outfit.style', 'cape.style', 'gear.crest']);
-  ok('… what they draw instead and the names known', bad[0] === 'spec hat "straw" is not a name the sprites know — they draw no hat (known: none, hood, wide, cap, helmet, circlet, crown, greathelm)', bad[0]);
+  ok('… what they draw instead and the names known', bad[0] === 'spec hat "straw" is not a name the sprites know — they draw no hat (known: none, hood, wide, cap, helmet, circlet, takke, kavuk, sarik, crown, greathelm)', bad[0]);
   eq('hostile names are unknown ones (LVL-17), a number too', specIssues({ hat: 'constructor', weapon: '__proto__', build: 2 }).map((m) => m.split(' ').slice(1, 3).join(' ')), ['hat "constructor"', 'weapon "__proto__"', 'build 2']);
 
   // in checkLevel: a warning naming the villager — also with strict, in every story state it is there

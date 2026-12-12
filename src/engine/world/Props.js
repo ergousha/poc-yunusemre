@@ -20,6 +20,7 @@ import { buildChest, buildWaystone } from './props/CombatProps.js';
 import { needSetPieceKit } from './SetPieceKit.js';
 import { needSeasonKit, SEASON_TREE_KINDS } from './SeasonKit.js';
 import { needSkyKit, SKY_TREE_KINDS } from './SkyKit.js';
+import { needDergahKit } from './DergahKit.js';
 import { ownerOf } from '../level/Owners.js';
 import {
   buildBed, buildTable, buildChair, buildShelf, buildHearth, buildCounter, buildRug, buildStaircase, buildWardrobe,
@@ -600,6 +601,17 @@ export class PropFactory {
    * @returns {PropResult}
    */
   floatingIsle(x, y, z, opts = {}) { return needSkyKit('a floating islet').buildFloatingIsle(this, x, y, z, opts); }
+
+  // Anatolian Dergâh kit (src/engine/world/DergahKit.js)
+  sheepskin(x, y, z, opts = {}) { return needDergahKit('a sheepskin').buildSheepskin(this, x, y, z, opts); }
+  rahle(x, y, z, opts = {}) { return needDergahKit('a rahle').buildRahle(this, x, y, z, opts); }
+  kilim(x, y, z, opts = {}) { return needDergahKit('a kilim').buildKilim(this, x, y, z, opts); }
+  dergah_door(x, y, z, opts = {}) { return needDergahKit('a dergah door').buildDergahDoor(this, x, y, z, opts); }
+  ceiling_beam(x, y, z, opts = {}) { return needDergahKit('a ceiling beam').buildCeilingBeam(this, x, y, z, opts); }
+  rope_coil(x, y, z, opts = {}) { return needDergahKit('a rope coil').buildRopeCoil(this, x, y, z, opts); }
+  wood_axe(x, y, z, opts = {}) { return needDergahKit('a wood axe').buildWoodAxe(this, x, y, z, opts); }
+  wood_log(x, y, z, opts = {}) { return needDergahKit('a wood log').buildWoodLog(this, x, y, z, opts); }
+  woodpile_drop(x, y, z, opts = {}) { return needDergahKit('a woodpile drop').buildWoodpileDrop(this, x, y, z, opts); }
 
   /** Dispose every geometry, material and texture this factory created (not the TextureLibrary's). */
   dispose() {

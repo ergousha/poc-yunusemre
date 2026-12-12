@@ -10,6 +10,7 @@ import { TextureLibrary } from '../engine/pixel/Textures.js';
 import { loadSetPieceKit } from '../engine/world/SetPieceKit.js';
 import { loadSeasonKit } from '../engine/world/SeasonKit.js';
 import { loadSkyKit } from '../engine/world/SkyKit.js';
+import { loadDergahKit } from '../engine/world/DergahKit.js';
 import { loadCharacterKit } from '../engine/pixel/CharacterSprites.js';
 import {
   createEmptyLevel, validateLevel, parseLevel, tileDef, getHeightLevel, LEVEL_FORMAT,
@@ -213,6 +214,7 @@ export class EditorApp {
       // (and the sky city's kit: its object types and line styles, the falls into the void, the
       // islands' undersides and the sky surroundings, its textures — docs/contracts/SKY_CITY.md §6.6)
       loadSkyKit().catch((e) => console.error('[editor] the sky kit could not load:', e)),
+      loadDergahKit().catch((e) => console.error('[editor] the dergah kit could not load:', e)),
       // (and the enemy packs' kinds: their sheets and stats for the 3D preview)
       Promise.all([import('../game/combat/packs/index.js'), import('../game/combat/packs/editorApi.js')])
         .then(([p, a]) => p.loadEnemyPacks(Object.keys(p.ENEMY_PACKS), a.EDITOR_PACK_API))

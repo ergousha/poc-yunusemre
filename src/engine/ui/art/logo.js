@@ -14,6 +14,7 @@
  * then two lines broken between words). Owner: B-title (docs/specs/PIXEL_UI.md §8).
  */
 import { pal } from './palette.js';
+import { getLang } from '../../i18n/I18n.js';
 import { scale2x, scale3x } from './gilt.js';
 import { art } from './painter.js';
 
@@ -143,8 +144,10 @@ const GILD = Object.freeze({ 3: [2, 3], 2: [2, 2], 1: [1, 1] });
 function cellsOf(text) {
   /** @type {Cell[]} */
   const cells = [];
-  for (const ch0 of String(text ?? '').normalize('NFC')) {
-    for (const ch of ch0.toUpperCase()) { // ß → SS
+  const norm = String(text ?? '').normalize('NFC');
+  const isTr = getLang() === 'tr' || /[çğıİşöüÇĞÖŞÜâÂ]/.test(norm);
+  for (const ch0 of norm) {
+    for (const ch of (isTr ? ch0.toLocaleUpperCase('tr') : ch0.toUpperCase())) { // ß → SS, tr i → İ
       const c = SAME[ch] ?? ch;
       if (Object.prototype.hasOwnProperty.call(LETTERS, c)) { cells.push({ rows: LETTERS[c], above: null, below: null }); continue; }
       const [base, ...marks] = c.normalize('NFD');
@@ -244,7 +247,9 @@ function lineBits(text) {
     const r = romanBits(cells);
     return { ...r, cap: CAP, roman: true };
   }
-  const r = rasterize(String(text ?? '').normalize('NFC').toUpperCase(), LOGO_FALLBACK_FONT, 1, false) ?? { bits: new Uint8Array(CAP), w: 1, h: CAP };
+  const norm = String(text ?? '').normalize('NFC');
+  const upper = (getLang() === 'tr' || /[çğıİşöüÇĞÖŞÜâÂ]/.test(norm)) ? norm.toLocaleUpperCase('tr') : norm.toUpperCase();
+  const r = rasterize(upper, LOGO_FALLBACK_FONT, 1, false) ?? { bits: new Uint8Array(CAP), w: 1, h: CAP };
   return { ...r, top: 0, cap: r.h, roman: false };
 }
 

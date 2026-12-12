@@ -921,6 +921,93 @@ const HATS = {
       '.ggggggggGg.',
     ], HAT_L, 0, 3),
   },
+  // Anatolian dervish felt cap (arakiye / takke)
+  takke: {
+    down: T([
+      '...344432...',
+      '..34454332..',
+      '.3344433322.',
+      '.2233333221.',
+      '.aabbbbbbca.',
+    ], HAT_L, 0, -1),
+    side: T([
+      '...34432....',
+      '..3445432...',
+      '.334443322..',
+      '.223333221..',
+      '.abbbbbba1..',
+    ], HAT_L, 0, -1),
+    up: T([
+      '...333322...',
+      '..34443322..',
+      '.3344333221.',
+      '.2233332211.',
+      '.aabbbbbbca.',
+    ], HAT_L, 0, -1),
+  },
+  // Simple Anatolian dervish kavuk (modest tall rounded felt crown + clean cloth wrap at base)
+  kavuk: {
+    down: T([
+      '....345432....',
+      '...34554332...',
+      '..3445443322..',
+      '..3444433322..',
+      '.233443333221.',
+      '.abccddccbbba.',
+      '..abbbbbbbba..',
+    ], HAT_L, -1, -3),
+    side: T([
+      '....345432....',
+      '...34554332...',
+      '..3445443322..',
+      '..3444433322..',
+      '..23443333221.',
+      '.abccddccbbba.',
+      '..abbbbbbbba..',
+    ], HAT_L, -1, -3),
+    up: T([
+      '....344322....',
+      '...34443322...',
+      '..3344433221..',
+      '..3344333221..',
+      '.233333332211.',
+      '.abccccccbbba.',
+      '..abbbbbbbba..',
+    ], HAT_L, -1, -3),
+  },
+  // Anatolian wrapped white turban (sarık — full layered cloth folds around an inner crown)
+  sarik: {
+    down: T([
+      '.....34432......',
+      '...ccddddccbb...',
+      '..cddcdccddcbb..',
+      '.cddccddddccbbb.',
+      '.bccddccddccbba.',
+      '.abccddddccbbba.',
+      '..aabccccccbaa..',
+      '...aabbbbbbaa...',
+    ], HAT_L, -2, -4),
+    side: T([
+      '.....34432......',
+      '...ccddddccbb...',
+      '..cddcdccddcbb..',
+      '.cddccddddccbbb.',
+      '.bccddccddccbba.',
+      '.abccddddccbbba.',
+      '..aabccccccbaa..',
+      '...aabbbbbbaa...',
+    ], HAT_L, -2, -4),
+    up: T([
+      '.....33322......',
+      '...bccccccbba...',
+      '..bccddccddbba..',
+      '.bcccdccddccbba.',
+      '.bbccddddccbbba.',
+      '.aabccccccbbba..',
+      '..aabbbbbbbba...',
+      '...aaabbbbaa....',
+    ], HAT_L, -2, -4),
+  },
 };
 
 // ---------------------------------------------------------------------------

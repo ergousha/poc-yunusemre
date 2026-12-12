@@ -1,5 +1,9 @@
 import { clamp, mulberry32 } from '../utils/math.js';
 import { ownValue } from '../utils/own.js';
+import {
+  DR_SFX_NAMES, DR_AMBIENCE_LAYERS, DR_MUSIC_TRACKS, DR_LAYER_GAIN,
+  playDergahSfx, buildDergahLayer, scheduleDergahLayers, startNeyMusic, scheduleNeyMusic,
+} from './DergahAudio.js';
 
 /**
  * AudioSystem — fully procedural WebAudio: UI/gameplay SFX, layered ambience and a gentle
@@ -67,13 +71,15 @@ export const EV_SFX_NAMES = Object.freeze(/** @type {readonly ('bellToll'|'bellT
   |'hushSeal'|'wolfSnarl'|'frostBreath'|'shardSpit'|'cantorHush')[]} */ (
   // (one string: the game chunk carries them every page — EVERMERE_CAMPAIGN.md §8's 1.5 kB)
   'bellToll bellTollBlack waysideChime thawSweep iceCrack iceBreak drip fallsBreak millStart wolfHowl crowCaw crowFlock gulletRoar tentacleSlam hammerHit hammerSlam peal tollBell carillon markPop reap hushToll crownShatter tuningFork memoryChime gullCry windGust braziersLit stagBellow motif bellTollFar hushSeal wolfSnarl frostBreath shardSpit cantorHush'.split(' ')));
-/** @typedef {typeof SFX_NAMES[number] | typeof COMBAT_SFX_NAMES[number] | typeof VQ_SFX_NAMES[number] | typeof EV_SFX_NAMES[number]} SfxName a `playSfx` name */
+/** @typedef {typeof SFX_NAMES[number] | typeof COMBAT_SFX_NAMES[number] | typeof VQ_SFX_NAMES[number] | typeof EV_SFX_NAMES[number] | typeof DR_SFX_NAMES[number]} SfxName a `playSfx` name */
 /** @type {Set<string>} */
 const COMBAT_SFX = new Set(COMBAT_SFX_NAMES);
 /** @type {Set<string>} */
 const VQ_SFX = new Set(VQ_SFX_NAMES);
 /** @type {Set<string>} */
 const EV_SFX = new Set(EV_SFX_NAMES);
+/** @type {Set<string>} */
+const DR_SFX = new Set(DR_SFX_NAMES);
 /**
  * Music tracks `startMusic({ track })` accepts (COMBAT.md §12.2): the default song 'emberfall'
  * ("Emberfall Evening", 72 bpm) and the combat tracks 'battle' (132 bpm) and 'boss' (140 bpm); and
@@ -106,12 +112,12 @@ export const AMBIENCE_LAYERS = Object.freeze(['wind', 'birds', 'crickets', 'fire
  */
 export const EV_AMBIENCE_LAYERS = Object.freeze(['surf', 'howl', 'icebed']);
 /** Every layer `setAmbience` takes, in the order they are applied (the old ones first, as before). */
-const LAYERS = [...AMBIENCE_LAYERS, ...EV_AMBIENCE_LAYERS];
+const LAYERS = [...AMBIENCE_LAYERS, ...EV_AMBIENCE_LAYERS, ...DR_AMBIENCE_LAYERS];
 
 const mtof = (m) => 440 * 2 ** ((m - 69) / 12);
 
 /** Per-layer loudness at level 1 (before the ambience bus). */
-const LAYER_GAIN = { wind: 0.62, birds: 1.5, crickets: 0.95, fire: 0.29, water: 0.62, crowd: 0.3, blaze: 0.38 };
+const LAYER_GAIN = { wind: 0.62, birds: 1.5, crickets: 0.95, fire: 0.29, water: 0.62, crowd: 0.3, blaze: 0.38, ...DR_LAYER_GAIN };
 
 /** Internal make-up gain per bus so the public 0..1 volumes land at sensible loudness. */
 const BUS_TRIM = { music: 2.4, sfx: 1.9, amb: 1.5 };
@@ -764,7 +770,11 @@ export class AudioSystem {
           this._sfxCombat(name, t, v, p, pan);
           break;
         }
-        // (a campaign's sound: Vanquish's or Evermere's pack)
+        // (a campaign's sound: Vanquish's, Evermere's, or Dergâh's pack)
+        if (DR_SFX.has(name)) {
+          playDergahSfx(this, name, t, v, p, pan);
+          break;
+        }
         if (VQ_SFX.has(name) || EV_SFX.has(name)) {
           this._sfxPack(VQ_SFX.has(name) ? 'vq' : 'ev', name, t, v, p, pan);
           break;
@@ -1937,6 +1947,10 @@ export class AudioSystem {
       case 'blaze':
         VQ.buildLayer(this, name, layer, { add, src, lfo });
         break;
+      case 'wind_muffled':
+      case 'zikir':
+        buildDergahLayer(this, name, layer, add, src, lfo);
+        break;
       default:
         if (pk) EV.buildLayer(this, name, layer, { add, src, lfo });
         break;
@@ -2016,6 +2030,8 @@ export class AudioSystem {
     if (VQ && (L.crowd || L.blaze)) VQ.scheduleLayers(this, L, now, ahead);
     // Evermere's layers and its crows, once its pack is here (EvermereAudio.js; their own RNG too)
     EV?.scheduleLayers(this, L, now, ahead);
+    // Anatolian Dergâh zikir & tasbih layer
+    if (L.zikir) scheduleDergahLayers(this, L, now, ahead);
 
     // Tear down layers that have been silent for a while.
     for (const name in L) {
@@ -2138,7 +2154,7 @@ export class AudioSystem {
   startMusic({ fade = 2.5, track, section } = {}) {
     const name = track ?? this._musicTrackWanted;
     const want = trackOf(name);
-    if (!MUSIC_TRACKS.includes(want) && !EV_MUSIC_TRACKS.includes(want)) {
+    if (!MUSIC_TRACKS.includes(want) && !EV_MUSIC_TRACKS.includes(want) && !DR_MUSIC_TRACKS.includes(want)) {
       this._warnMusic(`unknown music track "${want}"`);
       return;
     }
@@ -2187,7 +2203,11 @@ export class AudioSystem {
     }
     this._musicGate = null;
     const now = this.ctx.currentTime;
-    this._music = want === 'emberfall' ? this._startSong(now, fade) : this._startCombatTrack(want, now, fade);
+    this._music = want === 'emberfall'
+      ? this._startSong(now, fade)
+      : DR_MUSIC_TRACKS.includes(want)
+        ? startNeyMusic(this, now, fade)
+        : this._startCombatTrack(want, now, fade);
     this._scheduleMusic(now);
   }
 
@@ -2544,6 +2564,10 @@ export class AudioSystem {
   _scheduleMusic(now) {
     const m = this._music;
     if (!m || m.stopping) return;
+    if (m.isNey) {
+      scheduleNeyMusic(this, m, now, now + LOOKAHEAD);
+      return;
+    }
     let beat = 60 / m.bpm;
     const ahead = now + LOOKAHEAD;
     // a score section with its own tempo ('dragon' C) takes it at its first beat (the song's `bpm`

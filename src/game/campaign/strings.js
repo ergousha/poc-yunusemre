@@ -52,5 +52,17 @@ const table = {
     'title.save': '{place} · Lv {level} · {time}',
     'title.saveNoLevel': '{place} · {time}',
   },
+  tr: {
+    loading: 'Yolculuk hazırlanıyor',
+    'exit.nowhere': 'Bu yol henüz bir yere çıkmıyor.',
+    'exit.closed': 'Bu kapı şimdilik kapalı.',
+    'travel.failed': '{place} yoluna geçilemedi.',
+    'travel.failedUnknown': 'Bu yol açılamadı.',
+    'save.failed': 'Oyun kaydedilemedi (tarayıcı depolama alanı dolu veya kapalı)',
+    'title.continue': 'Devam Et',
+    'title.newJourney': 'Yeni Yolculuk',
+    'title.save': '{place} · Sv {level} · {time}',
+    'title.saveNoLevel': '{place} · {time}',
+  },
 };
 export default table;

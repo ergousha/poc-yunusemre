@@ -231,13 +231,15 @@
       var L = document.getElementById('loading');
       if (!L) return;
       var els = [L.querySelector('.title'), L.querySelector('.label')];
-      var TAGS = { en: 'en', ja: 'ja', zh: 'zh-Hans' };
+      var TAGS = { en: 'en', ja: 'ja', zh: 'zh-Hans', tr: 'tr' };
       function norm(v) {
         var p = typeof v === 'string' ? v.trim().toLowerCase().split(/[-_]/)[0] : '';
         return Object.prototype.hasOwnProperty.call(TAGS, p) ? p : '';
       }
       var lang = '';
-      try { lang = norm(new URLSearchParams(location.search).get('lang')); } catch (e) { lang = ''; }
+      var q = new URLSearchParams(location.search);
+      try { lang = norm(q.get('lang')); } catch (e) { lang = ''; }
+      if (!lang && q.get('campaign') === 'yunus-emre') lang = 'tr';
       if (!lang) { try { lang = norm(localStorage.getItem('luminati.lang')); } catch (e) { lang = ''; } }
       lang = lang || 'en';
       document.documentElement.lang = TAGS[lang];

@@ -263,6 +263,16 @@ export interface LevelEnvironment
    * the last room after they leave (`LevelLook.isInterior`, CAMPAIGN_FORMAT.md).
    */
   interior?: boolean;
+  /** Anatolian Dergâh campaign mode (muffled wind/zikir ambience, hat quest notice, [E] prompt). */
+  dergah?: boolean;
+  /** Optional custom interact prompt key label ('E'). */
+  interactKey?: string;
+  /** Disable sprinting inside modest interiors. */
+  noRun?: boolean;
+  /** Alias for `noRun`. */
+  walkOnly?: boolean;
+  /** Optional custom calm walking speed (world units per second). */
+  walkSpeed?: number;
   /**
    * The level's climate (absent: temperate, as before): 'arid' — the arid sky keyframes, fog and
    * dust (src/game/Climate.js), the border's and the outer scenery's arid kinds, the ground
@@ -579,6 +589,16 @@ export interface ObjectTypeDef {
    * interiors demo's generator covers it.
    */
   interior?: boolean;
+  /** Anatolian Dergâh campaign mode (muffled wind/zikir ambience, hat quest notice, [E] prompt). */
+  dergah?: boolean;
+  /** Optional custom interact prompt key label ('E'). */
+  interactKey?: string;
+  /** Disable sprinting inside modest interiors. */
+  noRun?: boolean;
+  /** Alias for `noRun`. */
+  walkOnly?: boolean;
+  /** Optional custom calm walking speed (world units per second). */
+  walkSpeed?: number;
   /**
    * Set-piece type of Vanquish the Evil Dragon (fire, debris, crag, garland, skyDragon —
    * docs/contracts/DRAGON_CAMPAIGN.md §5.3, `isSetpieceType`): Starfall Vale's and Cinderwatch

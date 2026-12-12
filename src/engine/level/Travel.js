@@ -36,6 +36,8 @@ export const LIVE_STORY_TYPES = new Set([
   'fire', 'debris', 'crag', 'garland', 'skyDragon',
   // The Bells of Evermere's types (EVERMERE_CAMPAIGN.md §5.3): World's story groups
   'belfry', 'ship', 'monument', 'smithy',
+  // Anatolian Dergâh campaign types (DergahKit.js): live story visibility
+  'sheepskin', 'rahle', 'kilim', 'dergah_door', 'ceiling_beam', 'rope_coil', 'wood_axe', 'wood_log', 'woodpile_drop',
 ]);
 
 /**

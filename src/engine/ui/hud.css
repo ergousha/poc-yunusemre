@@ -442,3 +442,54 @@
    ground: it would turn a widget's glass opaque) */
 .lu-root[data-lu-scale="crisp"] .lu-debug .lil-controller > .lil-name,
 .lu-root[data-lu-scale="crisp"] .lu-debug .lil-gui .lil-gui > .lil-title { filter: url(#lu-crisp); }
+
+/* Serene Anatolian calligraphic / hat-inspired corner quest notification */
+.lu-hat-notice {
+  position: fixed;
+  top: calc(var(--px) * 10);
+  right: calc(var(--px) * 12);
+  max-width: min(360px, 44vw);
+  padding: calc(var(--px) * 5) calc(var(--px) * 8);
+  background: linear-gradient(90deg, rgba(16, 12, 10, 0.25) 0%, rgba(22, 16, 12, 0.84) 24%, rgba(22, 16, 12, 0.88) 100%);
+  border-right: calc(var(--px) * 1) solid rgba(214, 178, 108, 0.75);
+  color: #f2e6cf;
+  text-align: right;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transform: translateY(calc(var(--px) * -3));
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.lu-hat-notice.is-on { opacity: 1; transform: translateY(0); }
+.lu-hat-notice.is-off { opacity: 0; transform: translateY(calc(var(--px) * -2)); }
+.lu-hat-notice__rule {
+  height: 1px;
+  margin-bottom: calc(var(--px) * 3);
+  background: linear-gradient(90deg, transparent 0%, rgba(214, 178, 108, 0.72) 65%, #e8cf8a 100%);
+  position: relative;
+}
+.lu-hat-notice__rule::after {
+  content: "◆";
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  font-size: 9px;
+  color: #e8cf8a;
+}
+.lu-hat-notice__rule--bot {
+  margin-top: calc(var(--px) * 3);
+  margin-bottom: 0;
+}
+.lu-hat-notice__title {
+  font: 400 calc(var(--fpx) * 28) / 1.15 var(--lu-font-j15, "Jersey 15", Georgia, serif);
+  color: #ebd296;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 #0c0907;
+}
+.lu-hat-notice__detail {
+  margin-top: calc(var(--px) * 2);
+  font: 400 calc(var(--fpx) * 21) / 1.25 var(--lu-font-j10, "Jersey 10", Georgia, serif);
+  color: #e7dcc6;
+  text-shadow: 0 1px 0 #0c0907;
+}
+.lu-root--endcard .lu-hat-notice { display: none; }

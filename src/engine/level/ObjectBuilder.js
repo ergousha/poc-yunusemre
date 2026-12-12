@@ -149,7 +149,17 @@ export class LevelObjectBuilder {
       case 'skyStatue':
       case 'skyBanner':
       case 'planter':
-      case 'floatingIsle': {
+      case 'floatingIsle':
+      // Anatolian Dergâh kit (DergahKit.js)
+      case 'sheepskin':
+      case 'rahle':
+      case 'kilim':
+      case 'dergah_door':
+      case 'ceiling_beam':
+      case 'rope_coil':
+      case 'wood_axe':
+      case 'wood_log':
+      case 'woodpile_drop': {
         if (obj.type === 'house' && !opts.upperWall) delete opts.upperWall;
         // (each type calls its own method with its own opts — a correlation TS cannot follow)
         res = /** @type {(x: number, y: number, z: number, opts: object) => PropResult} */ (f[obj.type])(obj.x, h(obj.x, obj.z), obj.z, opts);

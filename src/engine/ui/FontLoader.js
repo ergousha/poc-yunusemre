@@ -81,11 +81,14 @@ export const FONT_SETS = Object.freeze({
     query: 'family=Jersey+10&family=Jersey+15&family=Tiny5&display=block',
     local: () => Promise.all([
       import('@fontsource/jersey-10/latin-400.css'),
+      import('@fontsource/jersey-10/latin-ext-400.css'),
       import('@fontsource/jersey-15/latin-400.css'),
+      import('@fontsource/jersey-15/latin-ext-400.css'),
       import('@fontsource/tiny5/latin-400.css'),
+      import('@fontsource/tiny5/latin-ext-400.css'),
     ]),
     faces: ['400 16px "Jersey 10"', '400 16px "Jersey 15"', '400 16px "Tiny5"'],
-    sample: 'Aa09',
+    sample: 'Aa09ğİşĞŞçöü',
   },
   ja: {
     id: 'ja',
@@ -114,7 +117,7 @@ export const FONT_SETS = Object.freeze({
 /**
  * What the loader reports (`window.__luminati.fonts` on the game page).
  * @typedef {object} FontReport
- * @property {'en'|'ja'|'zh'} lang
+ * @property {'en'|'ja'|'zh'|'tr'} lang
  * @property {FontMode} mode
  * @property {number} px the scale the aliases are built for (device px per art px)
  * @property {{ latin: FontSource, ja?: FontSource, zh?: FontSource }} sources
@@ -356,7 +359,7 @@ export class FontLoader {
    *   mode: default `resolveFontMode()`; px: the scale to build the aliases for (2)
    */
   constructor({ lang = 'en', mode = resolveFontMode(), px = 2 } = {}) {
-    /** @type {'en'|'ja'|'zh'} */
+    /** @type {'en'|'ja'|'zh'|'tr'} */
     this.lang = lang === 'ja' || lang === 'zh' ? lang : 'en';
     /** @type {FontMode} */
     this.mode = FONT_MODES.includes(mode) ? mode : 'auto';

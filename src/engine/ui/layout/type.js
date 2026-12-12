@@ -263,8 +263,12 @@ export const roles = () => { sync(); return /** @type {Readonly<Record<RoleId, R
 export const lang = () => { sync(); return LANG; };
 /** True when the page's language breaks lines between characters (Japanese, Chinese). */
 export const cjk = () => isCJK(getLang());
-/** Today's names and headings are capitals in English; CJK has no case. @param {unknown} s */
-export const UP = (s) => (cjk() ? String(s) : String(s).toUpperCase());
+/** Today's names and headings are capitals in English; CJK has no case; Turkish folds i → İ. @param {unknown} s */
+export const UP = (s) => {
+  const str = String(s);
+  if (cjk()) return str;
+  return (getLang() === 'tr' || /[çğıİşöüÇĞÖŞÜâÂ]/.test(str)) ? str.toLocaleUpperCase('tr') : str.toUpperCase();
+};
 /** G's name style: the name role with one art px of tracking (English). */
 export const NAME = Object.freeze({ font: /** @type {RoleId} */ ('name'), track: 1 });
 
