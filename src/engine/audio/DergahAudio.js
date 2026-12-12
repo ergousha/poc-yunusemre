@@ -1,6 +1,6 @@
 /**
  * DergahAudio.js — Procedural Web Audio soundscape, SFX, and solo Anatolian Ney flute
- * for the Yunus Emre ("Huzur ve Niyet" / "Eğri Odun") demo.
+ * for the Yunus Can ("Huzur ve Niyet" / "Eğri Odun") demo.
  *
  * - SFX: doorCreak, stepKilim, stepLeaves, ropeGrab, axeGrab, woodChop, woodPick, woodDrop, tesbihPlace
  * - Ambience layers: wind_muffled (low-passed wind heard through stone walls), zikir (whisper-level

@@ -313,7 +313,7 @@ const table = {
     'load.warmup': 'Işıklar ısınıyor',
     'load.ready': 'Hazır',
 
-    'page.title': '{name} — Yunus Emre Demosu',
+    'page.title': '{name} — Yunus Can Demosu',
     'error.load': '{what} yüklenemedi: {why}',
     'error.campaign': '"{name}" bölümü',
     'error.level': '"{name}" haritası',

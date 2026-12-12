@@ -1,5 +1,5 @@
 /**
- * Procedural 16-PPU pixel-art textures for the Yunus Emre Dergâh campaign:
+ * Procedural 16-PPU pixel-art textures for the Yunus Can Dergâh campaign:
  * hand-woven Anatolian kilims, white sheepskin fleece, warm Anatolian limestone walls,
  * aged walnut beams, and straight/crooked oak firewood.
  *

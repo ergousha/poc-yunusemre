@@ -12,7 +12,7 @@ pose taptuk meditate
 shot on esik_ots yaw 14 pitch 12 dist 7.4 fov 28 lift 0.65 1.8
 face player taptuk
 pose player niyaz
-Yunus Emre: Destur var mıdır Şeyhim? #line:D579E5784620468D8BD5153F6AA89440
+Yunus Can: Destur var mıdır Şeyhim? #line:D579E5784620468D8BD5153F6AA89440
 set dergah_hush
 wait 2.0
 shot on taptuk yaw -10 pitch 11 dist 5.3 fov 26 lift 0.55 1.1
@@ -37,20 +37,20 @@ pose player kneel_sit
 pose taptuk sit_alert
 shot on sohbet_kadraj yaw 52 pitch 11 dist 7.6 fov 27 lift 0.6 1.4
 Taptuk Emre: Hoş geldin oğul. Sabahtan beri avluda bir gölge gibi dolanırsın. Gönlün bugün biraz dalgalı görünür, yüzünden okunur. #line:E3D67BE3D88BFFAA25790CB243E480A9
-Yunus Emre: Bağışla Şeyhim... Günlerdir bu eşikte hizmet ederim, aş taşırım, su çekerim. Lakin içimdeki şu sızı bir türlü dinmez. Sanki bir şey eksik... Sanki ne kadar çalışsam da yerimde sayarım. #line:391B70AEAC888B1031BC7201E298914B
+Yunus Can: Bağışla Şeyhim... Günlerdir bu eşikte hizmet ederim, aş taşırım, su çekerim. Lakin içimdeki şu sızı bir türlü dinmez. Sanki bir şey eksik... Sanki ne kadar çalışsam da yerimde sayarım. #line:391B70AEAC888B1031BC7201E298914B
 shot on ocak_kadraj yaw 24 pitch 13 dist 6.4 fov 26 lift 0.6 1.2
 Taptuk Emre: Ocağa bak Yunus'um. Ateşin harı azalmış, közü kalmış. İnsan gönlü de öyledir; içine odun atılmazsa, emek verilmezse soğur. Eksik olan dışarıda değildir oğul, lakin kişi kendini bazen elinin terinde bulur. #line:93B0FBB386D8764C9F793409A62BFAFB
 shot on sohbet_kadraj yaw 52 pitch 11 dist 7.6 fov 27 lift 0.6 1.0
-Yunus Emre: Emret Şeyhim, ne hizmet düşerse başım üstüne. #line:4EE58DBC8F7D00AE1633CBF5D2318ADD
+Yunus Can: Emret Şeyhim, ne hizmet düşerse başım üstüne. #line:4EE58DBC8F7D00AE1633CBF5D2318ADD
 Taptuk Emre: Kış kapıya dayandı, geceler ayaza kesti. Yolcu gelir, garip gelir; bu dergâhın ocağı sönmemeli, kazanı kaynamalı. Var git yukarıki ormana, dergâh için odun topla. #line:4013527BE85329E568C97EE0FB2C846F
 pose player none
-Yunus Emre: Eyvallah Şeyhim. Urganımı alıp hemen yola koyulurum. #line:31D81E619093588EBD55398F9A41511C
+Yunus Can: Eyvallah Şeyhim. Urganımı alıp hemen yola koyulurum. #line:31D81E619093588EBD55398F9A41511C
 pose taptuk hand_raise
 shot on taptuk yaw 16 pitch 10 dist 5.1 fov 25 lift 0.55 0.9
 Taptuk Emre: Yalnız bir şeyi unutma Yunus'um... Bu kapıdan içeri ne girerse, senin niyetin de onunla birlikte girer. Getirdiğin yük, gönlünün aynasıdır. #line:DDFC43188C7C20D4D0607BF45A170878
 shot on sohbet_kadraj yaw 48 pitch 11 dist 7.4 fov 27 lift 0.6 0.8
 pose player niyaz
-Yunus Emre: Sözün başım gözüm üstüne Şeyhim. Desturunla... #line:D738A9908CBCCAB7B8FB86CF441A2938
+Yunus Can: Sözün başım gözüm üstüne Şeyhim. Desturunla... #line:D738A9908CBCCAB7B8FB86CF441A2938
 pose taptuk sit_alert
 Taptuk Emre: Yolun açık, gönlün ferah olsun oğul. #line:87E1F279EAC59E877406C1CF9AE58F37
 shot on sohbet_kadraj yaw 28 pitch 14 dist 8.2 fov 28 lift 0.6 0.8
@@ -136,12 +136,12 @@ if egri_odun = 0
   Taptuk Emre: Yunus'um, koca ormanda hiç mi eğri odun yoktu? #line:177A78246C93AEB6252BA8EA69850C1D
   shot on player yaw -18 pitch 11 dist 5.2 fov 25 lift 0.55 1.1
   pose player niyaz
-  Yunus Emre: Vardı Şeyhim... Lakin bu dergâhtan içeri eğri odun yakışmaz. #line:47821FA800ED49F3579CCAC317177A7A
+  Yunus Can: Vardı Şeyhim... Lakin bu dergâhtan içeri eğri odun yakışmaz. #line:47821FA800ED49F3579CCAC317177A7A
   wait 1.2
   fade out 1.5
-  title YUNUS EMRE | Bu dergâhtan içeri eğri odun yakışmaz. #line:BE0AF0B2EB0C45B29ED402CCFF929EC7
+  title YUNUS CAN | Bu dergâhtan içeri eğri odun yakışmaz. #line:BE0AF0B2EB0C45B29ED402CCFF929EC7
   fade in 0.7
-  ending egri-odun YUNUS EMRE | Bu dergâhtan içeri eğri odun yakışmaz. #line:8C0019B360C2E1270BC6475C0401B1D2
+  ending egri-odun YUNUS CAN | Bu dergâhtan içeri eğri odun yakışmaz. #line:8C0019B360C2E1270BC6475C0401B1D2
 else
   set final_egri
   shot on avlu_final yaw 22 pitch 12 dist 7.4 fov 28 lift 0.6 1.3
@@ -152,6 +152,6 @@ else
   Taptuk Emre: Eline sağlık oğul, ocak yanar elbet. Lakin eğri odun ocağa sığmaz, dumanı göz yakar. Yarın bir kez daha bak bakalım ormana... #line:F41F6814C70AED390DA7107F76A5CE0C
   wait 1.2
   fade out 1.5
-  title YUNUS EMRE | Getirdiğin yük, gönlünün aynasıdır. #line:6621879113C19281D5E032A925D5E159
+  title YUNUS CAN | Getirdiğin yük, gönlünün aynasıdır. #line:6621879113C19281D5E032A925D5E159
   fade in 0.7
-  ending egri-dal YUNUS EMRE | Yarın bir kez daha bak bakalım ormana... #line:74F83811F34ECA54E468C734A2666724
+  ending egri-dal YUNUS CAN | Yarın bir kez daha bak bakalım ormana... #line:74F83811F34ECA54E468C734A2666724

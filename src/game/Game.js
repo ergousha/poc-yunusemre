@@ -590,7 +590,7 @@ export class Game {
    * Build everything (async; reports progress for the loading indicator).
    * @param {(fraction:number, label:string) => void} [onProgress]
    */
-  async init(onProgress = () => {}) {
+  async init(onProgress = () => { }) {
     const t0 = performance.now();
     // a right click opens no browser menu anywhere in the game (the loading screen, the title, the
     // world, the UI) — a text field (the debug panel's) keeps its own; combat levels also read the
@@ -675,7 +675,7 @@ export class Game {
     // with a cutscene, the tab: no tab flashing up for the moment before the legend comes)
     ui.hud.showHelp(false, { tab: false });
     this._syncDergahBindings();
-    const isDergahUi = () => !!(this.envNow?.dergah || this.campaign?.campaign?.name?.startsWith('Yunus Emre'));
+    const isDergahUi = () => !!(this.envNow?.dergah || this.campaign?.campaign?.name?.startsWith('Yunus Can'));
     const uiSfx = (name, vol) => {
       if (isDergahUi()) {
         const mapped = name === 'open' ? 'neyOpen'
@@ -916,7 +916,7 @@ export class Game {
         groups: this.level.objects.filter((o) => o.type === 'critters'),
       });
     }
-    this.npcById = new Map(this.npcs.map((n) => /** @type {[string, Npc]} */ ([n.id, n])));
+    this.npcById = new Map(this.npcs.map((n) => /** @type {[string, Npc]} */([n.id, n])));
     // chickens scatter from the player and from villagers who chase them
     this._threats = [this.player.position, ...this.npcs.filter((n) => n.behaviour === 'chase').map((n) => n.position)];
     this._npcCtx = { player: this.player.position, chickens: this.critters.chickens, game: this };
@@ -947,7 +947,7 @@ export class Game {
     this._actorEmissives = [];
     for (const s of actors) {
       // (character sprites are lit: MeshLambertMaterial)
-      this._actorEmissives.push(this.lighting.registerEmissive(/** @type {THREE.MeshLambertMaterial} */ (s.material), SPRITE_FILL));
+      this._actorEmissives.push(this.lighting.registerEmissive(/** @type {THREE.MeshLambertMaterial} */(s.material), SPRITE_FILL));
       if (kept) continue;
       // big / combat level: the sun-facing shadow quad (it draws nothing in the colour pass) only
       // takes a draw call in the shadow pass
@@ -1146,7 +1146,7 @@ export class Game {
    *   set aside to attach again; keep: set the level left aside instead of releasing it
    * @returns {Promise<{ aside: KeptLevel|null }>} aside: the level left, set aside (`keep`)
    */
-  async swapLevel(level, { spawn = level.spawn, source = '', onProgress = () => {}, prepared = null, kept = null, keep = false } = {}) {
+  async swapLevel(level, { spawn = level.spawn, source = '', onProgress = () => { }, prepared = null, kept = null, keep = false } = {}) {
     const prevMode = this.mode;
     this.mode = 'travel';
     this.toggleMap(false);

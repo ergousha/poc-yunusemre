@@ -3,7 +3,7 @@ import { DERGAH_TEXTURE_NAMES } from '../pixel/textures/names.js';
 import { dergahTextures } from '../pixel/textures/dergah.js';
 
 /**
- * DergahKitParts — procedural 3D builders and textures for the Yunus Emre Anatolian Dergâh demo.
+ * DergahKitParts — procedural 3D builders and textures for the Yunus Can Anatolian Dergâh demo.
  *
  * @import { PropFactory, PropResult } from './Props.js'
  * @import { DergahKitParts } from './DergahKit.js'

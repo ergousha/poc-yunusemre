@@ -2,7 +2,7 @@ import { OWNED, ownerOf } from '../level/Owners.js';
 import { DERGAH_TEXTURE_NAMES } from '../pixel/textures/names.js';
 
 /**
- * DergahKit — lazy-loaded prop & texture kit for the Yunus Emre Anatolian Dergâh demo:
+ * DergahKit — lazy-loaded prop & texture kit for the Yunus Can Anatolian Dergâh demo:
  * sheepskin (`koyun postu`), carved wooden lectern (`rahle`), hand-woven Anatolian kilims,
  * wooden dergâh door & ceiling beams, hemp rope coil (`urgan`), woodcutter's axe (`balta`),
  * straight/crooked firewood logs (`wood_log`), and courtyard firewood drop rack.

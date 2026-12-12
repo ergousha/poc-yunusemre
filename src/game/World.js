@@ -380,7 +380,7 @@ export class World {
    * its end, a frame drawn as each phase begins.
    * @param {(fraction:number, label:string) => void} [onProgress]
    */
-  async build(onProgress = () => {}) {
+  async build(onProgress = () => { }) {
     const steps = this.buildSteps();
     for (let r = steps.next(); !r.done; r = steps.next()) {
       const y = r.value;
@@ -457,7 +457,7 @@ export class World {
     // into the void, the islands' undersides, the cloud sea and the sky surroundings, its textures:
     // src/engine/world/SkyKit.js, docs/contracts/SKY_CITY.md §6.6), likewise
     if (!skyKit() && levelNeedsSkyKit(level)) yield { wait: loadSkyKit() };
-    // Anatolian Dergâh kit (Yunus Emre demo props & textures: src/engine/world/DergahKit.js)
+    // Anatolian Dergâh kit (Yunus Can demo props & textures: src/engine/world/DergahKit.js)
     if (!dergahKit() && levelNeedsDergahKit(level)) yield { wait: loadDergahKit() };
 
     yield* step(0.08, t('game.load.textures'));
@@ -660,7 +660,7 @@ export class World {
       const e = this.emissiveEntries[k];
       // (the material it was registered with when the world was built)
       /** @type {ReturnType<LightingSystem['registerEmissive']> & { baseDay?: number }} */
-      const entry = this.lighting.registerEmissive(/** @type {Parameters<LightingSystem['registerEmissive']>[0]} */ (e.material), { day: e.baseDay ?? 0, night: e.night });
+      const entry = this.lighting.registerEmissive(/** @type {Parameters<LightingSystem['registerEmissive']>[0]} */(e.material), { day: e.baseDay ?? 0, night: e.night });
       entry.baseDay = entry.day;
       this.emissiveEntries[k] = entry;
     }
@@ -1094,7 +1094,7 @@ export class World {
    * @returns {{ lines: string[], keys: string[] }}
    */
   static textPagesOf(obj) {
-    const pages = textPages(/** @type {{ text?: unknown }} */ (obj).text);
+    const pages = textPages(/** @type {{ text?: unknown }} */(obj).text);
     return { lines: pages.map((p) => p.text), keys: pages.map((p) => pageKeyOf(obj, 'text', p.i)) };
   }
 
@@ -1556,7 +1556,7 @@ export class World {
     this.water?.update(dt);
     if (!view.camera) view = { focus: view.focus ?? null, camera: this.engine.camera };
     // (a sky level's surroundings: the cloud sea and the distant scenery follow the view)
-    this.skyScene?.update?.(dt, /** @type {{ focus: THREE.Vector3|null, camera: THREE.Camera }} */ (view));
+    this.skyScene?.update?.(dt, /** @type {{ focus: THREE.Vector3|null, camera: THREE.Camera }} */(view));
     this.lightPool?.update(dt, view);
     if (this.batching && view.focus) this._cullParticles(view.focus);
   }

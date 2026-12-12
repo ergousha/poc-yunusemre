@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * make-yunus-emre.mjs — Generates the complete two-level playable demo campaign:
- *   "Yunus Emre — Huzur ve Niyet (Eğri Odun)"
+ *   "Yunus Can — Huzur ve Niyet (Eğri Odun)"
  *
  * Levels:
  *   1. dergah-ici     (18×16 Anatolian Dergâh interior — stone walls, timber beams, hand-woven kilims,
@@ -615,17 +615,17 @@ function makeCampaign() {
   return {
     format: 'luminati-campaign',
     version: 1,
-    name: 'Yunus Emre — Huzur ve Niyet',
+    name: 'Yunus Can — Huzur ve Niyet',
     subtitle: 'Eğri Odun · Oynanabilir Demo',
     look: 'cinematic',
     controls: { time: false, weather: false },
     player: {
-      name: 'Yunus Emre',
+      name: 'Yunus Can',
       preset: 'traveler',
       spec: YUNUS_SPEC,
     },
     title: {
-      title: 'YUNUS EMRE',
+      title: 'YUNUS CAN',
       subtitle: 'Huzur ve Niyet · Dergâh Demosu',
       credit: 'ergousha · Luminati 2.5D Engine',
     },
@@ -719,7 +719,7 @@ function makeStoryMain() {
     },
     actors: {
       yunus: {
-        name: 'Yunus Emre',
+        name: 'Yunus Can',
         preset: 'traveler',
         portraitColor: '#b79263',
         spec: YUNUS_SPEC,
@@ -751,7 +751,7 @@ pose taptuk meditate
 shot on esik_ots yaw 14 pitch 12 dist 7.4 fov 28 lift 0.65 1.8
 face player taptuk
 pose player niyaz
-Yunus Emre: Destur var mıdır Şeyhim?
+Yunus Can: Destur var mıdır Şeyhim?
 set dergah_hush
 wait 2.0
 shot on taptuk yaw -10 pitch 11 dist 5.3 fov 26 lift 0.55 1.1
@@ -776,20 +776,20 @@ pose player kneel_sit
 pose taptuk sit_alert
 shot on sohbet_kadraj yaw 52 pitch 11 dist 7.6 fov 27 lift 0.6 1.4
 Taptuk Emre: Hoş geldin oğul. Sabahtan beri avluda bir gölge gibi dolanırsın. Gönlün bugün biraz dalgalı görünür, yüzünden okunur.
-Yunus Emre: Bağışla Şeyhim... Günlerdir bu eşikte hizmet ederim, aş taşırım, su çekerim. Lakin içimdeki şu sızı bir türlü dinmez. Sanki bir şey eksik... Sanki ne kadar çalışsam da yerimde sayarım.
+Yunus Can: Bağışla Şeyhim... Günlerdir bu eşikte hizmet ederim, aş taşırım, su çekerim. Lakin içimdeki şu sızı bir türlü dinmez. Sanki bir şey eksik... Sanki ne kadar çalışsam da yerimde sayarım.
 shot on ocak_kadraj yaw 24 pitch 13 dist 6.4 fov 26 lift 0.6 1.2
 Taptuk Emre: Ocağa bak Yunus'um. Ateşin harı azalmış, közü kalmış. İnsan gönlü de öyledir; içine odun atılmazsa, emek verilmezse soğur. Eksik olan dışarıda değildir oğul, lakin kişi kendini bazen elinin terinde bulur.
 shot on sohbet_kadraj yaw 52 pitch 11 dist 7.6 fov 27 lift 0.6 1.0
-Yunus Emre: Emret Şeyhim, ne hizmet düşerse başım üstüne.
+Yunus Can: Emret Şeyhim, ne hizmet düşerse başım üstüne.
 Taptuk Emre: Kış kapıya dayandı, geceler ayaza kesti. Yolcu gelir, garip gelir; bu dergâhın ocağı sönmemeli, kazanı kaynamalı. Var git yukarıki ormana, dergâh için odun topla.
 pose player none
-Yunus Emre: Eyvallah Şeyhim. Urganımı alıp hemen yola koyulurum.
+Yunus Can: Eyvallah Şeyhim. Urganımı alıp hemen yola koyulurum.
 pose taptuk hand_raise
 shot on taptuk yaw 16 pitch 10 dist 5.1 fov 25 lift 0.55 0.9
 Taptuk Emre: Yalnız bir şeyi unutma Yunus'um... Bu kapıdan içeri ne girerse, senin niyetin de onunla birlikte girer. Getirdiğin yük, gönlünün aynasıdır.
 shot on sohbet_kadraj yaw 48 pitch 11 dist 7.4 fov 27 lift 0.6 0.8
 pose player niyaz
-Yunus Emre: Sözün başım gözüm üstüne Şeyhim. Desturunla...
+Yunus Can: Sözün başım gözüm üstüne Şeyhim. Desturunla...
 pose taptuk sit_alert
 Taptuk Emre: Yolun açık, gönlün ferah olsun oğul.
 shot on sohbet_kadraj yaw 28 pitch 14 dist 8.2 fov 28 lift 0.6 0.8
@@ -875,12 +875,12 @@ if egri_odun = 0
   Taptuk Emre: Yunus'um, koca ormanda hiç mi eğri odun yoktu?
   shot on player yaw -18 pitch 11 dist 5.2 fov 25 lift 0.55 1.1
   pose player niyaz
-  Yunus Emre: Vardı Şeyhim... Lakin bu dergâhtan içeri eğri odun yakışmaz.
+  Yunus Can: Vardı Şeyhim... Lakin bu dergâhtan içeri eğri odun yakışmaz.
   wait 1.2
   fade out 1.5
-  title YUNUS EMRE | Bu dergâhtan içeri eğri odun yakışmaz.
+  title YUNUS CAN | Bu dergâhtan içeri eğri odun yakışmaz.
   fade in 0.7
-  ending egri-odun YUNUS EMRE | Bu dergâhtan içeri eğri odun yakışmaz.
+  ending egri-odun YUNUS CAN | Bu dergâhtan içeri eğri odun yakışmaz.
 else
   set final_egri
   shot on avlu_final yaw 22 pitch 12 dist 7.4 fov 28 lift 0.6 1.3
@@ -891,9 +891,9 @@ else
   Taptuk Emre: Eline sağlık oğul, ocak yanar elbet. Lakin eğri odun ocağa sığmaz, dumanı göz yakar. Yarın bir kez daha bak bakalım ormana...
   wait 1.2
   fade out 1.5
-  title YUNUS EMRE | Getirdiğin yük, gönlünün aynasıdır.
+  title YUNUS CAN | Getirdiğin yük, gönlünün aynasıdır.
   fade in 0.7
-  ending egri-dal YUNUS EMRE | Yarın bir kez daha bak bakalım ormana...
+  ending egri-dal YUNUS CAN | Yarın bir kez daha bak bakalım ormana...
 `;
 }
 
@@ -950,6 +950,6 @@ fs.writeFileSync(path.join(OUT, 'levels/dergah-ormani.json'), serializeLevel(der
 fs.writeFileSync(path.join(OUT, 'story/main.json'), serializeStory(storyMain));
 fs.writeFileSync(path.join(OUT, 'story/dialogue.story'), dialogueStory);
 
-console.log('Generated Yunus Emre campaign in public/campaigns/yunus-emre/:');
+console.log('Generated Yunus Can campaign in public/campaigns/yunus-emre/:');
 console.log(`  - dergah-ici.json: ${dergahIci.width}x${dergahIci.depth}, ${dergahIci.objects.length} objects`);
 console.log(`  - dergah-ormani.json: ${dergahOrmani.width}x${dergahOrmani.depth}, ${dergahOrmani.objects.length} objects`);
