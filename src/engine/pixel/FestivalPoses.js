@@ -51,6 +51,8 @@ const combatCol = (name) => PLAIN + COMBAT_POSE_NAMES.indexOf(name);
  * @typedef {{ src: string, dy?: number, flip?: boolean, fold?: number, lower?: number, fwd?: number }} PoseRecipe
  */
 
+const DERGAH_POSE_SET = new Set(['niyaz', 'kneel_sit', 'meditate', 'tesbih_kiss', 'sit_alert', 'hand_raise']);
+
 /** @type {Record<string, { front: PoseRecipe, side: PoseRecipe }>} */
 const RECIPES = {
   cower: { front: { src: 'tuck' }, side: { src: 'tuck' } },
@@ -62,12 +64,6 @@ const RECIPES = {
   dance3: { front: { src: 'spin', dy: -1, flip: true }, side: { src: 'wind', dy: -1 } },
   kneel: { front: { src: 'idle0', fold: 3 }, side: { src: 'idle0', fold: 3 } },
   bow: { front: { src: 'idle0', lower: 2 }, side: { src: 'idle0', lower: 1, fwd: 2 } },
-  niyaz: { front: { src: 'idle0', lower: 2 }, side: { src: 'idle0', lower: 1, fwd: 2 } },
-  kneel_sit: { front: { src: 'idle0', fold: 5 }, side: { src: 'idle0', fold: 5 } },
-  meditate: { front: { src: 'idle0', fold: 6 }, side: { src: 'idle0', fold: 6 } },
-  tesbih_kiss: { front: { src: 'idle0', fold: 6 }, side: { src: 'idle0', fold: 6 } },
-  sit_alert: { front: { src: 'idle0', fold: 6 }, side: { src: 'idle0', fold: 6 } },
-  hand_raise: { front: { src: 'idle0', fold: 6 }, side: { src: 'idle0', fold: 6 } },
 };
 
 /** One-row animations of the festival poses (frame lists, fps). */
@@ -114,12 +110,17 @@ export function createFestivalSheet(spec = {}) {
   DIRECTIONS.forEach((dir, row) => {
     const side = dir === 'left' || dir === 'right';
     FESTIVAL_POSE_NAMES.forEach((name, i) => {
+      const dx = (PLAIN + i) * FW;
+      const dy = row * FH;
+      if (DERGAH_POSE_SET.has(name)) {
+        const poseCanvas = _painterKit.drawDergahPose(spec, name, dir);
+        g.drawImage(poseCanvas, dx, dy);
+        return;
+      }
       const r = RECIPES[name][side ? 'side' : 'front'];
       const sc = r.src === 'idle0' ? 0 : combatCol(r.src);
       const sx = sc * FW;
       const sy = row * FH;
-      const dx = (PLAIN + i) * FW;
-      const dy = row * FH;
       /** draw rows [y0, y1) of the source frame at (ox, oy) in the target frame */
       const rows = (y0, y1, ox, oy) => {
         if (y1 <= y0) return;
@@ -143,73 +144,6 @@ export function createFestivalSheet(spec = {}) {
         g.restore();
       } else {
         g.drawImage(src, sx, sy, FW, FH, dx, dy + (r.dy ?? 0), FW, FH);
-      }
-      // Bespoke Anatolian dergâh posture details (1 px pixel art matching the sheet's outline)
-      const px = (x, y, col) => { g.fillStyle = col; g.fillRect(dx + x, dy + y, 1, 1); };
-      const rect = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(dx + x, dy + y, w, h); };
-      const SKIN = '#e0b08a';
-      const SKIN_S = '#b8825e';
-      const OUTLINE = '#1b111c';
-      const BEAD = '#3a2013';
-      const BEAD_HI = '#6e4228';
-      if (name === 'niyaz') {
-        // Right hand gently placed over the left chest (niyaz greeting)
-        if (dir === 'down') {
-          rect(16, 17, 4, 3, OUTLINE);
-          rect(17, 18, 2, 1, SKIN);
-          px(18, 19, SKIN_S);
-        } else if (dir === 'left' || dir === 'right') {
-          const hx = dir === 'left' ? 12 : 17;
-          rect(hx, 17, 3, 3, OUTLINE);
-          px(hx + 1, 18, SKIN);
-        }
-      } else if (name === 'kneel_sit') {
-        // Folded legs tucked cleanly underneath, calm hands resting on lap
-        rect(10, 27, 12, 4, OUTLINE);
-        rect(11, 28, 10, 2, '#3d3025');
-        if (dir !== 'up') {
-          rect(12, 23, 3, 2, SKIN);
-          rect(17, 23, 3, 2, SKIN);
-        }
-      } else if (name === 'meditate' || name === 'tesbih_kiss' || name === 'sit_alert' || name === 'hand_raise') {
-        // Cross-legged seated robe base (bağdaş)
-        rect(8, 26, 16, 5, OUTLINE);
-        rect(9, 27, 14, 3, '#3b332b');
-        rect(11, 28, 10, 2, '#51473c');
-        if (name === 'meditate') {
-          // Half-closed serene eyes + dark wooden tesbih held gently in hands
-          if (dir === 'down') {
-            rect(13, 15, 2, 1, SKIN_S);
-            rect(17, 15, 2, 1, SKIN_S);
-            // hands + hanging loop of dark wooden tesbih beads
-            rect(13, 23, 2, 2, SKIN);
-            rect(17, 23, 2, 2, SKIN);
-            for (const [bx, by] of [[14, 25], [15, 26], [16, 27], [17, 26], [18, 25]]) {
-              px(bx, by, BEAD);
-            }
-            px(16, 26, BEAD_HI);
-          } else if (dir === 'left' || dir === 'right') {
-            const fx = dir === 'left' ? 12 : 18;
-            rect(fx, 23, 2, 2, SKIN);
-            px(fx, 25, BEAD);
-            px(fx + (dir === 'left' ? -1 : 1), 26, BEAD_HI);
-            px(fx, 27, BEAD);
-          }
-        } else if (name === 'tesbih_kiss') {
-          // Raising dark wooden tesbih respectfully toward lips/forehead
-          const hx = dir === 'left' ? 11 : dir === 'right' ? 19 : 15;
-          rect(hx - 1, 16, 4, 3, OUTLINE);
-          rect(hx, 17, 2, 1, SKIN);
-          px(hx, 15, BEAD);
-          px(hx + 1, 14, BEAD_HI);
-          px(hx + 2, 15, BEAD);
-        } else if (name === 'hand_raise') {
-          // Calm compassionate raised hand ("Yalnız bir şeyi unutma Yunus'um...")
-          const hx = dir === 'left' ? 9 : dir === 'right' ? 20 : 19;
-          rect(hx - 1, 16, 4, 4, OUTLINE);
-          rect(hx, 17, 2, 2, SKIN);
-          px(hx, 16, SKIN_S);
-        }
       }
     });
   });

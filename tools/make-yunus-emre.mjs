@@ -16,20 +16,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeLevel, parseLevel, serializeLevel } from '../src/engine/level/LevelFormat.js';
+import { normalizeCampaign, serializeCampaign } from '../src/game/campaign/CampaignFormat.js';
+import { serializeStory } from '../src/game/campaign/StoryFormat.js';
+import { assignTextKeys, carryCampaignText, carryStoryFile, retagStoryText, seededMint } from '../src/engine/i18n/TextKeys.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'public/campaigns/yunus-emre');
+const REL = 'public/campaigns/yunus-emre';
+const OUT = path.join(ROOT, REL);
 
 const YUNUS_SPEC = {
   preset: 'traveler',
   skin: '#dfb089',
-  hair: '#3a271b',
-  hairStyle: 'short',
+  hair: '#583b26',
+  hairStyle: 'bald',
   beard: 'short',
-  beardColor: '#3a271b',
+  beardColor: '#583b26',
   hat: 'kavuk',
-  hatColor: '#b3956e',
-  hatBand: '#e5dcc9',
+  hatColor: '#b59268',
+  hatBand: '#ebe2cf',
+  weapon: 'none',
   cape: false,
   outfit: {
     style: 'robe',
@@ -38,20 +44,21 @@ const YUNUS_SPEC = {
     accent: '#4a3525',
     shirt: '#cfc2ab',
   },
-  gear: { sash: '#4a3525', boots: '#3c2b1e' },
+  gear: { sash: '#4a3525', boots: '#3c2b1e', satchel: false },
 };
 
 const TAPTUK_SPEC = {
   preset: 'elder',
   build: 'elder',
   skin: '#dcb18c',
-  hair: '#ddd8ce',
-  hairStyle: 'short',
+  hair: '#e5e0d5',
+  hairStyle: 'bald',
   beard: 'full',
-  beardColor: '#e6e1d7',
+  beardColor: '#ece7dd',
   hat: 'sarik',
-  hatColor: '#3f3227',
+  hatColor: '#4a392c',
   hatBand: '#2e6b43',
+  weapon: 'none',
   cape: false,
   outfit: {
     style: 'robe',
@@ -60,7 +67,7 @@ const TAPTUK_SPEC = {
     accent: '#c8b89a',
     shirt: '#e3dac8',
   },
-  gear: { sash: '#7c6a53', boots: '#2e241c' },
+  gear: { sash: '#7c6a53', boots: '#2e241c', satchel: false },
 };
 
 function makeDergahIci() {
@@ -184,6 +191,7 @@ function makeDergahIci() {
         x: 9.0,
         z: 4.4,
         name: 'Taptuk Emre',
+        actor: 'taptuk',
         preset: 'elder',
         facing: 'down',
         wander: 0,
@@ -192,7 +200,8 @@ function makeDergahIci() {
         action: 'none',
         item: '',
         behaviour: 'still',
-        script: 'taptuk_konus',
+        festival: true,
+        script: '',
         dialogue: [],
         spec: TAPTUK_SPEC,
       },
@@ -393,6 +402,7 @@ function makeDergahOrmani() {
       x: 13.4,
       z: 30.2,
       name: 'Taptuk Emre',
+      actor: 'taptuk',
       preset: 'elder',
       facing: 'right',
       wander: 0,
@@ -401,6 +411,7 @@ function makeDergahOrmani() {
       action: 'none',
       item: '',
       behaviour: 'still',
+      festival: true,
       script: '',
       dialogue: [],
       spec: TAPTUK_SPEC,
@@ -717,6 +728,7 @@ function makeStoryMain() {
         name: 'Taptuk Emre',
         preset: 'elder',
         portraitColor: '#c9a45c',
+        talk: 'taptuk_konus',
         spec: TAPTUK_SPEC,
       },
     },
@@ -804,6 +816,12 @@ if not destur_alindi
 if not sohbet_bitti
   call ocagin-niyeti
   stop
+if toplam_odun >= 5
+  Taptuk Emre: Sırtındaki yük tamam görünüyor Yunus'um. Odunları avluya, odunluğa bırak bakalım.
+  stop
+if has_rope and has_axe
+  Taptuk Emre: Yolun açık, gönlün ferah olsun oğul. Yukarıki orman dergâhın ardındadır.
+  stop
 : Şeyh Taptuk Emre tesbihini çekerek sessiz zikrine dönmüş. Kapı yanından urganı ve baltayı alıp yukarıki ormana çıkabilirsin.
 
 == urgan-al
@@ -879,22 +897,57 @@ else
 `;
 }
 
-// Write all campaign files cleanly (removing old placeholder level if present)
+function readPrevJson(relFile, isLevel = false) {
+  const f = path.join(ROOT, relFile);
+  if (!fs.existsSync(f)) return null;
+  try {
+    const text = fs.readFileSync(f, 'utf8');
+    return isLevel ? parseLevel(text).level : JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+function readPrevText(relFile) {
+  const f = path.join(ROOT, relFile);
+  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+}
+
+// Write all campaign files cleanly (normalized & deterministically keyed)
 fs.mkdirSync(path.join(OUT, 'levels'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'story'), { recursive: true });
 const oldStarter = path.join(OUT, 'levels/baslangic-koyu.json');
 if (fs.existsSync(oldStarter)) fs.unlinkSync(oldStarter);
 
-const dergahIci = makeDergahIci();
-const dergahOrmani = makeDergahOrmani();
-const campaign = makeCampaign();
-const storyMain = makeStoryMain();
-const dialogueStory = makeDialogueStory();
+const dergahIci = normalizeLevel(makeDergahIci()).level;
+assignTextKeys(dergahIci, {
+  previous: readPrevJson(`${REL}/levels/dergah-ici.json`, true),
+  mint: seededMint(`${REL}/levels/dergah-ici.json`),
+});
 
-fs.writeFileSync(path.join(OUT, 'campaign.json'), `${JSON.stringify(campaign, null, 2)}\n`);
-fs.writeFileSync(path.join(OUT, 'levels/dergah-ici.json'), `${JSON.stringify(dergahIci, null, 2)}\n`);
-fs.writeFileSync(path.join(OUT, 'levels/dergah-ormani.json'), `${JSON.stringify(dergahOrmani, null, 2)}\n`);
-fs.writeFileSync(path.join(OUT, 'story/main.json'), `${JSON.stringify(storyMain, null, 2)}\n`);
+const dergahOrmani = normalizeLevel(makeDergahOrmani()).level;
+assignTextKeys(dergahOrmani, {
+  previous: readPrevJson(`${REL}/levels/dergah-ormani.json`, true),
+  mint: seededMint(`${REL}/levels/dergah-ormani.json`),
+});
+
+const campaignRaw = makeCampaign();
+carryCampaignText(readPrevJson(`${REL}/campaign.json`), campaignRaw, seededMint(`${REL}/campaign.json`));
+const campaign = normalizeCampaign(campaignRaw).campaign;
+
+const storyMain = makeStoryMain();
+carryStoryFile(readPrevJson(`${REL}/story/main.json`), storyMain, seededMint(`${REL}/story/main.json`));
+
+const dialogueStory = retagStoryText(
+  readPrevText(`${REL}/story/dialogue.story`),
+  makeDialogueStory(),
+  seededMint(`${REL}/story/dialogue.story`),
+);
+
+fs.writeFileSync(path.join(OUT, 'campaign.json'), serializeCampaign(campaign));
+fs.writeFileSync(path.join(OUT, 'levels/dergah-ici.json'), serializeLevel(dergahIci));
+fs.writeFileSync(path.join(OUT, 'levels/dergah-ormani.json'), serializeLevel(dergahOrmani));
+fs.writeFileSync(path.join(OUT, 'story/main.json'), serializeStory(storyMain));
 fs.writeFileSync(path.join(OUT, 'story/dialogue.story'), dialogueStory);
 
 console.log('Generated Yunus Emre campaign in public/campaigns/yunus-emre/:');

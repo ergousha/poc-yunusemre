@@ -8,81 +8,33 @@
   "width": 48,
   "depth": 42,
   "waterLevel": 0.4,
-  "water": {
-    "flow": [
-      0,
-      0.35
-    ],
-    "reflect": 0.2,
-    "neutral": 0.2
-  },
-  "environment": {
-    "timeOfDay": 16.5,
-    "clock": false,
-    "weather": "clear",
-    "season": "autumn",
-    "border": "forest",
-    "outerScenery": true,
-    "godRays": true,
-    "dust": true,
-    "music": true,
-    "dergah": true,
-    "interactKey": "E",
-    "soundtrack": {
-      "explore": "ney_autumn"
-    },
-    "camera": null,
-    "highGround": null
-  },
-  "spawn": {
-    "x": 11.5,
-    "z": 30.8,
-    "facing": "down"
-  },
+  "water": {"flow":[0,0.35],"reflect":0.2,"neutral":0.2},
+  "environment": {"timeOfDay":16.5,"clock":false,"weather":"clear","border":"forest","outerScenery":true,"godRays":true,"dust":true,"music":true,"camera":null,"highGround":null,"season":"autumn","dergah":true,"interactKey":"E","soundtrack":{"explore":"ney_autumn"}},
+  "spawn": {"x":11.5,"z":30.8,"facing":"down"},
   "legend": {
-    "g": {
-      "top": "autumn_grass",
-      "side": "cliff",
-      "lip": "autumn_grass_side",
-      "walkable": true
-    },
-    "L": {
-      "top": "fallen_leaves",
-      "side": "cliff",
-      "lip": "autumn_grass_side",
-      "walkable": true
-    },
-    ".": {
-      "top": "dirt_path",
-      "side": "dirt_side",
-      "walkable": true
-    },
-    "c": {
-      "top": "cobblestone",
-      "side": "stone_wall",
-      "walkable": true
-    },
-    "k": {
-      "top": "stone_tiles",
-      "side": "stone_wall",
-      "walkable": true
-    },
-    "^": {
-      "top": "cobblestone",
-      "side": "stone_wall",
-      "riser": "stone_wall",
-      "stairs": "N",
-      "walkable": true
-    },
-    "T": {
-      "top": "autumn_grass",
-      "side": "cliff",
-      "lip": "autumn_grass_side",
-      "walkable": false
-    },
-    " ": {
-      "void": true
-    }
+    "g": {"top":"autumn_grass","side":"cliff","lip":"autumn_grass_side","walkable":true},
+    "G": {"top":"grass_dark","side":"cliff","lip":"grass_side","walkable":true},
+    "f": {"top":"grass_flowers","side":"cliff","lip":"grass_side","walkable":true},
+    "F": {"top":"farmland","side":"dirt_side","walkable":true},
+    "s": {"top":"sand","side":"dirt_side","walkable":true},
+    "m": {"top":"moss_stone","side":"cliff","walkable":true},
+    ".": {"top":"dirt_path","side":"dirt_side","walkable":true},
+    "d": {"top":"dirt","side":"dirt_side","walkable":true},
+    "c": {"top":"cobblestone","side":"stone_wall","walkable":true},
+    "k": {"top":"stone_tiles","side":"stone_wall","walkable":true},
+    "b": {"top":"wood_deck","side":"wood_planks_dark","walkable":true},
+    "~": {"top":"riverbed","side":"cliff","water":true,"walkable":false},
+    "p": {"top":"riverbed","side":"cliff","water":true,"walkable":false,"flow":0.45},
+    "w": {"top":"riverbed","side":"cliff","water":true,"walkable":false,"flow":2.2},
+    "o": {"top":"riverbed","side":"cliff","water":true,"walkable":false,"flow":0},
+    "^": {"top":"cobblestone","side":"stone_wall","riser":"stone_wall","stairs":"N","walkable":true},
+    "v": {"top":"cobblestone","side":"stone_wall","riser":"stone_wall","stairs":"S","walkable":true},
+    ">": {"top":"cobblestone","side":"stone_wall","riser":"stone_wall","stairs":"E","walkable":true},
+    "<": {"top":"cobblestone","side":"stone_wall","riser":"stone_wall","stairs":"W","walkable":true},
+    "T": {"top":"autumn_grass","side":"cliff","lip":"autumn_grass_side","walkable":false},
+    "x": {"top":"moss_stone","side":"cliff","walkable":false},
+    " ": {"void":true},
+    "L": {"top":"fallen_leaves","side":"cliff","lip":"autumn_grass_side","walkable":true}
   },
   "tiles": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -173,909 +125,75 @@
     "333333333333333333333333333333333333333333333333"
   ],
   "objects": [
-    {
-      "id": "dergah_binasi",
-      "type": "house",
-      "x": 11.5,
-      "z": 27.2,
-      "rotation": 0,
-      "name": "Taptuk Emre Dergâhı",
-      "light": true,
-      "text": [
-        "Taş duvarların ardından ocağın sıcaklığı ve huzurlu bir sessizlik hissediliyor."
-      ],
-      "opts": {
-        "width": 5.5,
-        "depth": 3.8,
-        "stories": 1,
-        "wall": "dergah_stone",
-        "upperWall": "",
-        "roof": "roof_slate",
-        "chimney": true,
-        "shutters": true,
-        "sign": false,
-        "doorHood": true,
-        "woodpile": false,
-        "gableFront": false,
-        "seed": 19
-      }
-    },
-    {
-      "id": "avlu_kuyu",
-      "type": "well",
-      "x": 18.8,
-      "z": 27.4,
-      "rotation": 0,
-      "text": [
-        "Avlu kuyusunun suyu buz gibi."
-      ],
-      "opts": {
-        "roof": "wood_planks"
-      }
-    },
-    {
-      "id": "avlu_bank",
-      "type": "bench",
-      "x": 8,
-      "z": 33.4,
-      "rotation": 0.3,
-      "opts": {
-        "length": 1.8,
-        "back": true
-      }
-    },
-    {
-      "id": "avlu_fener",
-      "type": "lamppost",
-      "x": 14.5,
-      "z": 30.8,
-      "rotation": 0,
-      "opts": {
-        "style": "arm"
-      }
-    },
-    {
-      "id": "odunluk_bos",
-      "type": "woodpile_drop",
-      "x": 15.8,
-      "z": 27.6,
-      "rotation": 0,
-      "opts": {
-        "filled": "none"
-      },
-      "unless": "odunlar_birakildi"
-    },
-    {
-      "id": "odunluk_duz",
-      "type": "woodpile_drop",
-      "x": 15.8,
-      "z": 27.6,
-      "rotation": 0,
-      "opts": {
-        "filled": "straight"
-      },
-      "when": "final_duz"
-    },
-    {
-      "id": "odunluk_egri",
-      "type": "woodpile_drop",
-      "x": 15.8,
-      "z": 27.6,
-      "rotation": 0,
-      "opts": {
-        "filled": "crooked"
-      },
-      "when": "final_egri"
-    },
-    {
-      "id": "avlu_tabela",
-      "type": "signpost",
-      "x": 20.6,
-      "z": 29.4,
-      "rotation": -0.15,
-      "speaker": "Tabela",
-      "text": [
-        "↑ {Yukarı Orman} · ← {Dergâh Avlusu}"
-      ],
-      "opts": {
-        "boards": 2
-      }
-    },
-    {
-      "id": "taptuk",
-      "type": "npc",
-      "x": 13.4,
-      "z": 30.2,
-      "name": "Taptuk Emre",
-      "preset": "elder",
-      "facing": "right",
-      "wander": 0,
-      "speed": 0.6,
-      "portraitColor": "#c9a45c",
-      "action": "none",
-      "item": "",
-      "behaviour": "still",
-      "script": "",
-      "dialogue": [],
-      "spec": {
-        "preset": "elder",
-        "build": "elder",
-        "skin": "#dcb18c",
-        "hair": "#ddd8ce",
-        "hairStyle": "short",
-        "beard": "full",
-        "beardColor": "#e6e1d7",
-        "hat": "sarik",
-        "hatColor": "#3f3227",
-        "hatBand": "#2e6b43",
-        "cape": false,
-        "outfit": {
-          "style": "robe",
-          "top": "#443b33",
-          "bottom": "#2f2822",
-          "accent": "#c8b89a",
-          "shirt": "#e3dac8"
-        },
-        "gear": {
-          "sash": "#7c6a53",
-          "boots": "#2e241c"
-        }
-      },
-      "when": "final_basladi"
-    },
-    {
-      "id": "avlu_final",
-      "type": "marker",
-      "x": 14.8,
-      "z": 29.5
-    },
-    {
-      "id": "yunus_final",
-      "type": "marker",
-      "x": 15.6,
-      "z": 30.2
-    },
-    {
-      "id": "prop_egri_1",
-      "type": "wood_log",
-      "x": 24.4,
-      "z": 32.2,
-      "rotation": 0.4,
-      "opts": {
-        "kind": "crooked",
-        "seed": 1
-      },
-      "unless": "alindi_egri_1"
-    },
-    {
-      "id": "ev_egri_1",
-      "type": "event",
-      "minX": 23.299999999999997,
-      "maxX": 25.5,
-      "minZ": 31.1,
-      "maxZ": 33.300000000000004,
-      "on": "use",
-      "label": "Odunu Al",
-      "once": true,
-      "unless": "alindi_egri_1",
-      "run": [
-        "set alindi_egri_1",
-        "call egri-odun-al"
-      ]
-    },
-    {
-      "id": "prop_egri_2",
-      "type": "wood_log",
-      "x": 28.2,
-      "z": 28.4,
-      "rotation": -0.7,
-      "opts": {
-        "kind": "crooked",
-        "seed": 1
-      },
-      "unless": "alindi_egri_2"
-    },
-    {
-      "id": "ev_egri_2",
-      "type": "event",
-      "minX": 27.099999999999998,
-      "maxX": 29.3,
-      "minZ": 27.299999999999997,
-      "maxZ": 29.5,
-      "on": "use",
-      "label": "Odunu Al",
-      "once": true,
-      "unless": "alindi_egri_2",
-      "run": [
-        "set alindi_egri_2",
-        "call egri-odun-al"
-      ]
-    },
-    {
-      "id": "prop_egri_3",
-      "type": "wood_log",
-      "x": 33.4,
-      "z": 26.2,
-      "rotation": 1.1,
-      "opts": {
-        "kind": "crooked",
-        "seed": 1
-      },
-      "unless": "alindi_egri_3"
-    },
-    {
-      "id": "ev_egri_3",
-      "type": "event",
-      "minX": 32.3,
-      "maxX": 34.5,
-      "minZ": 25.099999999999998,
-      "maxZ": 27.3,
-      "on": "use",
-      "label": "Odunu Al",
-      "once": true,
-      "unless": "alindi_egri_3",
-      "run": [
-        "set alindi_egri_3",
-        "call egri-odun-al"
-      ]
-    },
-    {
-      "id": "prop_egri_4",
-      "type": "wood_log",
-      "x": 37.6,
-      "z": 28.8,
-      "rotation": -0.3,
-      "opts": {
-        "kind": "crooked",
-        "seed": 1
-      },
-      "unless": "alindi_egri_4"
-    },
-    {
-      "id": "ev_egri_4",
-      "type": "event",
-      "minX": 36.5,
-      "maxX": 38.7,
-      "minZ": 27.7,
-      "maxZ": 29.900000000000002,
-      "on": "use",
-      "label": "Odunu Al",
-      "once": true,
-      "unless": "alindi_egri_4",
-      "run": [
-        "set alindi_egri_4",
-        "call egri-odun-al"
-      ]
-    },
-    {
-      "id": "prop_egri_5",
-      "type": "wood_log",
-      "x": 27.2,
-      "z": 22.8,
-      "rotation": 0.8,
-      "opts": {
-        "kind": "crooked",
-        "seed": 1
-      },
-      "unless": "alindi_egri_5"
-    },
-    {
-      "id": "ev_egri_5",
-      "type": "event",
-      "minX": 26.099999999999998,
-      "maxX": 28.3,
-      "minZ": 21.7,
-      "maxZ": 23.900000000000002,
-      "on": "use",
-      "label": "Odunu Al",
-      "once": true,
-      "unless": "alindi_egri_5",
-      "run": [
-        "set alindi_egri_5",
-        "call egri-odun-al"
-      ]
-    },
-    {
-      "id": "prop_duz_1",
-      "type": "wood_log",
-      "x": 11.4,
-      "z": 10.2,
-      "rotation": 0.2,
-      "opts": {
-        "kind": "straight",
-        "seed": 2
-      },
-      "unless": "alindi_duz_1"
-    },
-    {
-      "id": "ev_duz_1",
-      "type": "event",
-      "minX": 10.25,
-      "maxX": 12.55,
-      "minZ": 9.049999999999999,
-      "maxZ": 11.35,
-      "on": "use",
-      "label": "Odunu Kes ve Al",
-      "once": true,
-      "unless": "alindi_duz_1",
-      "run": [
-        "set alindi_duz_1",
-        "call duz-odun-al"
-      ]
-    },
-    {
-      "id": "prop_duz_2",
-      "type": "wood_log",
-      "x": 14,
-      "z": 7.4,
-      "rotation": -0.4,
-      "opts": {
-        "kind": "straight",
-        "seed": 2
-      },
-      "unless": "alindi_duz_2"
-    },
-    {
-      "id": "ev_duz_2",
-      "type": "event",
-      "minX": 12.85,
-      "maxX": 15.15,
-      "minZ": 6.25,
-      "maxZ": 8.55,
-      "on": "use",
-      "label": "Odunu Kes ve Al",
-      "once": true,
-      "unless": "alindi_duz_2",
-      "run": [
-        "set alindi_duz_2",
-        "call duz-odun-al"
-      ]
-    },
-    {
-      "id": "prop_duz_3",
-      "type": "wood_log",
-      "x": 21.8,
-      "z": 6.4,
-      "rotation": 0.1,
-      "opts": {
-        "kind": "straight",
-        "seed": 2
-      },
-      "unless": "alindi_duz_3"
-    },
-    {
-      "id": "ev_duz_3",
-      "type": "event",
-      "minX": 20.650000000000002,
-      "maxX": 22.95,
-      "minZ": 5.25,
-      "maxZ": 7.550000000000001,
-      "on": "use",
-      "label": "Odunu Kes ve Al",
-      "once": true,
-      "unless": "alindi_duz_3",
-      "run": [
-        "set alindi_duz_3",
-        "call duz-odun-al"
-      ]
-    },
-    {
-      "id": "prop_duz_4",
-      "type": "wood_log",
-      "x": 26.6,
-      "z": 7.2,
-      "rotation": -0.25,
-      "opts": {
-        "kind": "straight",
-        "seed": 2
-      },
-      "unless": "alindi_duz_4"
-    },
-    {
-      "id": "ev_duz_4",
-      "type": "event",
-      "minX": 25.450000000000003,
-      "maxX": 27.75,
-      "minZ": 6.050000000000001,
-      "maxZ": 8.35,
-      "on": "use",
-      "label": "Odunu Kes ve Al",
-      "once": true,
-      "unless": "alindi_duz_4",
-      "run": [
-        "set alindi_duz_4",
-        "call duz-odun-al"
-      ]
-    },
-    {
-      "id": "prop_duz_5",
-      "type": "wood_log",
-      "x": 35.4,
-      "z": 8.6,
-      "rotation": 0.35,
-      "opts": {
-        "kind": "straight",
-        "seed": 2
-      },
-      "unless": "alindi_duz_5"
-    },
-    {
-      "id": "ev_duz_5",
-      "type": "event",
-      "minX": 34.25,
-      "maxX": 36.55,
-      "minZ": 7.449999999999999,
-      "maxZ": 9.75,
-      "on": "use",
-      "label": "Odunu Kes ve Al",
-      "once": true,
-      "unless": "alindi_duz_5",
-      "run": [
-        "set alindi_duz_5",
-        "call duz-odun-al"
-      ]
-    },
-    {
-      "id": "prop_duz_6",
-      "type": "wood_log",
-      "x": 39.2,
-      "z": 11.2,
-      "rotation": -0.5,
-      "opts": {
-        "kind": "straight",
-        "seed": 2
-      },
-      "unless": "alindi_duz_6"
-    },
-    {
-      "id": "ev_duz_6",
-      "type": "event",
-      "minX": 38.050000000000004,
-      "maxX": 40.35,
-      "minZ": 10.049999999999999,
-      "maxZ": 12.35,
-      "on": "use",
-      "label": "Odunu Kes ve Al",
-      "once": true,
-      "unless": "alindi_duz_6",
-      "run": [
-        "set alindi_duz_6",
-        "call duz-odun-al"
-      ]
-    },
-    {
-      "id": "agac_1",
-      "type": "tree",
-      "x": 5.5,
-      "z": 23,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 5,
-        "seed": 30
-      }
-    },
-    {
-      "id": "agac_2",
-      "type": "tree",
-      "x": 8.8,
-      "z": 20.4,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 4.8,
-        "seed": 47
-      }
-    },
-    {
-      "id": "agac_3",
-      "type": "tree",
-      "x": 14.5,
-      "z": 21.5,
-      "collider": true,
-      "opts": {
-        "kind": "autumn",
-        "height": 4.9,
-        "seed": 64
-      }
-    },
-    {
-      "id": "agac_4",
-      "type": "tree",
-      "x": 19.2,
-      "z": 20,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 5.2,
-        "seed": 81
-      }
-    },
-    {
-      "id": "agac_5",
-      "type": "tree",
-      "x": 5.5,
-      "z": 36.2,
-      "collider": true,
-      "opts": {
-        "kind": "autumn",
-        "height": 4.7,
-        "seed": 98
-      }
-    },
-    {
-      "id": "agac_6",
-      "type": "tree",
-      "x": 6.4,
-      "z": 37.8,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 4.6,
-        "seed": 115
-      }
-    },
-    {
-      "id": "agac_7",
-      "type": "tree",
-      "x": 22.8,
-      "z": 36.2,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 5,
-        "seed": 132
-      }
-    },
-    {
-      "id": "agac_8",
-      "type": "tree",
-      "x": 32.5,
-      "z": 35.6,
-      "collider": true,
-      "opts": {
-        "kind": "autumn",
-        "height": 4.8,
-        "seed": 149
-      }
-    },
-    {
-      "id": "agac_9",
-      "type": "tree",
-      "x": 41.2,
-      "z": 33.4,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 5.1,
-        "seed": 166
-      }
-    },
-    {
-      "id": "agac_10",
-      "type": "tree",
-      "x": 42,
-      "z": 24.5,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 5.3,
-        "seed": 183
-      }
-    },
-    {
-      "id": "agac_11",
-      "type": "tree",
-      "x": 36.5,
-      "z": 21.5,
-      "collider": true,
-      "opts": {
-        "kind": "autumn",
-        "height": 4.7,
-        "seed": 200
-      }
-    },
-    {
-      "id": "agac_12",
-      "type": "tree",
-      "x": 39.8,
-      "z": 18.2,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 4.9,
-        "seed": 217
-      }
-    },
-    {
-      "id": "agac_13",
-      "type": "tree",
-      "x": 6.2,
-      "z": 12.5,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 5.2,
-        "seed": 234
-      }
-    },
-    {
-      "id": "agac_14",
-      "type": "tree",
-      "x": 6.8,
-      "z": 6.2,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 5,
-        "seed": 251
-      }
-    },
-    {
-      "id": "agac_15",
-      "type": "tree",
-      "x": 17.5,
-      "z": 11.4,
-      "collider": true,
-      "opts": {
-        "kind": "autumn",
-        "height": 4.8,
-        "seed": 268
-      }
-    },
-    {
-      "id": "agac_16",
-      "type": "tree",
-      "x": 17.6,
-      "z": 5.4,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 5.1,
-        "seed": 285
-      }
-    },
-    {
-      "id": "agac_17",
-      "type": "tree",
-      "x": 29.4,
-      "z": 11.8,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 4.9,
-        "seed": 302
-      }
-    },
-    {
-      "id": "agac_18",
-      "type": "tree",
-      "x": 30.2,
-      "z": 5.2,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 5.4,
-        "seed": 319
-      }
-    },
-    {
-      "id": "agac_19",
-      "type": "tree",
-      "x": 42.4,
-      "z": 6.4,
-      "collider": true,
-      "opts": {
-        "kind": "autumn",
-        "height": 5,
-        "seed": 336
-      }
-    },
-    {
-      "id": "agac_20",
-      "type": "tree",
-      "x": 42.8,
-      "z": 13.5,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 4.7,
-        "seed": 353
-      }
-    },
-    {
-      "id": "agac_21",
-      "type": "tree",
-      "x": 25,
-      "z": 26.2,
-      "collider": true,
-      "opts": {
-        "kind": "maple",
-        "height": 4.6,
-        "seed": 370
-      }
-    },
-    {
-      "id": "agac_22",
-      "type": "tree",
-      "x": 35,
-      "z": 31.8,
-      "collider": true,
-      "opts": {
-        "kind": "goldbirch",
-        "height": 4.8,
-        "seed": 387
-      }
-    },
-    {
-      "id": "kaya_1",
-      "type": "rock",
-      "x": 17.8,
-      "z": 14,
-      "opts": {
-        "size": 0.9,
-        "seed": 3
-      }
-    },
-    {
-      "id": "kaya_2",
-      "type": "rock",
-      "x": 31.2,
-      "z": 14,
-      "opts": {
-        "size": 0.85,
-        "seed": 7
-      }
-    },
-    {
-      "id": "kaya_3",
-      "type": "rock",
-      "x": 38.4,
-      "z": 22.8,
-      "opts": {
-        "size": 0.95,
-        "seed": 11
-      }
-    },
-    {
-      "id": "kaya_4",
-      "type": "rock",
-      "x": 9.2,
-      "z": 13.8,
-      "opts": {
-        "size": 0.75,
-        "seed": 19
-      }
-    },
-    {
-      "id": "yaprak_1",
-      "type": "emitter",
-      "x": 16,
-      "z": 30,
-      "preset": "leaves",
-      "size": [
-        18,
-        4,
-        14
-      ],
-      "count": 32,
-      "dy": 3.2
-    },
-    {
-      "id": "yaprak_2",
-      "type": "emitter",
-      "x": 30,
-      "z": 24,
-      "preset": "leaves",
-      "size": [
-        20,
-        4,
-        16
-      ],
-      "count": 40,
-      "dy": 3.5
-    },
-    {
-      "id": "yaprak_3",
-      "type": "emitter",
-      "x": 24,
-      "z": 10,
-      "preset": "leaves",
-      "size": [
-        34,
-        4,
-        12
-      ],
-      "count": 48,
-      "dy": 3.8
-    },
-    {
-      "id": "ev_orman_giris",
-      "type": "event",
-      "minX": 4,
-      "maxX": 44,
-      "minZ": 4,
-      "maxZ": 38,
-      "on": "arrive",
-      "once": true,
-      "run": [
-        "sfx doorCreak"
-      ]
-    },
-    {
-      "id": "ev_odun_tamam",
-      "type": "event",
-      "minX": 0,
-      "maxX": 48,
-      "minZ": 0,
-      "maxZ": 42,
-      "on": "change",
-      "once": true,
-      "if": "toplam_odun >= 5",
-      "run": [
-        "call odun-tamam"
-      ]
-    },
-    {
-      "id": "ev_odun_birak",
-      "type": "event",
-      "minX": 13.8,
-      "maxX": 17.8,
-      "minZ": 26.8,
-      "maxZ": 30.2,
-      "on": "use",
-      "label": "Odunları Bırak",
-      "once": false,
-      "unless": "odunlar_birakildi",
-      "run": [
-        "call odunlari-birak"
-      ]
-    },
-    {
-      "id": "exit_dergah_ici",
-      "type": "exit",
-      "minX": 10.2,
-      "maxX": 12.8,
-      "minZ": 29,
-      "maxZ": 30.6,
-      "to": "dergah-ici",
-      "entrance": "kapi_ici",
-      "mode": "use",
-      "label": "Dergâha Gir",
-      "requires": "",
-      "locked": []
-    },
-    {
-      "id": "ent_dergah_kapisi",
-      "type": "entrance",
-      "x": 11.5,
-      "z": 30.8,
-      "name": "dergah_kapisi",
-      "facing": "down"
-    },
-    {
-      "id": "region_avlu",
-      "type": "region",
-      "minX": 4,
-      "maxX": 21,
-      "minZ": 25,
-      "maxZ": 38,
-      "name": "Dergâh Avlusu",
-      "sub": "Sonbahar",
-      "minY": null,
-      "banner": "Serin sonbahar rüzgârı yaprakları savurur"
-    },
-    {
-      "id": "region_orman",
-      "type": "region",
-      "minX": 0,
-      "maxX": 48,
-      "minZ": 0,
-      "maxZ": 42,
-      "name": "Yukarı Orman",
-      "sub": "Anadolu Sonbaharı",
-      "minY": null,
-      "banner": "Sarı yapraklar arasında sessiz bir orman"
-    }
-  ]
+    {"id":"dergah_binasi","type":"house","x":11.5,"z":27.2,"rotation":0,"name":"Taptuk Emre Dergâhı","light":true,"text":["Taş duvarların ardından ocağın sıcaklığı ve huzurlu bir sessizlik hissediliyor."],"opts":{"width":5.5,"depth":3.8,"stories":1,"wall":"dergah_stone","upperWall":"","roof":"roof_slate","chimney":true,"shutters":true,"sign":false,"doorHood":true,"woodpile":false,"gableFront":false,"seed":19},"textKeys":{"text":["9F55B3DBB5BE9B324EDA459B77EFF1C9"]}},
+    {"id":"avlu_kuyu","type":"well","x":18.8,"z":27.4,"rotation":0,"text":["Avlu kuyusunun suyu buz gibi."],"opts":{"roof":"wood_planks"},"textKeys":{"text":["D0931BED0B57C8E384F72DBB6243D591"]}},
+    {"id":"avlu_bank","type":"bench","x":8,"z":33.4,"rotation":0.3,"opts":{"length":1.8,"back":true}},
+    {"id":"avlu_fener","type":"lamppost","x":14.5,"z":30.8,"rotation":0,"opts":{"style":"arm"}},
+    {"id":"odunluk_bos","type":"woodpile_drop","x":15.8,"z":27.6,"rotation":0,"opts":{"filled":"none"},"unless":"odunlar_birakildi"},
+    {"id":"odunluk_duz","type":"woodpile_drop","x":15.8,"z":27.6,"rotation":0,"opts":{"filled":"straight"},"when":"final_duz"},
+    {"id":"odunluk_egri","type":"woodpile_drop","x":15.8,"z":27.6,"rotation":0,"opts":{"filled":"crooked"},"when":"final_egri"},
+    {"id":"avlu_tabela","type":"signpost","x":20.6,"z":29.4,"rotation":-0.15,"speaker":"Tabela","text":["↑ {Yukarı Orman} · ← {Dergâh Avlusu}"],"opts":{"boards":2},"textKeys":{"text":["7BFC339AB38E32747A89BE6BDE25278B"]}},
+    {"id":"taptuk","type":"npc","x":13.4,"z":30.2,"name":"Taptuk Emre","actor":"taptuk","preset":"elder","facing":"right","wander":0,"speed":0.6,"portraitColor":"#c9a45c","action":"none","item":"","behaviour":"still","festival":true,"script":"","dialogue":[],"spec":{"preset":"elder","build":"elder","skin":"#dcb18c","hair":"#e5e0d5","hairStyle":"bald","beard":"full","beardColor":"#ece7dd","hat":"sarik","hatColor":"#4a392c","hatBand":"#2e6b43","weapon":"none","cape":false,"outfit":{"style":"robe","top":"#443b33","bottom":"#2f2822","accent":"#c8b89a","shirt":"#e3dac8"},"gear":{"sash":"#7c6a53","boots":"#2e241c","satchel":false}},"when":"final_basladi"},
+    {"id":"avlu_final","type":"marker","x":14.8,"z":29.5,"name":"","facing":"down"},
+    {"id":"yunus_final","type":"marker","x":15.6,"z":30.2,"name":"","facing":"down"},
+    {"id":"prop_egri_1","type":"wood_log","x":24.4,"z":32.2,"rotation":0.4,"opts":{"kind":"crooked","seed":1},"unless":"alindi_egri_1"},
+    {"id":"ev_egri_1","type":"event","minX":23.299999999999997,"maxX":25.5,"minZ":31.1,"maxZ":33.300000000000004,"on":"use","label":"Odunu Al","once":true,"unless":"alindi_egri_1","run":["set alindi_egri_1","call egri-odun-al"],"textKeys":{"label":"F71681FA58FDA86EE0CF221F44A0A88C"}},
+    {"id":"prop_egri_2","type":"wood_log","x":28.2,"z":28.4,"rotation":-0.7,"opts":{"kind":"crooked","seed":1},"unless":"alindi_egri_2"},
+    {"id":"ev_egri_2","type":"event","minX":27.099999999999998,"maxX":29.3,"minZ":27.299999999999997,"maxZ":29.5,"on":"use","label":"Odunu Al","once":true,"unless":"alindi_egri_2","run":["set alindi_egri_2","call egri-odun-al"],"textKeys":{"label":"22CE5A2FD297623319DCFDE5C87B7512"}},
+    {"id":"prop_egri_3","type":"wood_log","x":33.4,"z":26.2,"rotation":1.1,"opts":{"kind":"crooked","seed":1},"unless":"alindi_egri_3"},
+    {"id":"ev_egri_3","type":"event","minX":32.3,"maxX":34.5,"minZ":25.099999999999998,"maxZ":27.3,"on":"use","label":"Odunu Al","once":true,"unless":"alindi_egri_3","run":["set alindi_egri_3","call egri-odun-al"],"textKeys":{"label":"7EE3A7727C42FD3B50125988CA840DE7"}},
+    {"id":"prop_egri_4","type":"wood_log","x":37.6,"z":28.8,"rotation":-0.3,"opts":{"kind":"crooked","seed":1},"unless":"alindi_egri_4"},
+    {"id":"ev_egri_4","type":"event","minX":36.5,"maxX":38.7,"minZ":27.7,"maxZ":29.900000000000002,"on":"use","label":"Odunu Al","once":true,"unless":"alindi_egri_4","run":["set alindi_egri_4","call egri-odun-al"],"textKeys":{"label":"FEFE9D7E6687F8A47D11F06C0F4EB831"}},
+    {"id":"prop_egri_5","type":"wood_log","x":27.2,"z":22.8,"rotation":0.8,"opts":{"kind":"crooked","seed":1},"unless":"alindi_egri_5"},
+    {"id":"ev_egri_5","type":"event","minX":26.099999999999998,"maxX":28.3,"minZ":21.7,"maxZ":23.900000000000002,"on":"use","label":"Odunu Al","once":true,"unless":"alindi_egri_5","run":["set alindi_egri_5","call egri-odun-al"],"textKeys":{"label":"F4B1768EB6FE225808F3E4AFC7047059"}},
+    {"id":"prop_duz_1","type":"wood_log","x":11.4,"z":10.2,"rotation":0.2,"opts":{"kind":"straight","seed":2},"unless":"alindi_duz_1"},
+    {"id":"ev_duz_1","type":"event","minX":10.25,"maxX":12.55,"minZ":9.049999999999999,"maxZ":11.35,"on":"use","label":"Odunu Kes ve Al","once":true,"unless":"alindi_duz_1","run":["set alindi_duz_1","call duz-odun-al"],"textKeys":{"label":"1DB26DBD5ACF23BCB2B2442EC385C79A"}},
+    {"id":"prop_duz_2","type":"wood_log","x":14,"z":7.4,"rotation":-0.4,"opts":{"kind":"straight","seed":2},"unless":"alindi_duz_2"},
+    {"id":"ev_duz_2","type":"event","minX":12.85,"maxX":15.15,"minZ":6.25,"maxZ":8.55,"on":"use","label":"Odunu Kes ve Al","once":true,"unless":"alindi_duz_2","run":["set alindi_duz_2","call duz-odun-al"],"textKeys":{"label":"690C0BA532C63706BE31E20A4139F273"}},
+    {"id":"prop_duz_3","type":"wood_log","x":21.8,"z":6.4,"rotation":0.1,"opts":{"kind":"straight","seed":2},"unless":"alindi_duz_3"},
+    {"id":"ev_duz_3","type":"event","minX":20.650000000000002,"maxX":22.95,"minZ":5.25,"maxZ":7.550000000000001,"on":"use","label":"Odunu Kes ve Al","once":true,"unless":"alindi_duz_3","run":["set alindi_duz_3","call duz-odun-al"],"textKeys":{"label":"D32117C30EA13644206DD8AA5C76C7C8"}},
+    {"id":"prop_duz_4","type":"wood_log","x":26.6,"z":7.2,"rotation":-0.25,"opts":{"kind":"straight","seed":2},"unless":"alindi_duz_4"},
+    {"id":"ev_duz_4","type":"event","minX":25.450000000000003,"maxX":27.75,"minZ":6.050000000000001,"maxZ":8.35,"on":"use","label":"Odunu Kes ve Al","once":true,"unless":"alindi_duz_4","run":["set alindi_duz_4","call duz-odun-al"],"textKeys":{"label":"F1FD4FD6DCA19AF519614FECB672E09D"}},
+    {"id":"prop_duz_5","type":"wood_log","x":35.4,"z":8.6,"rotation":0.35,"opts":{"kind":"straight","seed":2},"unless":"alindi_duz_5"},
+    {"id":"ev_duz_5","type":"event","minX":34.25,"maxX":36.55,"minZ":7.449999999999999,"maxZ":9.75,"on":"use","label":"Odunu Kes ve Al","once":true,"unless":"alindi_duz_5","run":["set alindi_duz_5","call duz-odun-al"],"textKeys":{"label":"F588A0CFDEE74F890370D0BE7594B656"}},
+    {"id":"prop_duz_6","type":"wood_log","x":39.2,"z":11.2,"rotation":-0.5,"opts":{"kind":"straight","seed":2},"unless":"alindi_duz_6"},
+    {"id":"ev_duz_6","type":"event","minX":38.050000000000004,"maxX":40.35,"minZ":10.049999999999999,"maxZ":12.35,"on":"use","label":"Odunu Kes ve Al","once":true,"unless":"alindi_duz_6","run":["set alindi_duz_6","call duz-odun-al"],"textKeys":{"label":"E49A9391E8898EC0613643B2DCAD81A5"}},
+    {"id":"agac_1","type":"tree","x":5.5,"z":23,"collider":true,"opts":{"kind":"maple","height":5,"seed":30}},
+    {"id":"agac_2","type":"tree","x":8.8,"z":20.4,"collider":true,"opts":{"kind":"goldbirch","height":4.8,"seed":47}},
+    {"id":"agac_3","type":"tree","x":14.5,"z":21.5,"collider":true,"opts":{"kind":"autumn","height":4.9,"seed":64}},
+    {"id":"agac_4","type":"tree","x":19.2,"z":20,"collider":true,"opts":{"kind":"maple","height":5.2,"seed":81}},
+    {"id":"agac_5","type":"tree","x":5.5,"z":36.2,"collider":true,"opts":{"kind":"autumn","height":4.7,"seed":98}},
+    {"id":"agac_6","type":"tree","x":6.4,"z":37.8,"collider":true,"opts":{"kind":"goldbirch","height":4.6,"seed":115}},
+    {"id":"agac_7","type":"tree","x":22.8,"z":36.2,"collider":true,"opts":{"kind":"maple","height":5,"seed":132}},
+    {"id":"agac_8","type":"tree","x":32.5,"z":35.6,"collider":true,"opts":{"kind":"autumn","height":4.8,"seed":149}},
+    {"id":"agac_9","type":"tree","x":41.2,"z":33.4,"collider":true,"opts":{"kind":"goldbirch","height":5.1,"seed":166}},
+    {"id":"agac_10","type":"tree","x":42,"z":24.5,"collider":true,"opts":{"kind":"maple","height":5.3,"seed":183}},
+    {"id":"agac_11","type":"tree","x":36.5,"z":21.5,"collider":true,"opts":{"kind":"autumn","height":4.7,"seed":200}},
+    {"id":"agac_12","type":"tree","x":39.8,"z":18.2,"collider":true,"opts":{"kind":"goldbirch","height":4.9,"seed":217}},
+    {"id":"agac_13","type":"tree","x":6.2,"z":12.5,"collider":true,"opts":{"kind":"maple","height":5.2,"seed":234}},
+    {"id":"agac_14","type":"tree","x":6.8,"z":6.2,"collider":true,"opts":{"kind":"goldbirch","height":5,"seed":251}},
+    {"id":"agac_15","type":"tree","x":17.5,"z":11.4,"collider":true,"opts":{"kind":"autumn","height":4.8,"seed":268}},
+    {"id":"agac_16","type":"tree","x":17.6,"z":5.4,"collider":true,"opts":{"kind":"maple","height":5.1,"seed":285}},
+    {"id":"agac_17","type":"tree","x":29.4,"z":11.8,"collider":true,"opts":{"kind":"goldbirch","height":4.9,"seed":302}},
+    {"id":"agac_18","type":"tree","x":30.2,"z":5.2,"collider":true,"opts":{"kind":"maple","height":5.4,"seed":319}},
+    {"id":"agac_19","type":"tree","x":42.4,"z":6.4,"collider":true,"opts":{"kind":"autumn","height":5,"seed":336}},
+    {"id":"agac_20","type":"tree","x":42.8,"z":13.5,"collider":true,"opts":{"kind":"goldbirch","height":4.7,"seed":353}},
+    {"id":"agac_21","type":"tree","x":25,"z":26.2,"collider":true,"opts":{"kind":"maple","height":4.6,"seed":370}},
+    {"id":"agac_22","type":"tree","x":35,"z":31.8,"collider":true,"opts":{"kind":"goldbirch","height":4.8,"seed":387}},
+    {"id":"kaya_1","type":"rock","x":17.8,"z":14,"opts":{"size":0.9,"seed":3}},
+    {"id":"kaya_2","type":"rock","x":31.2,"z":14,"opts":{"size":0.85,"seed":7}},
+    {"id":"kaya_3","type":"rock","x":38.4,"z":22.8,"opts":{"size":0.95,"seed":11}},
+    {"id":"kaya_4","type":"rock","x":9.2,"z":13.8,"opts":{"size":0.75,"seed":19}},
+    {"id":"yaprak_1","type":"emitter","x":16,"z":30,"preset":"leaves","size":[18,4,14],"count":32,"dy":3.2},
+    {"id":"yaprak_2","type":"emitter","x":30,"z":24,"preset":"leaves","size":[20,4,16],"count":40,"dy":3.5},
+    {"id":"yaprak_3","type":"emitter","x":24,"z":10,"preset":"leaves","size":[34,4,12],"count":48,"dy":3.8},
+    {"id":"ev_orman_giris","type":"event","minX":4,"maxX":44,"minZ":4,"maxZ":38,"on":"arrive","once":true,"run":["sfx doorCreak"]},
+    {"id":"ev_odun_tamam","type":"event","minX":0,"maxX":48,"minZ":0,"maxZ":42,"on":"change","once":true,"if":"toplam_odun >= 5","run":["call odun-tamam"]},
+    {"id":"ev_odun_birak","type":"event","minX":13.8,"maxX":17.8,"minZ":26.8,"maxZ":30.2,"on":"use","label":"Odunları Bırak","once":false,"unless":"odunlar_birakildi","run":["call odunlari-birak"],"textKeys":{"label":"84817C94AF5FC23D54FBC530AA2AD561"}},
+    {"id":"exit_dergah_ici","type":"exit","minX":10.2,"maxX":12.8,"minZ":29,"maxZ":30.6,"to":"dergah-ici","entrance":"kapi_ici","mode":"use","label":"Dergâha Gir","requires":"","locked":[],"textKeys":{"label":"01C2C0C4824240304F755B97596FEBF8"}},
+    {"id":"ent_dergah_kapisi","type":"entrance","x":11.5,"z":30.8,"name":"dergah_kapisi","facing":"down"},
+    {"id":"region_avlu","type":"region","minX":4,"maxX":21,"minZ":25,"maxZ":38,"name":"Dergâh Avlusu","sub":"Sonbahar","minY":null,"banner":"Serin sonbahar rüzgârı yaprakları savurur","textKeys":{"sub":"39294F80F279A4AD3A56A428044C4948","banner":"5AF43A69014CD921031438F10EF86EC5"}},
+    {"id":"region_orman","type":"region","minX":0,"maxX":48,"minZ":0,"maxZ":42,"name":"Yukarı Orman","sub":"Anadolu Sonbaharı","minY":null,"banner":"Sarı yapraklar arasında sessiz bir orman","textKeys":{"sub":"0CCD23F72CCA46D24BB81C6415B82155","banner":"FC18FFC296044C5C67DC40B7B8902F97"}}
+  ],
+  "textKeys": {"subtitle":"E1BE927D582836294C5D21085D228CBF"}
 }

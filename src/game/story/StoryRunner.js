@@ -3093,7 +3093,10 @@ export class StoryRunner {
     }
     if (actor !== g.player) actor.direct();
     const keepFacing = back && actor === g.player ? { x: g.player.facing.x, z: g.player.facing.z } : null;
-    if (keepFacing) g.player.faceOverride = keepFacing;
+    if (keepFacing) {
+      g.player.faceOverride = keepFacing;
+      g.player.speedMul = 0.68;
+    }
     let resolve;
     const promise = new Promise((r) => { resolve = r; });
     this.walks.set(actor, { points, i: 0, running: !!running, keepFacing, resolve, promise, stuck: 0, last: Infinity, goal: [x, z], run, legs: 0 });
@@ -3158,7 +3161,10 @@ export class StoryRunner {
     if (snap) this._teleport(actor, job.goal[0], job.goal[1]);
     if (actor === this.game.player) {
       this.game.player.scripted = null;
-      if (job.keepFacing && this.game.player.faceOverride === job.keepFacing) this.game.player.faceOverride = null;
+      if (job.keepFacing) {
+        if (this.game.player.faceOverride === job.keepFacing) this.game.player.faceOverride = null;
+        this.game.player.speedMul = 1;
+      }
     } else actor.stopWalk?.();
     this.walks.delete(actor);
     job.resolve();

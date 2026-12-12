@@ -10,16 +10,25 @@
     "urgan": {
       "name": "Hasır Urgan",
       "text": "Odunları sırtına bağlamak için sağlam, el örgü bir hasır ip.",
-      "key": true
+      "key": true,
+      "textKeys": {
+        "text": "03D6C971543269BC294C6FFB40E33F6F"
+      }
     },
     "balta": {
       "name": "Odun Baltası",
       "text": "Dergâhın eski ama ağzı keskin baltası.",
-      "key": true
+      "key": true,
+      "textKeys": {
+        "text": "D0F8EDB72DD35BD82F084E3CB751C715"
+      }
     },
     "odun": {
       "name": "Odun",
-      "text": "Dergâhın ocağı için ormandan toplanan meşe odunu."
+      "text": "Dergâhın ocağı için ormandan toplanan meşe odunu.",
+      "textKeys": {
+        "text": "B076DC1F81F48629D5C63EB358150A29"
+      }
     }
   },
   "quests": {
@@ -57,7 +66,21 @@
           "text": "Odunları dergâh avlusuna bırak",
           "done": "odunlar_birakildi"
         }
-      ]
+      ],
+      "textKeys": {
+        "text": "024B8282759BC276E7B1580E40AF4041",
+        "stages": {
+          "hazirlik": "8B3FCB9ED4078563948D00FEDFEBBE52",
+          "orman": "7B797EE9ED68A71B3F11A7E577BEBC57",
+          "donus": "56C10FE743BDE16BE36D78DA1E376D66"
+        },
+        "goals": [
+          "EB654176E22B64B733DFEE2EFCC0D1B8",
+          "EF111D659EFCBFFF060C9D3C01D9BF44",
+          "83F6C3407F3E93BAEF2752E38835E8F7",
+          "9517CC171B921EEB69C16F39E0EF9951"
+        ]
+      }
     }
   },
   "actors": {
@@ -68,13 +91,14 @@
       "spec": {
         "preset": "traveler",
         "skin": "#dfb089",
-        "hair": "#3a271b",
-        "hairStyle": "short",
+        "hair": "#583b26",
+        "hairStyle": "bald",
         "beard": "short",
-        "beardColor": "#3a271b",
+        "beardColor": "#583b26",
         "hat": "kavuk",
-        "hatColor": "#b3956e",
-        "hatBand": "#e5dcc9",
+        "hatColor": "#b59268",
+        "hatBand": "#ebe2cf",
+        "weapon": "none",
         "cape": false,
         "outfit": {
           "style": "robe",
@@ -85,7 +109,8 @@
         },
         "gear": {
           "sash": "#4a3525",
-          "boots": "#3c2b1e"
+          "boots": "#3c2b1e",
+          "satchel": false
         }
       }
     },
@@ -93,17 +118,19 @@
       "name": "Taptuk Emre",
       "preset": "elder",
       "portraitColor": "#c9a45c",
+      "talk": "taptuk_konus",
       "spec": {
         "preset": "elder",
         "build": "elder",
         "skin": "#dcb18c",
-        "hair": "#ddd8ce",
-        "hairStyle": "short",
+        "hair": "#e5e0d5",
+        "hairStyle": "bald",
         "beard": "full",
-        "beardColor": "#e6e1d7",
+        "beardColor": "#ece7dd",
         "hat": "sarik",
-        "hatColor": "#3f3227",
+        "hatColor": "#4a392c",
         "hatBand": "#2e6b43",
+        "weapon": "none",
         "cape": false,
         "outfit": {
           "style": "robe",
@@ -114,10 +141,10 @@
         },
         "gear": {
           "sash": "#7c6a53",
-          "boots": "#2e241c"
+          "boots": "#2e241c",
+          "satchel": false
         }
       }
     }
-  },
-  "events": []
+  }
 }

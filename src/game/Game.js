@@ -674,16 +674,10 @@ export class Game {
     // (folded without its tab until enterGameplay opens the legend — or, on a campaign that opens
     // with a cutscene, the tab: no tab flashing up for the moment before the legend comes)
     ui.hud.showHelp(false, { tab: false });
-    ui.prompt.keyHint = (this.env?.interactKey === 'E' || this.env?.dergah) ? 'E' : 'Space';
-    if (ui.prompt.keyHint === 'E') {
-      const b = engine.input.bindings;
-      if (!b.confirm.includes('KeyE')) b.confirm.push('KeyE');
-      b.camRight = b.camRight.filter((c) => c !== 'KeyE');
-      if (!b.camRight.includes('BracketRight')) b.camRight.push('BracketRight');
-    }
-    ui.dialog.speed = 55;
+    this._syncDergahBindings();
+    const isDergahUi = () => !!(this.envNow?.dergah || this.campaign?.campaign?.name?.startsWith('Yunus Emre'));
     const uiSfx = (name, vol) => {
-      if (this.envNow?.dergah) {
+      if (isDergahUi()) {
         const mapped = name === 'open' ? 'neyOpen'
           : name === 'close' || name === 'cancel' ? 'neyClose'
             : name === 'confirm' ? 'neyNext'
@@ -697,7 +691,7 @@ export class Game {
     let blip = 0;
     ui.dialog.onChar = (ch) => {
       if (ch === ' ' || (blip++ & 1)) return;
-      if (this.envNow?.dergah) {
+      if (isDergahUi()) {
         if ((blip & 3) !== 1) return;
         this.audio.playSfx('neyBlip', { volume: 0.45, pitch: 0.96 + Math.random() * 0.08 });
       } else {
@@ -980,6 +974,7 @@ export class Game {
 
     // ---- HUD ----
     const ui = this.ui;
+    this._syncDergahBindings();
     ui.hud.setControls(this._controls());
     // combat: the combat legend (with the journal line when there is a story, the party's once
     // someone joined), vitals and skill slots
@@ -1962,6 +1957,12 @@ export class Game {
     this.engine.input.addBindings({ journal: ['KeyB'] });
     const { storyUIClasses } = await import('./story/storyUI.js');
     this.ui.useStoryUI(storyUIClasses());
+    if (this.ui.endCard) {
+      this.ui.endCard.onSound = (name) => {
+        if (this.envNow?.dergah) this.audio.playSfx(name === 'confirm' ? 'neyClose' : 'neyBlip', { volume: 0.6 });
+        else this.audio.playSfx(name, { volume: 0.6 });
+      };
+    }
     if (this.ui.journal) {
       this.ui.journal.onSound = (name) => {
         if (this.envNow?.dergah) {
@@ -2057,7 +2058,9 @@ export class Game {
     if (this.env?.dergah || this.env?.interactKey === 'E') {
       rows = rows
         .filter((r) => !(r.id === 'run' && (this.env?.noRun || this.env?.walkOnly)))
-        .map((r) => (r.id === 'talk' ? { ...r, keys: 'E/Space' } : r.id === 'camera' ? { ...r, keys: 'Q' } : r));
+        .map((r) => (r.id === 'talk' ? { ...r, keys: 'E/Space' }
+          : r.id === 'choose' ? { ...r, keys: 'E/F/Enter' }
+            : r.id === 'camera' ? { ...r, keys: 'Q/C' } : r));
     }
     // (the journal's and the party's lines come after the world map's)
     const at = rows.findIndex((r) => r.id === 'map') + 1;
@@ -2074,6 +2077,27 @@ export class Game {
   _legendExtra() {
     const toggles = this._togglesSplit() ? this._keysOn(CONTROLS.filter((r) => ['time', 'weather', 'photo', 'music'].includes(r.id))) : [];
     return controlRows([...toggles, ...(this.story ? [JOURNAL_CONTROL] : []), ...(this.party?.count ? [PARTY_CONTROL] : [])]);
+  }
+
+  /** Sync `[E]` interaction prompt & Turkish-keyboard-friendly `Q/C` camera bindings for Dergâh levels. */
+  _syncDergahBindings() {
+    const useE = !!(this.env?.interactKey === 'E' || this.env?.dergah);
+    if (this.ui?.prompt) this.ui.prompt.keyHint = useE ? 'E' : 'Space';
+    const b = this.engine?.input?.bindings;
+    if (!b) return;
+    if (useE) {
+      if (!b.confirm.includes('KeyE')) b.confirm.push('KeyE');
+      if (!b.choose.includes('KeyE')) b.choose.push('KeyE');
+      b.camRight = b.camRight.filter((c) => c !== 'KeyE');
+      if (!b.camRight.includes('KeyC')) b.camRight.push('KeyC');
+      if (!b.camRight.includes('BracketRight')) b.camRight.push('BracketRight');
+    } else {
+      b.confirm = b.confirm.filter((c) => c !== 'KeyE');
+      b.choose = b.choose.filter((c) => c !== 'KeyE');
+      b.camRight = b.camRight.filter((c) => c !== 'KeyC' && c !== 'BracketRight');
+      if (!b.camRight.includes('KeyE')) b.camRight.push('KeyE');
+    }
+    if (this.ui?.dialog) this.ui.dialog.speed = 55;
   }
 
   /** Has a campaign turned T or R off (`controls`): the combat legend's toggles row is split? */

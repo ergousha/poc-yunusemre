@@ -413,7 +413,7 @@ export function playDergahSfx(audio, name, t, vol, pitch, pan) {
         g.gain.exponentialRampToValueAtTime(0.0001, dt + 0.04);
         src.connect(bp).connect(g).connect(out);
         src.stop(dt + 0.05);
-        audio._cleanup(src, [src, bp, g]);
+        audio._cleanup(src, i === 2 ? [src, bp, g, out] : [src, bp, g]);
       }
       return true;
     }
@@ -527,7 +527,7 @@ export function playDergahSfx(audio, name, t, vol, pitch, pan) {
         ng.gain.exponentialRampToValueAtTime(0.0001, dt + 0.08);
         ns.connect(bp).connect(ng).connect(out);
         ns.stop(dt + 0.1);
-        audio._cleanup(th, [th, tg, ns, bp, ng]);
+        audio._cleanup(th, i === 2 ? [th, tg, ns, bp, ng, out] : [th, tg, ns, bp, ng]);
       }
       return true;
     }

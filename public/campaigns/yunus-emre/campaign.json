@@ -3,24 +3,26 @@
   "version": 1,
   "name": "Yunus Emre — Huzur ve Niyet",
   "subtitle": "Eğri Odun · Oynanabilir Demo",
-  "look": "cinematic",
-  "controls": {
-    "time": false,
-    "weather": false
+  "title": {
+    "title": "YUNUS EMRE",
+    "subtitle": "Huzur ve Niyet · Dergâh Demosu",
+    "credit": "ergousha · Luminati 2.5D Engine"
   },
+  "look": "cinematic",
   "player": {
     "name": "Yunus Emre",
     "preset": "traveler",
     "spec": {
       "preset": "traveler",
       "skin": "#dfb089",
-      "hair": "#3a271b",
-      "hairStyle": "short",
+      "hair": "#583b26",
+      "hairStyle": "bald",
       "beard": "short",
-      "beardColor": "#3a271b",
+      "beardColor": "#583b26",
       "hat": "kavuk",
-      "hatColor": "#b3956e",
-      "hatBand": "#e5dcc9",
+      "hatColor": "#b59268",
+      "hatBand": "#ebe2cf",
+      "weapon": "none",
       "cape": false,
       "outfit": {
         "style": "robe",
@@ -31,14 +33,14 @@
       },
       "gear": {
         "sash": "#4a3525",
-        "boots": "#3c2b1e"
+        "boots": "#3c2b1e",
+        "satchel": false
       }
     }
   },
-  "title": {
-    "title": "YUNUS EMRE",
-    "subtitle": "Huzur ve Niyet · Dergâh Demosu",
-    "credit": "ergousha · Luminati 2.5D Engine"
+  "controls": {
+    "time": false,
+    "weather": false
   },
   "start": {
     "level": "dergah-ici",
@@ -56,17 +58,31 @@
     {
       "id": "huzur-ve-niyet",
       "title": "Bölüm I",
-      "subtitle": "Huzur ve Niyet"
+      "subtitle": "Huzur ve Niyet",
+      "textKeys": {
+        "title": "6CBABDE34037C4B96A85A6642E8C6C32",
+        "subtitle": "3DD954807E1E4C19FB1E216A2A7B9951"
+      }
     },
     {
       "id": "ocagin-niyeti",
       "title": "Bölüm II",
       "subtitle": "Dergâhın Ocağı",
-      "when": "sohbet_bitti"
+      "when": "sohbet_bitti",
+      "textKeys": {
+        "title": "EA0B02D7FB7D2A048BE3677EA6D6BE59",
+        "subtitle": "FB57738ACF7D80B29B6A0080478AB4BF"
+      }
     }
   ],
   "story": [
     "main.json",
     "dialogue.story"
-  ]
+  ],
+  "textKeys": {
+    "subtitle": "02A3892AF7773526B0459FD7595ADC09",
+    "title.title": "0AB74072449B207F9EF3C2FB1BF5FF9E",
+    "title.subtitle": "7EF7880EEF93DBB3E98374BA027A1914",
+    "title.credit": "1A3A3AE31AE00125B4449D30E0CCF00A"
+  }
 }
