@@ -1,0 +1,16 @@
+[
+  {"eval": "(async () => { const m = await import('/sandbox/thaw.js'); const r = await m.TH.ready(); return JSON.stringify(r); })().catch((e) => { setTimeout(() => { throw new Error('[thaw] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval": "(async () => { await TH.view(12, 76, 26, 36, 0, 800); TH.g0 = TH.gameTime(); const ok = await TH.game().story.run(['toll chime 0.6', 'set fx-chime']); TH.check(ok, 'the chime script ran'); const t = await TH.at(0.5); return JSON.stringify({ t, ...TH.report() }); })()"},
+  {"shot": "00-chime-0.5s"},
+  {"eval": "(async () => { const t = await TH.at(2.7); const s = TH.report(); TH.check(s.frozen === true && s.snowHold === 1, 'a patch leaves the level frozen ' + JSON.stringify(s)); return JSON.stringify({ t, ...s }); })()"},
+  {"shot": "01-chime-patch"},
+  {"eval": "(async () => { await TH.view(40, 74, 46, 38, 0, 800); const ok = await TH.melt(); TH.check(ok, 'the story change ran'); const t = await TH.at(0.7); return JSON.stringify({ t, ...TH.report() }); })()"},
+  {"shot": "02-melt-0.7s"},
+  {"eval": "(async () => { const t = await TH.at(2.5); return JSON.stringify({ t, ...TH.report() }); })()"},
+  {"shot": "03-melt-2.5s"},
+  {"eval": "(async () => { const t = await TH.at(5); return JSON.stringify({ t, ...TH.report() }); })()"},
+  {"shot": "04-melt-5s"},
+  {"eval": "(async () => { const t = await TH.at(9.5); const s = TH.report(); TH.check(s.frozen === false && s.snowHold === null && s.frostAmount === 0 && s.weather === 'clear', 'melted as a whole ' + JSON.stringify(s)); TH.check(s.ice.startsWith('0/'), 'no walkable ice left ' + s.ice); TH.check(s.falls.every((f) => f === 'running'), 'the falls run ' + JSON.stringify(s.falls)); TH.check(s.crates.some((k) => k.startsWith('|fx-bell') && k.endsWith(':false')) && s.crates.some((k) => k.startsWith('fx-bell|') && k.endsWith(':true')), 'the story groups switched ' + JSON.stringify(s.crates)); TH.check(s.programs === TH.atLoad, 'programs at load ' + TH.atLoad + ' = after the melt ' + s.programs); return JSON.stringify({ t, ...s }); })()"},
+  {"shot": "05-melt-10s"},
+  {"eval": "(async () => { TH.cleanup(); return 'ok'; })()"}
+]

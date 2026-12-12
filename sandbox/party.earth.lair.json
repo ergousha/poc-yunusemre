@@ -1,0 +1,21 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "VQ.idle().then(() => 'idle')" },
+  { "eval": "(async () => { const g = VQ.game(); g.teleport(48, 28.6); await VQ.sleep(500); g.teleport(48, 23.4); const ran = await VQ.until(() => /ev_lair/.test(VQ.game().story.info().running), 6000); VQ.check(ran, 'the lair cutscene did not start'); return 'lair'; })()" },
+  { "eval": "VQ.talkThrough().then(async () => { await VQ.idle(); const fight = await VQ.until(() => VQ.game().combat.boss.info()?.state === 'engage', 15000); VQ.check(fight, 'the fight did not start'); return JSON.stringify({ party: VQ.info().party }); })" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => m.setup()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => m.lairStage()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => { window.__earthMagma = m.magmaBeside(); return 'magma ' + window.__earthMagma; })" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => m.cast('earthshatter', { frame: 22, extra: 1 })).then((r) => JSON.stringify(r))" },
+  { "shot": "01_slam_by_vorthrax" },
+  { "eval": "import('/sandbox/party_earth.js').then(async (m) => { const p = await m.noPop(0.2); return JSON.stringify({ ...m.look(), pop: p }); })" },
+  { "shot": "02_spikes_round_vorthrax" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => m.crackBy(0.4)).then((r) => JSON.stringify(r))" },
+  { "shot": "03_crack_dark_by_magma" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => { m.magmaFree(window.__earthMagma); return m.more(120); }).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => m.cast('bulwark', { frame: 36 })).then((r) => JSON.stringify(r))" },
+  { "shot": "04_dome_by_vorthrax" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => m.settled()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_earth.js').then((m) => m.release())" },
+  { "eval": "JSON.stringify(VQ.samePrograms())" }
+]

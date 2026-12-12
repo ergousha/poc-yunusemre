@@ -1,0 +1,10 @@
+[
+  { "eval": "(async () => { for (let i = 0; i < 100 && !(window.__siege && window.__siege.sheets); i++) await new Promise((r) => setTimeout(r, 100)); const s = window.__siege.sheets; if (!s || !s.ok) setTimeout(() => { throw new Error('siege.sheets: the festival sheets do not keep the plain columns: ' + JSON.stringify(s && s.presets)); }); return JSON.stringify(s); })()" },
+  { "shot": "sheets_1" },
+  { "eval": "window.scrollBy(0, 860)" },
+  { "wait": 200 },
+  { "shot": "sheets_2" },
+  { "eval": "window.scrollBy(0, 860)" },
+  { "wait": 200 },
+  { "shot": "sheets_3" }
+]

@@ -1,0 +1,7 @@
+[
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); return m.playCineLevel(); })()"},
+  {"wait": 6000},
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); const C = await m.setup(); await C.sleep(3500); return m.checkTitle({ hold: true }); })()"},
+  {"shot": "title"},
+  {"eval": "(async () => { const C = window.CINE; await C.idle(); return { failed: C.failed, misses: (window.__luminati.content?.misses ?? []).map((x) => x.why) }; })()"}
+]

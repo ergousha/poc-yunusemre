@@ -1,0 +1,39 @@
+{
+  "format": "luminati-story",
+  "version": 1,
+  "vars": {},
+  "items": {
+    "yol-feneri": {
+      "name": "Yol Feneri",
+      "text": "Gece yolunu aydinlatan kucuk bakir bir fener.",
+      "key": true
+    }
+  },
+  "quests": {
+    "ilk-adim": {
+      "title": "Ilk Adim",
+      "text": "Koy meydanindaki rehberle konus ve yolculuga hazirlan.",
+      "stages": [
+        {
+          "id": "basladi",
+          "text": "Rehber sana bir Yol Feneri verdi. Level Editor uzerinden haritayi ve hikayeyi buyutebilirsin."
+        }
+      ],
+      "goals": [
+        {
+          "text": "Yol Fenerini al",
+          "done": "item:yol-feneri >= 1"
+        }
+      ]
+    }
+  },
+  "actors": {
+    "rehber": {
+      "name": "Rehber",
+      "preset": "elder",
+      "portraitColor": "#c9a45c",
+      "talk": "rehber"
+    }
+  },
+  "events": []
+}

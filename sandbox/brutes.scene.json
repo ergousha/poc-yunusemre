@@ -1,0 +1,11 @@
+[
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.saveFixture())" },
+  { "goto": "game.html?level=local:brutes-fixture&autostart=1" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.ready()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.scene({ gid: 'drakes' })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.scene({ gid: 'hounds' })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.scene({ gid: 'callers' })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => { m.ui(false); return m.scene({ gid: 'hounds', shotAt: 150 }); }).then((r) => JSON.stringify(r))" },
+  { "shot": "01_scene_hounds" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => { m.ui(true); return JSON.stringify(m.programs()); })" }
+]

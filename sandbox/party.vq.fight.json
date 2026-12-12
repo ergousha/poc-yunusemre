@@ -1,0 +1,17 @@
+[
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.saveFixture())" },
+  { "goto": "game.html?level=local:party-vq&autostart=1" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.ready()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.joinAll()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.fights()).then((r) => JSON.stringify(r))" },
+  { "shot": "01_after_fights" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.revive()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.wardTaunt()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.statuses()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.determinism()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.perf()).then((r) => JSON.stringify(r))" },
+  { "shot": "02_perf_all_spells" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => JSON.stringify(m.programs()))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => JSON.stringify(m.log()))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.release())" }
+]

@@ -1,0 +1,21 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => JSON.stringify(m.watchBanners()))" },
+  { "eval": "VQ.skip().then(async (ok) => { VQ.check(ok, 'the opening did not end'); VQ.game().teleport(44, 70); await VQ.sleep(1500); return JSON.stringify(VQ.info().chapter); })" },
+  { "eval": "VQ.killPacks().then(async () => { const ran = await VQ.until(() => /ev_victory/.test(VQ.game().story.info().running), 8000); VQ.check(ran, 'the victory cutscene did not start'); return 'victory'; })" },
+  { "eval": "VQ.talkThrough(() => VQ.game().story.get('village-saved') > 0).then(() => import('/sandbox/story_staging.js')).then((m) => m.chapterHeld('ascent', 'Chapter Two', 2500)).then((r) => JSON.stringify(r))" },
+  { "shot": "01_escape_no_chapter_banner" },
+  { "eval": "VQ.talkThrough(() => VQ.game().state().campaign?.level === 'wyrmspine' || VQ.game().state().campaign?.traveling).then(() => VQ.arrived('wyrmspine'))" },
+  { "eval": "(async () => { const m = await import('/sandbox/story_staging.js'); const r = await m.chapterHeld('ascent', 'Chapter Two', 0); return JSON.stringify(r); })()" },
+  { "eval": "VQ.talkThrough().then(async () => { VQ.check(await VQ.idle(), 'the ascent did not end'); const m = await import('/sandbox/story_staging.js'); return JSON.stringify(await m.chapterShown('Chapter Two', 8000)); })" },
+  { "wait": 900 },
+  { "shot": "02_chapter_two_at_the_trailhead" },
+  { "goto": "game.html?campaign=vanquish-the-evil-dragon&autostart=1&new=1&story=lair" },
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => JSON.stringify(m.watchBanners()))" },
+  { "eval": "VQ.idle().then(async () => { const g = VQ.game(); g.teleport(48, 28.6); await VQ.sleep(500); g.teleport(48, 23.4); const ran = await VQ.until(() => /ev_lair/.test(VQ.game().story.info().running), 6000); VQ.check(ran, 'the lair cutscene did not start'); const ok = await VQ.skip(); VQ.check(ok && VQ.foesOf(['vorthrax']).length === 1, 'no Vorthrax after the lair'); return JSON.stringify(VQ.info().chapter); })" },
+  { "eval": "(async () => { VQ.killGroups(['vorthrax']); const set = await VQ.until(() => VQ.game().story.get('dragon-slain') > 0, 30000); VQ.check(set, 'dragon-slain was not set'); const m = await import('/sandbox/story_staging.js'); return JSON.stringify(await m.chapterHeld('festival', 'Chapter Three', 0)); })()" },
+  { "eval": "VQ.arrived('sunhallow', 90000).then(async () => { const m = await import('/sandbox/story_staging.js'); return JSON.stringify(await m.skipToEndCard()); })" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => JSON.stringify(m.chapterDropped('Chapter Three')))" },
+  { "shot": "03_end_card_no_chapter_banner" }
+]

@@ -1,0 +1,17 @@
+[
+  { "eval": "(async () => { for (let k = 0; k < 300 && !(window.__luminati && window.__luminati.playLocal); k++) await new Promise((r) => setTimeout(r, 100)); const m = await import('/sandbox/seasons.js'); return m.playCase('aurora'); })()" },
+  { "wait": 3000 },
+  { "eval": "(async () => { const m = await import('/sandbox/seasons.js'); window.__SEA = { m, at: 0 }; const r = await m.ready('aurora'); window.__SEA.at = JSON.parse(r).programs; return r; })()" },
+  { "eval": "window.__SEA.m.view({ x: 24.5, z: 26, settle: 2500 })" },
+  { "shot": "play-square" },
+  { "eval": "window.__SEA.m.view({ x: 36, z: 16 })" },
+  { "shot": "play-ice" },
+  { "eval": "window.__SEA.m.view({ x: 24.5, z: 30, framing: { pitch: 4, distance: 30, fov: 50, lift: 22 } })" },
+  { "shot": "sky-low" },
+  { "eval": "(async () => { const g = window.__game; g.postfx.settings.dof.enabled = false; const r = await window.__SEA.m.view({ x: 24.5, z: 30, framing: { yaw: 25, pitch: 4, distance: 30, fov: 56, lift: 24 } }); return r; })()" },
+  { "shot": "sky-low-nodof" },
+  { "eval": "(async () => { window.__game.postfx.settings.dof.enabled = true; return window.__SEA.m.auroraLight(); })()" },
+  { "eval": "window.__SEA.m.view({ x: 24.5, z: 26, settle: 1500 })" },
+  { "shot": "play-square-violet" },
+  { "eval": "window.__SEA.m.samePrograms(window.__SEA.at)" }
+]

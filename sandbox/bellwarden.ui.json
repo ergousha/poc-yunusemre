@@ -1,0 +1,12 @@
+[
+  { "eval": "import('/sandbox/combat_fixture.js').then((m) => m.saveCombatFixture())" },
+  { "goto": "game.html?level=local:combat-fixture&autostart=1" },
+  { "eval": "import('/sandbox/combat_fixture.js').then((m) => m.ready()).then(() => window.__luminati.loadMs)" },
+  { "eval": "import('/sandbox/bellwarden.js').then((m) => m.bellwarden()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/bellwarden.js').then((m) => m.hudShot(10))" },
+  { "wait": 400 },
+  { "shot": "01_skills_states" },
+  { "eval": "import('/sandbox/bellwarden.js').then((m) => m.hudShot(4))" },
+  { "wait": 400 },
+  { "shot": "02_skills_level4" }
+]

@@ -1,0 +1,23 @@
+[
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.playFixLevel(); })()"},
+  {"wait": 6000},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); const C = await m.setup(); C.p0 = C.programs(); return { programs: C.p0, legend: m.checkLegendSingle(), starPose: m.checkStarPose() }; })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkLazyDom(); })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.startTitleOverFader(); })()"},
+  {"shot": "title_over_black"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.endTitleOverFader(); })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkSilhouette(); })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkRegionBanner(); })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkGroupShot(); })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkLockOn(); })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkSkipEffects(); })()"},
+  {"eval": "(async () => { const C = window.FIX; await C.sleep(2500); C.expect(C.programs() === C.p0, 'programs after the checks = after load', { load: C.p0, now: C.programs() }); return { programs: C.programs(), load: C.p0, failed: C.failed }; })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.startEnding(); })()"},
+  {"shot": "endcard"},
+  {"eval": "(async () => { const C = window.FIX; await C.sleep(1200); return { yaw: +(C.g.rig.yaw * 180 / Math.PI).toFixed(1), failed: C.failed }; })()"},
+  {"shot": "endcard_later"},
+  {"press": "Space"},
+  {"wait": 5000},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkTitleBack(); })()"},
+  {"shot": "title_back"}
+]

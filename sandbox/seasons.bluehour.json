@@ -1,0 +1,17 @@
+[
+  { "eval": "import('/sandbox/evermere_story.js').then(() => window.EV.ready())" },
+  { "eval": "(async () => { EV.check(await EV.skip(), 'the arrival did not end'); window.SEA = await import('/sandbox/seasons.js'); window.BH = await import('/sandbox/seasons_bluehour.js'); await EV.travelTo('evermere', 'west-road'); await EV.ready(); await EV.skip(); const g = EV.game(); g.game.resolution.enabled = false; g.engine.renderScale = 1; return JSON.stringify({ level: EV.info().level, hour: g.lighting.timeOfDay, weather: g.weather.weather, programs: EV.info().programs }); })()" },
+  { "eval": "SEA.view({ x: 50, z: 22, settle: 2500 }).then(() => JSON.stringify(BH.warmStats()))" },
+  { "shot": "bh_square" },
+  { "eval": "SEA.view({ x: 39, z: 21, settle: 1600 }).then(() => JSON.stringify(BH.warmStats()))" },
+  { "shot": "bh_square_west" },
+  { "eval": "SEA.view({ x: 49, z: 32, settle: 1600 }).then(() => JSON.stringify(BH.warmStats()))" },
+  { "shot": "bh_quay" },
+  { "eval": "SEA.view({ x: 52, z: 48, settle: 1600 }).then(() => JSON.stringify(BH.warmStats()))" },
+  { "shot": "bh_lake" },
+  { "eval": "SEA.view({ x: 14, z: 44, settle: 1600 }).then(() => JSON.stringify(BH.warmStats()))" },
+  { "shot": "bh_mill" },
+  { "eval": "SEA.view({ x: 20, z: 64, settle: 1600 }).then(() => JSON.stringify(BH.warmStats()))" },
+  { "shot": "bh_graves" },
+  { "eval": "(async () => { await SEA.view({ x: 50, z: 22, settle: 600 }); return JSON.stringify(EV.samePrograms()); })()" }
+]

@@ -1,0 +1,16 @@
+[
+  { "eval": "(async () => { for (let k = 0; k < 300 && !(window.__luminati && window.__luminati.playLocal); k++) await new Promise((r) => setTimeout(r, 100)); const m = await import('/sandbox/seasons.js'); return m.playCase('summer'); })()" },
+  { "wait": 3000 },
+  { "eval": "(async () => { const m = await import('/sandbox/seasons.js'); window.__SEA = { m, at: 0 }; const r = await m.ready('summer'); window.__SEA.at = JSON.parse(r).programs; return r; })()" },
+  { "eval": "window.__SEA.m.view({ x: 24.5, z: 30.5 })" },
+  { "shot": "play-south" },
+  { "eval": "window.__SEA.m.view({ x: 24, z: 20 })" },
+  { "shot": "play-beach" },
+  { "eval": "window.__SEA.m.view({ x: 24, z: 22, framing: { pitch: 8, distance: 26, fov: 34, lift: 6 } })" },
+  { "shot": "lifted" },
+  { "eval": "window.__SEA.m.view({ x: 24.5, z: 18, framing: { pitch: 50, distance: 50, fov: 30 } })" },
+  { "shot": "high" },
+  { "eval": "window.__SEA.m.view({ x: 24, z: 20, hour: 11.5 })" },
+  { "shot": "noon-beach" },
+  { "eval": "window.__SEA.m.samePrograms(window.__SEA.at)" }
+]

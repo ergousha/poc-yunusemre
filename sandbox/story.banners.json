@@ -1,0 +1,8 @@
+[
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); return m.playCineLevel({ regions: true }); })()"},
+  {"wait": 6000},
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); const C = await m.setup(); C.p0 = C.programs(); return { programs: C.p0, region: C.g.region }; })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/story_staging.js'); return m.checkRegionBannerCut(); })()"},
+  {"shot": "after_region_banner_cut"},
+  {"eval": "(async () => { const C = window.CINE; C.expect(C.programs() === C.p0, 'programs after the checks = after load', { load: C.p0, now: C.programs() }); return { programs: C.programs(), failed: [...C.failed, ...window.STAGING.failed] }; })()"}
+]

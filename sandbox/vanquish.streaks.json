@@ -1,0 +1,22 @@
+[
+  {"eval":"import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())"},
+  {"eval":"VQ.streaks(0.27, 'sunhallow-festival')"},
+  {"wait":2500},
+  {"shot":"01_festival_027"},
+  {"goto":"game.html?campaign=vanquish-the-evil-dragon&autostart=1&new=1&story=festival&look=diorama"},
+  {"eval":"import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())"},
+  {"eval":"VQ.streaksDiorama('sunhallow-festival')"},
+  {"goto":"game.html?campaign=vanquish-the-evil-dragon&autostart=1&new=1&story=wyrmspine"},
+  {"eval":"import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())"},
+  {"eval":"VQ.streaks(1.1, 'wyrmspine')"},
+  {"shot":"02_wyrmspine_11"},
+  {"eval":"VQ.toFestival().then(async (r) => { await VQ.sleep(800); return r + ' ' + await VQ.streaks(0.27, 'sunhallow-festival'); })"},
+  {"wait":1500},
+  {"shot":"03_festival_by_travel_027"},
+  {"eval":"VQ.travelTo('wyrmspine', 'trailhead').then(async (r) => { await VQ.sleep(800); return r + ' ' + await VQ.streaks(1.1, 'wyrmspine'); })"},
+  {"shot":"04_wyrmspine_again_11"},
+  {"goto":"game.html?campaign=vanquish-the-evil-dragon&autostart=1&new=1"},
+  {"eval":"import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())"},
+  {"eval":"VQ.streaks(2.2, 'sunhallow')"},
+  {"shot":"05_sunhallow_22"}
+]

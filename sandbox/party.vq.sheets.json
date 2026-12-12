@@ -1,0 +1,9 @@
+[
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.checkHashes()).then((r) => JSON.stringify({ count: r.count, diffs: r.diffs.length }))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => JSON.stringify(m.gallery({ zoom: 5, which: 'plain' })))" },
+  { "wait": 300 },
+  { "shot": "01_plain" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => JSON.stringify(m.gallery({ zoom: 4, which: 'cols' })))" },
+  { "wait": 300 },
+  { "shot": "02_combat_poses" }
+]

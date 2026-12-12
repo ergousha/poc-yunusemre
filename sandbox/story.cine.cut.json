@@ -1,0 +1,9 @@
+[
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); return m.playCineLevel(); })()"},
+  {"wait": 6000},
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); const C = await m.setup(); C.p0 = C.programs(); return { programs: C.p0, autoFocus: C.g.postfx.settings.dof.autoFocus }; })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/story_staging.js'); return m.checkFocusCut(); })()"},
+  {"eval": "(async () => { const C = window.CINE; void C.run(['cutscene', 'shot on well yaw 0 pitch 40 dist 50 fov 30', 'wait 1', 'shot on mira yaw 10 pitch 12 dist 8 fov 30 lift 0.6', 'set cutshot', 'wait 1.5']); await C.until('cutshot'); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); C.g.engine.stop(); return { dof: +C.g.postfx.settings.dof.focusDistance.toFixed(3), rig: +C.g.rig.focusDistance.toFixed(3) }; })()"},
+  {"shot": "first_frames_after_a_cut"},
+  {"eval": "(async () => { const C = window.CINE; C.g.engine.start(); await C.idle(); C.expect(C.programs() === C.p0, 'programs after the checks = after load', { load: C.p0, now: C.programs() }); return { programs: C.programs(), failed: [...C.failed, ...window.STAGING.failed] }; })()"}
+]

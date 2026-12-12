@@ -1,0 +1,20 @@
+[
+  {"eval":"(async () => { const S = await import('/sandbox/gullet.js'); const w = S.store(); if (w.length) setTimeout(() => { throw new Error('[gullet] the bay normalises with warnings: ' + JSON.stringify(w)); }); return 'stored, warnings ' + w.length; })()"},
+  {"goto":"game.html?level=local:zz-gullet-bay&autostart=1&look=cinematic"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.ready())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.load())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.intro())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"shot":"01_after_intro"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.slam())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"shot":"02_after_slam"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.burst())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.holes())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.surface())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.phase2())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"shot":"03_phase2"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.phase3())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.release())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"shot":"04_released"},
+  {"eval":"import('/sandbox/gullet.js').then(async (S) => JSON.stringify(await S.tests.programs())).catch((e) => { setTimeout(() => { throw new Error('[gullet] eval threw: ' + ((e && e.stack) || e)); }); return 'threw: ' + e; })"},
+  {"eval":"import('/sandbox/gullet.js').then((S) => { S.cleanup(); return 'slot removed'; })"}
+]

@@ -1,0 +1,11 @@
+[
+  { "wait": 1500 },
+  { "eval": "(async () => { window.EP = { fail(msg) { console.error('campaign.exit-prompt: ' + msg); setTimeout(() => { throw new Error('campaign.exit-prompt: ' + msg); }); return msg; } }; await window.__game.campaign.travel('inn', 'front-door'); for (let i = 0; i < 100 && window.__game.state().campaign?.level !== 'inn'; i++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 1500)); return JSON.stringify(window.__game.state().campaign?.level); })()" },
+  { "key": "KeyS", "hold": 2500 },
+  { "wait": 500 },
+  { "eval": "(() => { const g = window.__game.game; const p = g.player.position; const ex = g.level.objects.find((o) => o.id === 'exit_out'); const inside = p.x >= ex.minX && p.x <= ex.maxX && p.z >= ex.minZ && p.z <= ex.maxZ; const past = p.z > (ex.minZ + ex.maxZ) / 2 + 0.55 && g.player.facing.z > 0.9; const el = document.querySelector('.lu-prompt'); const on = !!el && el.classList.contains('is-on'); if (!inside || !past) return EP.fail('the walk did not end past the centre of the exit, facing out: ' + JSON.stringify([p.x, p.z])); if (!on) return EP.fail('at the far end of the exit of the room, facing out: no Go out prompt'); return JSON.stringify({ p: [+p.x.toFixed(2), +p.z.toFixed(2)], prompt: el.textContent.trim() }); })()" },
+  { "shot": "01-far-end-of-the-exit" },
+  { "press": "Space" },
+  { "wait": 2500 },
+  { "eval": "(() => { const s = window.__game.state(); if (s.campaign?.level !== 'emberfall') return EP.fail('Space at the far end of the exit: still in ' + s.campaign?.level); return JSON.stringify({ level: s.campaign.level }); })()" }
+]

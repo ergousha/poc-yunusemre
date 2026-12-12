@@ -1,0 +1,11 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "VQ.skip().then(() => { const s = VQ.info(); VQ.check(s.level === 'wyrmspine' && s.party.length === 3, 'start: ' + JSON.stringify(s)); return JSON.stringify({ level: s.level, party: s.party }); })" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(1)).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(2)).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(3)).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(4)).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(5)).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(6)).then((r) => JSON.stringify(r))" },
+  { "eval": "JSON.stringify(VQ.samePrograms())" }
+]

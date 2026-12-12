@@ -1,0 +1,9 @@
+[
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.saveDragonFixture())" },
+  { "goto": "game.html?level=local:dragon-fixture&autostart=1" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.setup()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.introAt(300)))" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.tests.balance(120)))" },
+  { "shot": "01_after_two_minutes" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.tests.programs()))" }
+]

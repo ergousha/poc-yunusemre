@@ -1,0 +1,21 @@
+[
+  {"eval": "import('/sandbox/combat_fixture.js').then((m) => m.saveCombatFixture())"},
+  {"goto": "game.html?level=local:combat-fixture&autostart=1"},
+  {"eval": "import('/sandbox/combat_fixture.js').then((m) => m.ready()).then(() => window.__luminati.loadMs)"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 3, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 3, false))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 5, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 5, false))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 8, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 8, false))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 10, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('bellwarden', 10, false))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 3, true, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 3, false))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 5, true, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 5, false))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 8, true, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 8, false))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 10, true, true))"},
+  {"eval": "import('/sandbox/bellwarden.js').then((m) => m.dpsOne('swordmaster', 10, false))"}
+]

@@ -1,0 +1,11 @@
+[
+  { "goto": "game.html?campaign=vanquish-the-evil-dragon&autostart=1&new=1" },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.ready()).then(() => window.__luminati.loadMs)" },
+  { "wait": 1500 },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.killPartAndSave()).then((r) => JSON.stringify(r))" },
+  { "goto": "game.html?campaign=vanquish-the-evil-dragon&autostart=1" },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.ready()).then(() => window.__luminati.loadMs)" },
+  { "wait": 1500 },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.checkAfterContinue()).then((r) => JSON.stringify(r))" },
+  { "shot": "01_after_continue" }
+]

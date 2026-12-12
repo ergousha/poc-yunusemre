@@ -1,0 +1,17 @@
+[
+  { "eval": "Promise.race([window.__eva.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 170000))])" },
+  { "eval": "Promise.race([window.__eva.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 170000))])" },
+  { "eval": "Promise.race([window.__eva.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 170000))])" },
+  { "eval": "Promise.race([window.__eva.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 170000))])" },
+  { "eval": "window.__eva.ready.then(() => { const r = window.__eva.results; if (!r.ok) console.error('[ev_audio] FAIL ' + JSON.stringify(Object.entries(r.checks).filter(([, v]) => !v).map(([k]) => k))); return JSON.stringify({ ok: r.ok, ms: r.ms, checks: r.checks }); })" },
+  { "shot": "01_music" },
+  { "eval": "JSON.stringify(window.__eva.results.music)" },
+  { "eval": "JSON.stringify({ song: window.__eva.results.song, bytes: window.__eva.results.bytes, sets: window.__eva.results.sets, renders: window.__eva.results.renders, stop: window.__eva.results.stop, rtf: window.__eva.results.rtf })" },
+  { "eval": "JSON.stringify({ tails: window.__eva.results.tails, flow: window.__eva.results.flow, combat: window.__eva.results.combat, director: window.__eva.results.director, before: window.__eva.results.before, race: window.__eva.results.race })" },
+  { "eval": "JSON.stringify({ sfx: window.__eva.results.sfx, refs: window.__eva.results.refs, harshRef: window.__eva.results.harshRef, sfxRenders: window.__eva.results.sfxRenders, pitch: window.__eva.results.pitch })" },
+  { "eval": "JSON.stringify({ amb: window.__eva.results.amb, vqFetched: window.__eva.results.vqFetched })" },
+  { "eval": "document.getElementById('sfx').scrollIntoView(); 'sfx'" },
+  { "shot": "02_sfx" },
+  { "eval": "document.getElementById('checks').scrollIntoView(); 'checks'" },
+  { "shot": "03_checks" }
+]

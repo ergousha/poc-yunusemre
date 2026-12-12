@@ -1,0 +1,23 @@
+[
+  { "eval": "import('/sandbox/king.js').then((m) => m.saveFixtures())" },
+  { "goto": "game.html?level=local:king-court&autostart=1&look=cinematic" },
+  { "eval": "import('/sandbox/king.js').then((m) => m.ready()).then((r) => JSON.stringify(r))" },
+  { "eval": "KING.joinAll().then((r) => JSON.stringify(r))" },
+  { "eval": "KING.tests.still('gate')" },
+  { "shot": "01_gate" },
+  { "eval": "KING.tests.still('r2')" },
+  { "shot": "02_r2_under_the_hush_bell" },
+  { "eval": "KING.tests.still('peal')" },
+  { "shot": "03_black_peal_and_bell" },
+  { "eval": "KING.tests.still('toll')" },
+  { "shot": "04_the_toll_rolling" },
+  { "eval": "KING.tests.still('carillon')" },
+  { "shot": "05_black_carillon" },
+  { "eval": "KING.tests.still('kneel')" },
+  { "shot": "06_kneel_crown_exposed" },
+  { "eval": "KING.tests.still('shatter')" },
+  { "shot": "07_crown_shatters" },
+  { "eval": "KING.tests.still('bare')" },
+  { "shot": "08_kneeling_uncrowned" },
+  { "eval": "JSON.stringify(KING.report(KING.programs()))" }
+]

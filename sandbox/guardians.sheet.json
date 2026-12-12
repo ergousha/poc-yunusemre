@@ -1,0 +1,8 @@
+[
+  { "eval": "import('/sandbox/guardians.js').then((m) => JSON.stringify(m.sheetCheck()))" },
+  { "shot": "01_rimehart_sheet" },
+  { "goto": "sandbox/guardians.html?kind=mawkin" },
+  { "wait": 800 },
+  { "eval": "import('/sandbox/guardians.js').then((m) => JSON.stringify(m.sheetCheck()))" },
+  { "shot": "02_mawkin_sheet" }
+]

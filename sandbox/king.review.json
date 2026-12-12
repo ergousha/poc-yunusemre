@@ -1,0 +1,11 @@
+[
+  { "eval": "import('/sandbox/king.js').then((m) => m.saveFixtures())" },
+  { "goto": "game.html?level=local:king-court&autostart=1&look=cinematic" },
+  { "eval": "import('/sandbox/king.js').then((m) => m.ready()).then((r) => JSON.stringify(r))" },
+  { "eval": "KING.joinAll().then((r) => JSON.stringify(r))" },
+  { "eval": "KING.tests.review().then((r) => JSON.stringify(r))" },
+  { "eval": "JSON.stringify(KING.programs())" },
+  { "goto": "game.html?level=local:king-rime&autostart=1&look=cinematic" },
+  { "eval": "import('/sandbox/king.js').then((m) => m.ready()).then((r) => JSON.stringify(r))" },
+  { "eval": "KING.tests.rimeSilent().then((r) => JSON.stringify(r))" }
+]

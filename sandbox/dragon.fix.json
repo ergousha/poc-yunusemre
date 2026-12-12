@@ -1,0 +1,9 @@
+[
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.saveDragonFixture())" },
+  { "goto": "game.html?level=local:dragon-fixture&autostart=1" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.setup({ party: true })).then((r) => { window.__dragonPools = r.pools; return JSON.stringify(r); })" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.tests.skyFix()))" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.tests.outside()))" },
+  { "shot": "01_after_air_kill" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.tests.programs(window.__dragonPools)))" }
+]

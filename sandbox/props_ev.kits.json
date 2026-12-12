@@ -1,0 +1,12 @@
+[
+  { "goto": "game.html?campaign=bells-of-evermere&autostart=1&new=1&story=rest" },
+  { "eval": "import('/sandbox/evermere_story.js').then(() => window.EV.ready())" },
+  { "eval": "EV.visit({ level: 'rimeholt', chapter: 'rest', party: ['corin', 'wenna', 'tin'], at: [20, 14] })" },
+  { "eval": "(async () => { const names = performance.getEntriesByType('resource').map((e) => e.name); const setPiece = names.filter((n) => /SetPieceKit(Parts)?\\.js|SetPieces\\.js|arid\\.js|buildings\\.js|HouseSiege\\.js/.test(n)); const season = names.filter((n) => /SeasonKitParts\\.js|Crags\\.js|FlameBatch\\.js|evermereProps\\.js/.test(n)); const g = window.__game; const crags = g.world.built.filter((b) => b.source.type === 'crag'); const fail = setPiece.filter((n) => /SetPieceKitParts|SetPieces|arid\\.js|buildings\\.js|HouseSiege/.test(n)); if (fail.length) setTimeout(() => { throw new Error('rimeholt fetched the set-piece kit: ' + fail.join(', ')); }); return JSON.stringify({ level: EV.info().level, crags: crags.map((b) => b.source.opts.stone), setPiece, season: season.map((n) => n.replace(/^.*\\/src\\//, '')), flames: g.world.flames ? g.world.flames.count : null }); })()" },
+  { "shot": "rimeholt" },
+  { "goto": "game.html?campaign=bells-of-evermere&autostart=1&new=1&story=court" },
+  { "eval": "import('/sandbox/evermere_story.js').then(() => window.EV.ready())" },
+  { "eval": "EV.visit({ level: 'bell-court', chapter: 'rest', party: ['corin', 'wenna', 'tin'], at: [20, 31] })" },
+  { "eval": "(async () => { const names = performance.getEntriesByType('resource').map((e) => e.name); const fail = names.filter((n) => /SetPieceKitParts|SetPieces\\.js|arid\\.js|buildings\\.js|HouseSiege/.test(n)); if (fail.length) setTimeout(() => { throw new Error('the bell court fetched the set-piece kit: ' + fail.join(', ')); }); const g = window.__game; return JSON.stringify({ level: EV.info().level, fail, bells: [...g.world.bells.keys()], warmth: g.world.warmth.length, flames: g.world.flames ? g.world.flames.count : null }); })()" },
+  { "shot": "bell_court" }
+]

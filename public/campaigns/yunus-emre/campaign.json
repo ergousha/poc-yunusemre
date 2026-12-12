@@ -1,0 +1,32 @@
+{
+  "format": "luminati-campaign",
+  "version": 1,
+  "name": "Yunus Emre (Baslangic)",
+  "subtitle": "Kendi oyununuz icin baslangic iskeleti",
+  "title": {
+    "title": "YUNUS EMRE",
+    "subtitle": "Baslangic Bolumu",
+    "credit": "poc-yunusemre · Luminati Engine"
+  },
+  "start": {
+    "level": "baslangic-koyu",
+    "entrance": ""
+  },
+  "levels": [
+    {
+      "id": "baslangic-koyu",
+      "at": [0, 0]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "bolum-1",
+      "title": "Bolum 1",
+      "subtitle": "Yolculugun Baslangici"
+    }
+  ],
+  "story": [
+    "main.json",
+    "dialogue.story"
+  ]
+}

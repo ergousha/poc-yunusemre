@@ -1,0 +1,11 @@
+[
+  { "eval": "import('/sandbox/fix_siege.js').then(() => FS.boot())" },
+  { "eval": "FS.fresh()" },
+  { "eval": "FS.scenario({ frames: 900 }).then((r) => { FS.check(r.frames === 900, 'frames ' + r.frames); FS.check(r.dead === 0, 'a foe fell in the quiet scenario: ' + r.dead); return JSON.stringify(r); })" },
+  { "eval": "FS.fresh()" },
+  { "eval": "FS.scenario({ frames: 900 }).then((r) => { const [a, b] = FS.runs; FS.check(a.hash === b.hash && a.marks.join() === b.marks.join(), 'the same scenario on a fresh Sunhallow in the same page: ' + a.hash + ' vs ' + b.hash); return JSON.stringify({ ...r, diff: FS.diff(0, 1) }); })" },
+  { "eval": "FS.fresh()" },
+  { "eval": "FS.scenario({ frames: 900, killAt: 420 }).then((r) => { FS.check(r.killed > 0, 'the granary pack was not killed'); return JSON.stringify(r); })" },
+  { "shot": "after_900_frames" },
+  { "eval": "JSON.stringify({ hashes: FS.runs.map((r) => r.hash), failed: FS.failed })" }
+]

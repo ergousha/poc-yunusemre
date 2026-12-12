@@ -1,0 +1,22 @@
+[
+  { "eval": "(async () => { const SG = (await import('/sandbox/sky_gold.js')).default; return SG.ready(); })()" },
+  { "eval": "window.SKYGOLD.tour()" },
+  { "eval": "window.SKYGOLD.alpha(6)" },
+  { "eval": "window.SKYGOLD.check('V')" },
+  { "shot": "V" },
+  { "eval": "window.SKYGOLD.check('F')" },
+  { "shot": "F" },
+  { "eval": "window.SKYGOLD.check('C')" },
+  { "shot": "C" },
+  { "eval": "window.SKYGOLD.check('L')" },
+  { "shot": "L" },
+  { "eval": "window.SKYGOLD.check('S')" },
+  { "shot": "S" },
+  { "eval": "window.SKYGOLD.check('E')" },
+  { "shot": "E" },
+  { "eval": "window.SKYGOLD.check('P')" },
+  { "shot": "P" },
+  { "eval": "window.SKYGOLD.check('G')" },
+  { "shot": "G" },
+  { "eval": "(() => { const G = window.__game; return JSON.stringify({ programs: G.engine.renderer.info.programs.length, scale: G.engine.renderScale, governor: G.game.resolution.enabled }); })()" }
+]

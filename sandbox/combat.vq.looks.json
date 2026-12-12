@@ -1,0 +1,15 @@
+[
+  { "eval": "import('/sandbox/combat_fixture.js').then((m) => m.saveCombatFixture())" },
+  { "goto": "game.html?level=local:combat-fixture&autostart=1" },
+  { "eval": "import('/sandbox/combat_fixture.js').then((m) => m.ready()).then(() => window.__luminati.loadMs)" },
+  { "wait": 4500 },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.statusLooks())" },
+  { "wait": 300 },
+  { "shot": "01_status_plain_chill_freeze_stun" },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.saveVqFixture())" },
+  { "goto": "game.html?level=local:combat-vq&autostart=1" },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.ready()).then(() => window.__luminati.loadMs)" },
+  { "wait": 4500 },
+  { "eval": "import('/sandbox/combat_vq.js').then((m) => m.ambientShot())" },
+  { "shot": "02_ambient_scene" }
+]

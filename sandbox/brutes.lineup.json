@@ -1,0 +1,19 @@
+[
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.saveFixture())" },
+  { "goto": "game.html?level=local:brutes-fixture&autostart=1" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.ready()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => { m.ui(false); return m.zoom(0); })" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.lineup('drakes', ['idle0', 'windup', 'attack', 'slamWind'], ['down', 'left', 'right', 'up'])).then((r) => JSON.stringify(r))" },
+  { "shot": "01_drakes" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.lineup('drakes', ['goreWind', 'gore0', 'roar', 'slam'], ['down', 'left', 'down', 'right'])).then((r) => JSON.stringify(r))" },
+  { "shot": "02_drakes_moves" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.lineup('hounds', ['idle0', 'windup', 'breath0', 'claw1', 'howl'], ['down', 'left', 'right', 'up', 'left'], 3.2)).then((r) => JSON.stringify(r))" },
+  { "shot": "03_hounds" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.lineup('hounds', ['crouch', 'leap', 'attack', 'breathWind', 'move1'], ['down', 'left', 'down', 'left', 'right'], 3.2)).then((r) => JSON.stringify(r))" },
+  { "shot": "04_hounds_moves" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.lineup('callers', ['idle0', 'windup', 'attack'], ['down', 'left', 'right'])).then((r) => JSON.stringify(r))" },
+  { "shot": "05_callers" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.lineup('callers', ['channel', 'throw', 'blink'], ['down', 'left', 'up'])).then((r) => JSON.stringify(r))" },
+  { "shot": "06_callers_moves" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => { m.zoom(0); m.ui(true); return JSON.stringify(m.programs()); })" }
+]

@@ -1,0 +1,16 @@
+[
+  { "eval": "(async () => { const t0 = performance.now(); while (!(window.__party && window.__party.state.ready)) { if (performance.now() - t0 > 20000) throw new Error('not ready'); await new Promise((r) => setTimeout(r, 50)); } return 'ready'; })()" },
+  { "eval": "Promise.all([import('/sandbox/party_vq.js'), import('/src/engine/pixel/CharacterSprites.js')]).then(([m, C]) => { const ids = ['seraphine', 'lyra', 'brannoc']; ids.forEach((id, i) => { const h = m.HEROES[id]; const f = __party.members[i]; f.id = id; f.name = h.name; f.color = h.color; f.cls = h.cls; f.actor.sheet = C.createCharacterSheet({ ...C.CHARACTER_PRESETS[h.preset], preset: h.preset, ...h.spec }); }); __party.menu(true, 'seraphine'); return JSON.stringify(__party.panelOpts('seraphine').members.map((x) => [x.cls, x.clsId, x.role, x.weapon, x.clsHelp])); })" },
+  { "wait": 600 },
+  { "shot": "01_panel_cleric" },
+  { "press": "KeyE" },
+  { "wait": 500 },
+  { "shot": "02_panel_icemage" },
+  { "press": "KeyE" },
+  { "wait": 500 },
+  { "shot": "03_panel_greatshield" },
+  { "eval": "(() => { const icons = [...document.querySelectorAll('.lu-party canvas')].length; return JSON.stringify({ icons, open: __party.panel.isOpen }); })()" },
+  { "eval": "__party.menu(false); 'closed'" },
+  { "wait": 500 },
+  { "shot": "04_frames" }
+]

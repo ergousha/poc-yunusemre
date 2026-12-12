@@ -1,0 +1,22 @@
+[
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.saveDragonFixture())" },
+  { "goto": "game.html?level=local:dragon-fixture&autostart=1" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.setup({ party: true })).then((r) => JSON.stringify(r))" },
+  { "wait": 2500 },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.skyOver(2)))" },
+  { "shot": "01_shadow_over_the_party" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.skyOver(14)))" },
+  { "shot": "02_shadow_passing" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.fireballAt(3, 1.5, 50)))" },
+  { "shot": "03_fireball_falling" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.fireballAt(3, 1.5, 81)))" },
+  { "shot": "04_fireball_impact" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.step(10))" },
+  { "shot": "05_fireball_blast" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => m.step(70))" },
+  { "shot": "06_scorch" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.tests.sky()))" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.tests.escape()))" },
+  { "eval": "import('/sandbox/dragon.js').then((m) => JSON.stringify(m.leaving(90)))" },
+  { "shot": "07_leaving" }
+]

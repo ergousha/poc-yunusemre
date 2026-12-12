@@ -1,0 +1,12 @@
+[
+  { "eval": "import('/sandbox/combat_fixture.js').then((m) => m.saveCombatFixture())" },
+  { "goto": "game.html?level=local:combat-fixture&autostart=1" },
+  { "eval": "import('/sandbox/combat_fixture.js').then((m) => m.ready()).then(() => window.__luminati.loadMs)" },
+  { "eval": "import('/sandbox/combat_hero.js').then((m) => m.swordmaster()).then((r) => JSON.stringify(r))" },
+  { "wait": 4500 },
+  { "eval": "import('/sandbox/combat_hero.js').then((m) => m.tests.kit()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/combat_hero.js').then((m) => m.hudShot())" },
+  { "wait": 1500 },
+  { "shot": "hud" },
+  { "eval": "import('/sandbox/combat_hero.js').then((m) => m.resume())" }
+]

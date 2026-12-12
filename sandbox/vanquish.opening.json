@@ -1,0 +1,23 @@
+[
+  { "eval": "import('/sandbox/vq_compare.js').then((m) => m.armMusicWatch({ opening: true })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => { window.__t0 = performance.now(); return window.VQ.ready(); })" },
+  { "eval": "(() => { const s = VQ.info(); VQ.check(s.party.length === 3, 'the companions did not join before the first frame: ' + JSON.stringify(s.party)); VQ.check(/ev_opening/.test(s.story.running), 'the opening is not running: ' + s.story.running); VQ.check(s.look === 'cinematic', 'the campaign look is ' + s.look); VQ.check(s.time === 12, 'Sunhallow is not at noon: ' + s.time); return JSON.stringify(s); })()" },
+  { "wait": 1200 },
+  { "shot": "01_low_shot" },
+  { "wait": 3200 },
+  { "shot": "02_crane" },
+  { "eval": "VQ.until(() => VQ.dialog() || !VQ.game().story.info().running, 40000).then(async () => { await VQ.sleep(900); return JSON.stringify({ dialog: VQ.dialog(), drawCalls: VQ.game().state().drawCalls }); })" },
+  { "shot": "03_first_line" },
+  { "eval": "VQ.talkThrough(() => VQ.dialog()?.speaker === 'Mira')" },
+  { "wait": 900 },
+  { "shot": "04_mira" },
+  { "eval": "VQ.talkThrough(() => VQ.dialog()?.speaker === 'Aldric')" },
+  { "wait": 900 },
+  { "shot": "05_aldric" },
+  { "eval": "VQ.talkThrough().then(async (r) => { await VQ.idle(); return JSON.stringify({ r, seconds: +((performance.now() - window.__t0) / 1000).toFixed(1), lines: VQ.game().story.trace().filter((l) => /“/.test(l)).length }); })" },
+  { "eval": "(() => { const s = VQ.info(); const q = s.story.quests.defend; VQ.check(q && q.state === 'active' && q.stage === 'routing', 'quest defend: ' + JSON.stringify(q)); VQ.check(s.party.length === 3, 'party: ' + JSON.stringify(s.party)); VQ.check(!!s.combat, 'no combat on Sunhallow'); VQ.check(s.music === 'siege', 'music: ' + s.music); VQ.check(VQ.foesOf(VQ.PACKS).length === 26, 'foes in play: ' + VQ.foesOf(VQ.PACKS).length); VQ.check(!VQ.game().game.busy, 'the player is still held'); VQ.check(s.story.errors === 0, 'story errors: ' + s.story.errors); return JSON.stringify(s); })()" },
+  { "wait": 1500 },
+  { "shot": "06_battle" },
+  { "eval": "JSON.stringify(VQ.samePrograms())" },
+  { "eval": "import('/sandbox/vq_compare.js').then((m) => m.musicReport('opening')).then((r) => JSON.stringify(r))" }
+]

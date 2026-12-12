@@ -1,0 +1,18 @@
+[
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.saveFixture())" },
+  { "goto": "game.html?level=local:guardians&autostart=1&look=cinematic" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.ready().then((r) => JSON.stringify(r)))" },
+  { "eval": "window.__game.setTime(16.6)" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.joinParty(['corin', 'wenna']).then((r) => JSON.stringify({ join: r, ...m.baseline() })))" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.mawkin.intro().then((r) => JSON.stringify({ ...r, ...m.progs() })))" },
+  { "shot": "01_fight_on" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.mawkin.moves().then((r) => JSON.stringify({ ...r, ...m.progs() })))" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.mawkin.phase2().then((r) => JSON.stringify({ ...r, ...m.progs() })))" },
+  { "shot": "02_phase2" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.mawkin.phase3().then((r) => JSON.stringify({ ...r, ...m.progs() })))" },
+  { "shot": "03_phase3" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.mawkin.release().then((r) => JSON.stringify({ ...r, ...m.progs() })))" },
+  { "shot": "04_heap" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => m.mawkin.thaw().then((r) => JSON.stringify({ ...r, ...m.progs() })))" },
+  { "eval": "import('/sandbox/guardians.js').then((m) => JSON.stringify(m.samePrograms()))" }
+]

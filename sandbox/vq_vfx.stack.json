@@ -1,0 +1,20 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "VQ.skip().then(() => 'idle')" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => m.setup()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => m.stagePack('pack_smithy')).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => m.fight({ to: 1 })).then((r) => JSON.stringify(r))" },
+  { "shot": "01_sun_volley1_game" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => JSON.stringify(m.zoom(15)))" },
+  { "shot": "02_sun_volley1_z15" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => m.fight({ to: 2 })).then((r) => JSON.stringify(r))" },
+  { "shot": "03_sun_volley2_game" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => JSON.stringify(m.zoom(15)))" },
+  { "shot": "04_sun_volley2_z15" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => m.fight()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => m.settle()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => JSON.stringify(m.report()))" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => JSON.stringify(m.whiteBrief()))" },
+  { "eval": "import('/sandbox/vq_vfx_stack.js').then((m) => m.release())" },
+  { "eval": "JSON.stringify(VQ.samePrograms())" }
+]

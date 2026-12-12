@@ -1,0 +1,21 @@
+[
+  { "wait": 2500 },
+  { "eval": "(() => { window.CM = []; window.addEventListener('contextmenu', (e) => window.CM.push({ on: e.target.tagName + (e.target.className && typeof e.target.className === 'string' ? '.' + e.target.className.split(' ')[0] : ''), prevented: e.defaultPrevented, trusted: e.isTrusted })); window.CMfail = (m) => { console.error('game.contextmenu: ' + m); setTimeout(() => { throw new Error('game.contextmenu: ' + m); }); return m; }; return JSON.stringify({ title: window.__game.game.ui.title.visible }); })()" },
+  { "click": [800, 300], "button": "right" },
+  { "wait": 400 },
+  { "eval": "(() => { const t = window.__game.game.ui.title.visible; const last = window.CM.at(-1); if (!last || !last.prevented) window.CMfail('a right click on the title opened the browser menu: ' + JSON.stringify(last)); return JSON.stringify({ last, titleStill: t }); })()" },
+  { "press": "Enter" },
+  { "wait": 4000 },
+  { "click": [800, 450], "button": "right" },
+  { "wait": 200 },
+  { "eval": "(() => { const last = window.CM.at(-1); if (!last || !last.on.startsWith('CANVAS') || !last.prevented) window.CMfail('a right click on the world opened the browser menu: ' + JSON.stringify(last)); window.__game.game.ui.dialog.open({ speaker: 'Test', lines: ['A line to right-click.'] }); return JSON.stringify(last); })()" },
+  { "wait": 800 },
+  { "click": "(() => { const r = document.querySelector('.lu-dialog__panel').getBoundingClientRect(); return [Math.round(r.left + 60), Math.round(r.top + r.height / 2)]; })()", "button": "right" },
+  { "wait": 200 },
+  { "eval": "(() => { const last = window.CM.at(-1); const d = window.__game.game.ui.dialog; if (!last || !last.prevented || last.on.startsWith('CANVAS')) window.CMfail('a right click on the dialog opened the browser menu: ' + JSON.stringify(last)); const open = d.isOpen; d.close(); window.__game.game.ui.debug.toggle(); return JSON.stringify({ last, dialogStillOpen: open }); })()" },
+  { "wait": 800 },
+  { "click": "(() => { const i = [...document.querySelectorAll('.lil-gui input')].find((x) => x.type !== 'checkbox' && x.type !== 'range' && x.getBoundingClientRect().width > 0); if (!i) return [0, 0]; i.scrollIntoView({ block: 'center' }); const r = i.getBoundingClientRect(); return [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)]; })()", "button": "right" },
+  { "wait": 200 },
+  { "eval": "(() => { const last = window.CM.at(-1); if (!last || last.on !== 'INPUT' || last.prevented) window.CMfail('a right click in a text field lost its menu: ' + JSON.stringify(last)); window.__game.game.ui.debug.toggle(); return JSON.stringify({ all: window.CM }); })()" },
+  { "key": "Escape" }
+]

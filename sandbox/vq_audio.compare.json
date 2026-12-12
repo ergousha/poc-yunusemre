@@ -1,0 +1,12 @@
+[
+  { "eval": "Promise.race([window.__vqa.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 150000))])" },
+  { "eval": "Promise.race([window.__vqa.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 150000))])" },
+  { "eval": "Promise.race([window.__vqa.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 150000))])" },
+  { "eval": "Promise.race([window.__vqa.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 150000))])" },
+  { "eval": "Promise.race([window.__vqa.ready.then(() => 'ready'), new Promise((r) => setTimeout(() => r('analysing'), 150000))])" },
+  { "eval": "window.__vqa.ready.then(() => { const r = window.__vqa.results; if (!r.allOk) console.error('[vq_audio compare] FAIL ' + JSON.stringify(Object.entries(r.checks).filter(([, v]) => !v).map(([k]) => k))); return JSON.stringify({ mode: r.mode, old: r.old, allOk: r.allOk, ms: r.ms, checks: r.checks }); })" },
+  { "eval": "JSON.stringify(window.__vqa.summary().rows)" },
+  { "eval": "(() => { const s = window.__vqa.summary(); return JSON.stringify(s.mode === 'compare' ? { character: s.character, priming: s.priming } : { sfxBuffers: s.sfxBuffers, sfxWorst: s.sfxWorst }); })()" },
+  { "eval": "document.getElementById('checks').scrollIntoView(); 'checks'" },
+  { "shot": "01_compare" }
+]

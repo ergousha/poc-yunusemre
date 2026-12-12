@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Thaw</title>
+  <style>
+    html, body { margin: 0; background: #0b0a10; color: #e8dcc0; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 48px auto; padding: 0 16px; }
+    h1 { font-size: 20px; color: #c9a45c; letter-spacing: 0.08em; }
+    ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    button { background: #1b1724; color: #e8dcc0; border: 1px solid rgba(201, 164, 92, 0.4); border-radius: 4px; padding: 6px 14px; cursor: pointer; font: inherit; }
+    button:hover { border-color: #c9a45c; }
+    p { color: #a79a80; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The Thaw (The Bells of Evermere)</h1>
+    <p>Each case builds a frozen test valley with the LevelFormat helpers, saves it to browser storage and plays it in the game
+      under the cinematic look (<code>game.html?level=local:zz-thaw-&lt;case&gt;&amp;autostart=1&amp;look=cinematic</code>).
+      Space at the belfry rings it and starts the Thaw; Space at the chime thaws its patch. <code>?case=&lt;name&gt;</code> runs one directly.</p>
+    <ul id="cases"></ul>
+  </main>
+  <script type="module" src="./thaw.js"></script>
+</body>
+</html>

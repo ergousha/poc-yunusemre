@@ -1,0 +1,9 @@
+[
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.saveFixture())" },
+  { "goto": "game.html?level=local:brutes-fixture&autostart=1" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.ready()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.party()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => m.brawl()).then((r) => JSON.stringify(r))" },
+  { "shot": "01_brawl" },
+  { "eval": "import('/sandbox/brutes.js').then((m) => JSON.stringify(m.programs()))" }
+]

@@ -1,0 +1,14 @@
+[
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); return m.playCineLevel({ opening: true, query: '' }); })()"},
+  {"wait": 6000},
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); for (let k = 0; k < 300 && !(window.__luminati?.loadMs && window.__game?.story); k++) await m.sleep(100); await m.sleep(1500); return { mode: window.__game.game.mode, recording: m.recordOpening() }; })()"},
+  {"shot": "title"},
+  {"press": "Space"},
+  {"wait": 400},
+  {"shot": "black"},
+  {"wait": 2600},
+  {"shot": "faded-in"},
+  {"wait": 2600},
+  {"shot": "crane"},
+  {"eval": "(async () => { const m = await import('/sandbox/story_cine.js'); return m.checkOpening(); })()"}
+]

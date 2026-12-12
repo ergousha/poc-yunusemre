@@ -1,0 +1,14 @@
+[
+  { "eval": "(async () => { const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); for (let k = 0; k < 400 && !(window.__luminati && window.__luminati.loadMs); k++) await sleep(100); const g = window.__game; window.SG = { sleep, g, failed: [], programsAtLoad: g.engine.renderer.info.programs.length, expect(ok, label) { if (!ok) { this.failed.push(label); setTimeout(() => { throw new Error('siege.festival: ' + label); }); } return ok; }, async view(x, z, dist = 30, pitch = 40, yaw = 0) { g.photo(false); g.teleport(x, z); g.rig.setAngles(yaw, pitch); g.rig.maxDistance = Math.max(g.rig.maxDistance, dist); g.rig.minDistance = Math.min(g.rig.minDistance, dist); g.rig.distanceTarget = dist; await sleep(300); g.photo(true); await sleep(1800); const s = g.state(); return JSON.stringify({ x, z, dist, drawCalls: s.drawCalls, activeLights: s.activeLights }); } }; const W = g.game.world; const beh = {}; for (const n of g.npcs) beh[n.behaviour] = (beh[n.behaviour] ?? 0) + 1; SG.expect(g.npcs.filter((n) => n.festival).every((n) => n.sheet.columns === 15), 'festive villagers carry the 15-column festival sheet'); return JSON.stringify({ loadMs: window.__luminati.loadMs, level: g.state().level, programs: SG.programsAtLoad, flames: W.flames ? { flames: W.flames.count, sparks: W.flames.sparks } : null, emitters: W.propEmitters.length, behaviours: beh, anims: g.npcs.map((n) => n.sprite.animation) }); })()" },
+  { "eval": "SG.view(28, 27, 26, 38)" },
+  { "shot": "square_night" },
+  { "eval": "(async () => { const { g, sleep } = SG; await sleep(1200); return JSON.stringify(g.npcs.map((n) => n.sprite.animation)); })()" },
+  { "shot": "square_night_b" },
+  { "eval": "SG.view(28, 24, 44, 50)" },
+  { "shot": "village_night_wide" },
+  { "eval": "SG.view(28, 12, 24, 38)" },
+  { "shot": "north_lanterns" },
+  { "eval": "(async () => { const { g, sleep } = SG; g.photo(false); g.setTime(12); await sleep(300); return SG.view(28, 27, 30, 40); })()" },
+  { "shot": "square_noon" },
+  { "eval": "(async () => { const { g } = SG; const p = g.engine.renderer.info.programs.length; SG.expect(p === SG.programsAtLoad, `programs ${p} != ${SG.programsAtLoad}`); return JSON.stringify({ programs: p, failed: SG.failed }); })()" }
+]

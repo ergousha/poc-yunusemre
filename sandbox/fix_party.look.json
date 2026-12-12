@@ -1,0 +1,17 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "VQ.skip().then(() => 'idle')" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(2, { seconds: 6, keep: true })).then((r) => JSON.stringify(r))" },
+  { "shot": "01_wave2_6s" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.carry(2)).then((r) => JSON.stringify(r))" },
+  { "shot": "02_wave2_8s" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.carry(3)).then((r) => JSON.stringify(r))" },
+  { "shot": "03_wave2_11s" },
+  { "eval": "(async () => { window.__game.engine.manualStep = false; return VQ.killGroups(VQ.WAVES[2]); })()" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.waveProbe(4, { seconds: 5, keep: true })).then((r) => JSON.stringify(r))" },
+  { "shot": "04_wave4_5s" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.carry(3)).then((r) => JSON.stringify(r))" },
+  { "shot": "05_wave4_8s" },
+  { "eval": "import('/sandbox/party_vq.js').then((m) => m.carry(4)).then((r) => JSON.stringify(r))" },
+  { "shot": "06_wave4_12s" }
+]

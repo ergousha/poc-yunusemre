@@ -1,0 +1,14 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => m.watchBarks()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => m.openingThroughTitle()).then((r) => JSON.stringify(r))" },
+  { "eval": "VQ.skip().then((ok) => { VQ.check(ok, 'the opening did not end'); return 'opening skipped'; })" },
+  { "goto": "game.html?campaign=vanquish-the-evil-dragon&autostart=1&new=1&story=festival" },
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => m.watchBarks()).then((r) => JSON.stringify(r))" },
+  { "eval": "VQ.until(() => VQ.game().story.info().cine.title === 'hold', 40000).then((ok) => { VQ.check(ok, 'the Bonfire card did not come'); return 'the Bonfire card'; })" },
+  { "shot": "01_bonfire_card" },
+  { "eval": "VQ.talkThrough(() => VQ.game().game.ui.endCard?.active, 150000).then(() => VQ.until(() => VQ.game().game.ui.endCard?.active, 90000)).then(async (ok) => { VQ.check(ok, 'no end card'); await VQ.sleep(4000); return 'the end card'; })" },
+  { "shot": "02_end_card" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => JSON.stringify(m.checkQuietUnderCards('the festival\\'s cards and the end card', 600)))" }
+]

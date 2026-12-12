@@ -1,0 +1,6 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "VQ.idle().then(async () => { const g = VQ.game(); g.teleport(48, 28.6); await VQ.sleep(500); g.teleport(48, 23.4); const ran = await VQ.until(() => /ev_lair/.test(VQ.game().story.info().running), 6000); VQ.check(ran, 'the lair cutscene did not start'); const ok = await VQ.skip(); VQ.check(ok && VQ.foesOf(['vorthrax']).length === 1, 'no Vorthrax after the lair'); VQ.game().combat.god(true); return JSON.stringify(VQ.brief()); })" },
+  { "eval": "import('/sandbox/story_staging.js').then((m) => m.checkFallenBoss()).then((r) => JSON.stringify(r))" },
+  { "shot": "after_the_fallen_boss" }
+]

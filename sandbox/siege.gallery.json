@@ -1,0 +1,18 @@
+[
+  { "eval": "(async () => { const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); for (let k = 0; k < 400 && !(window.__luminati && window.__luminati.loadMs); k++) await sleep(100); const g = window.__game; const houses = g.game.level.objects.filter((o) => o.type === 'house'); window.SH = { sleep, g, houses, async at(x, z, { dist = 24, pitch = 36, yaw = 0 } = {}) { g.photo(false); g.teleport(x, z); g.rig.setAngles(yaw, pitch); g.rig.maxDistance = Math.max(g.rig.maxDistance, dist); g.rig.minDistance = Math.min(g.rig.minDistance, dist); g.rig.distanceTarget = dist; await sleep(300); g.photo(true); await sleep(1500); return `${x},${z}`; }, frame(i, o = {}) { const h = houses[i]; return SH.at(h.x, h.z + 3.5, o).then(() => `${i}: ${h.opts.wall} ${h.opts.flatRoof ? 'flat' : h.opts.roof} ruin ${h.opts.ruin ?? 0} burning ${h.opts.burning ?? 0}`); } }; return JSON.stringify({ houses: houses.length, programs: g.engine.renderer.info.programs.length }); })()" },
+  { "eval": "SH.frame(0)" }, { "shot": "h00" },
+  { "eval": "SH.frame(1)" }, { "shot": "h01" },
+  { "eval": "SH.frame(2)" }, { "shot": "h02" },
+  { "eval": "SH.frame(3)" }, { "shot": "h03" },
+  { "eval": "SH.frame(4)" }, { "shot": "h04" },
+  { "eval": "SH.frame(5)" }, { "shot": "h05" },
+  { "eval": "SH.frame(6)" }, { "shot": "h06" },
+  { "eval": "SH.frame(7)" }, { "shot": "h07" },
+  { "eval": "SH.frame(8)" }, { "shot": "h08" },
+  { "eval": "SH.frame(9)" }, { "shot": "h09" },
+  { "eval": "SH.frame(10)" }, { "shot": "h10" },
+  { "eval": "SH.frame(11)" }, { "shot": "h11" },
+  { "eval": "SH.at(12, 35, { dist: 20, pitch: 34 })" }, { "shot": "props_a" },
+  { "eval": "SH.at(32, 35, { dist: 20, pitch: 34 })" }, { "shot": "props_b" },
+  { "eval": "SH.at(52, 35, { dist: 20, pitch: 34 })" }, { "shot": "props_c" }
+]

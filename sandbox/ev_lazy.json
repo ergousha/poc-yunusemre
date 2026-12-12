@@ -1,0 +1,23 @@
+[
+  { "eval": "import('/sandbox/ev_audio.js').then((m) => m.evLazyCheck('emberfall')).then((r) => JSON.stringify(r))" },
+  { "shot": "01_emberfall" },
+  { "goto": "game.html?campaign=ferrymans-lantern&autostart=1&new=1" },
+  { "eval": "import('/sandbox/ev_audio.js').then((m) => m.evLazyCheck('ferrymans-lantern')).then((r) => JSON.stringify(r))" },
+  { "shot": "02_ferrymans_lantern" },
+  { "goto": "game.html?level=cinderwatch-pass&autostart=1" },
+  { "eval": "import('/sandbox/ev_audio.js').then((m) => m.evLazyCheck('cinderwatch-pass')).then((r) => JSON.stringify(r))" },
+  { "shot": "03_cinderwatch_pass" },
+  { "goto": "game.html?campaign=vanquish-the-evil-dragon&autostart=1&new=1" },
+  { "eval": "import('/sandbox/ev_audio.js').then((m) => m.evLazyCheck('vanquish', { tracks: ['dread', 'siege'] })).then((r) => JSON.stringify(r))" },
+  { "shot": "04_vanquish" },
+  { "goto": "game.html?campaign=bells-of-evermere&autostart=1&new=1&story=waking" },
+  { "eval": "import('/sandbox/evermere_story.js').then(() => window.EV.ready())" },
+  { "eval": "EV.skip().then(() => 'idle')" },
+  { "press": "ArrowDown" },
+  { "eval": "import('/sandbox/ev_audio.js').then((m) => m.evLazyCheck('bells-of-evermere', { evermere: true, tracks: ['waking', 'hushfight', 'guardian'] })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/ev_audio.js').then((m) => m.evGameCheck('frozen')).then((r) => JSON.stringify(r))" },
+  { "shot": "05_blossomwood_frozen" },
+  { "eval": "EV.ring('bw_toll', { flag: 'bell-waking' })" },
+  { "eval": "import('/sandbox/ev_audio.js').then((m) => m.evGameCheck('thawed', 20000)).then((r) => JSON.stringify(r))" },
+  { "shot": "06_blossomwood_thawed" }
+]

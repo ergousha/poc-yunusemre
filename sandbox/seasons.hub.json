@@ -1,0 +1,18 @@
+[
+  { "eval": "import('/sandbox/evermere_story.js').then(() => window.EV.ready())" },
+  { "eval": "(async () => { EV.check(await EV.skip(), 'the arrival did not end'); window.SEA = await import('/sandbox/seasons.js'); await EV.travelTo('evermere', 'west-road'); await EV.ready(); await EV.skip(); const g = EV.game(); g.game.resolution.enabled = false; g.engine.renderScale = 1; const bh = g.lighting.keyframes.find((k) => k.name === 'blue hour'); return JSON.stringify({ level: EV.info().level, hour: g.lighting.timeOfDay, weather: g.weather.weather, blueHour: { hemiI: bh.hemiI, exp: bh.exp }, levelFog: g.weather.levelFog, streaks: g.postfx.settings.cinematic.streaks }); })()" },
+  { "eval": "SEA.view({ x: 50, z: 22, settle: 2500, hdr: true })" },
+  { "shot": "hub_play_square" },
+  { "eval": "SEA.view({ x: 52, z: 48, hdr: true })" },
+  { "shot": "hub_play_lake" },
+  { "eval": "SEA.view({ x: 14, z: 44, hdr: true })" },
+  { "shot": "hub_play_mill" },
+  { "eval": "(async () => { const g = EV.game(); g.weather.levelFog = 0.6; g.postfx.settings.cinematic.streaks = 0.5; g.postfx.settings.cinematic.streakThreshold = 3; return SEA.view({ x: 50, z: 22, settle: 2500, hdr: true }); })()" },
+  { "shot": "lead_hub_play_square" },
+  { "eval": "SEA.view({ x: 52, z: 48, hdr: true })" },
+  { "shot": "lead_hub_play_lake" },
+  { "eval": "SEA.view({ x: 14, z: 44, hdr: true })" },
+  { "shot": "lead_hub_play_mill" },
+  { "eval": "SEA.view({ x: 47, z: 24.5, framing: { yaw: 0, pitch: 12, distance: 9, fov: 24, lift: 1.4 }, hdr: true })" },
+  { "shot": "lead_hub_square_close" }
+]

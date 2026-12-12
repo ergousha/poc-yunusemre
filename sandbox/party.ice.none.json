@@ -1,0 +1,4 @@
+[
+  { "eval": "new Promise((r) => { const w = () => (window.__luminati?.loadMs && window.__game?.state().mode === 'play') ? r('ready') : setTimeout(w, 100); w(); })" },
+  { "eval": "import('/sandbox/party_ice.js').then((m) => JSON.stringify(m.none()))" }
+]

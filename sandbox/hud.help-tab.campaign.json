@@ -1,0 +1,10 @@
+[
+  {"eval": "import('/sandbox/hud_help_tab.js').then((m) => m.default.watchStart(1500))"},
+  {"eval": "(async () => { const { until, expect, state } = window.HT; expect(await until(() => window.__game?.game?.mode === 'play' && window.__game.game.ui.root.classList.contains('lu-root--cutscene'), 60000), 'the opening cutscene runs'); await new Promise((r) => setTimeout(r, 1500)); const s = state(); expect(!s.legend && !s.tab, 'during the opening cutscene neither the legend nor its tab shows', s); return JSON.stringify(s); })()"},
+  {"eval": "(async () => { const { until, expect, state } = window.HT; const g = window.__game; for (let i = 0; i < 40 && g.game.ui.root.classList.contains('lu-root--cutscene'); i++) { g.story.skip(); await new Promise((r) => setTimeout(r, 500)); } expect(!g.game.ui.root.classList.contains('lu-root--cutscene'), 'the opening was skipped'); expect(await until(() => state().tab, 4000), 'after the opening the folded legend shows its tab'); const s = state(); expect(!s.legend, 'the legend stays folded after the opening (H opens it)', s); return JSON.stringify(s); })()"},
+  {"shot": "01_after_opening_tab"},
+  {"eval": "(async () => { const { expect, state } = window.HT; const root = window.__game.game.ui.root; const out = {}; for (const c of ['lu-root--boss', 'lu-root--results', 'lu-root--death', 'lu-root--dialog', 'lu-root--nohud']) { root.classList.add(c); await new Promise((r) => setTimeout(r, 900)); out[c] = state().tab; root.classList.remove(c); await new Promise((r) => setTimeout(r, 900)); out[c + ':after'] = state().tab; } expect(Object.entries(out).every(([k, v]) => k.endsWith(':after') ? v : !v), 'the tab steps aside under the boss bar, the results card, the death screen, a dialogue and setHudVisible(false), and comes back', out); return JSON.stringify(out); })()"},
+  {"press": "KeyH"},
+  {"wait": 900},
+  {"eval": "(() => { const s = window.HT.state(); window.HT.expect(s.legend && !s.tab, 'H opens the legend on the campaign; the tab goes', s); return JSON.stringify(s); })()"}
+]

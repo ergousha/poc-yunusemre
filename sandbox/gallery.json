@@ -1,0 +1,14 @@
+[
+  {"eval":"(async () => { const fails = []; const cards = [...document.querySelectorAll('article.card')]; const hrefs = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => !h.startsWith('data:')); const local = hrefs.filter((h) => h.startsWith('./')); const pageOf = (h) => h.slice(2).split('?')[0]; const pages = [...new Set(local.map(pageOf))].sort(); for (const c of cards) { const file = c.querySelector('.file')?.textContent.trim(); const own = [...c.querySelectorAll('a[href]')].map((a) => pageOf(a.getAttribute('href'))); if (!own.length || own.some((p) => 'sandbox/' + p !== file)) fails.push('card ' + file + ' links ' + [...new Set(own)].join(', ')); } if (new Set(cards.map((c) => c.querySelector('.file')?.textContent.trim())).size !== cards.length) fails.push('a page with two cards'); if (cards.some((c) => !c.closest('section.group .grid'))) fails.push('a card outside a group'); if (hrefs.some((h) => h.startsWith('/'))) fails.push('a link from the site root: ' + hrefs.filter((h) => h.startsWith('/')).join(', ')); const body = async (u) => { const r = await fetch(u, { cache: 'no-store' }); return { status: r.status, text: await r.text() }; }; const missing = await body('./no-such-sandbox-page.html'); const launcher = new URL('../index.html', location.href).href; const bad = []; const seen = new Map(); for (const h of [...new Set(hrefs)]) { const u = h.split('?')[0]; if (!seen.has(u)) seen.set(u, await body(u)); const r = seen.get(u); if (r.status !== 200 || (r.text === missing.text && new URL(u, location.href).href !== launcher) || !/<html/i.test(r.text)) bad.push(h + ' (' + r.status + ')'); } if (bad.length) fails.push('links that do not resolve: ' + bad.join(', ')); const groups = [...document.querySelectorAll('section.group')].map((g) => g.querySelector('.group-title').textContent.trim() + ' ' + g.querySelectorAll('article.card').length); if (fails.length) setTimeout(() => { throw new Error('[gallery] ' + fails.join(' | ')); }); return JSON.stringify({ cards: cards.length, pages: pages.length, links: hrefs.length, files: seen.size, groups, fails }); })()"},
+  {"eval":"(() => { const over = document.documentElement.scrollWidth > window.innerWidth + 1; if (over) setTimeout(() => { throw new Error('[gallery] the page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + window.innerWidth); }); return JSON.stringify({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }); })()"},
+  {"shot":"top"},
+  {"eval":"(() => { document.getElementById('g-ui').scrollIntoView(); return 'the pixel UI'; })()"},
+  {"wait":200},
+  {"shot":"ui"},
+  {"eval":"(() => { document.getElementById('g-vanquish').scrollIntoView(); return 'Vanquish'; })()"},
+  {"wait":200},
+  {"shot":"vanquish"},
+  {"eval":"(() => { document.getElementById('g-evermere').scrollIntoView(); return 'Evermere'; })()"},
+  {"wait":200},
+  {"shot":"evermere"}
+]

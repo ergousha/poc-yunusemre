@@ -1,0 +1,21 @@
+[
+  {"eval": "import('/sandbox/hud_help_tab.js').then((m) => m.default.watchStart())"},
+  {"eval": "(async () => { const { until, expect } = window.HT; expect(await until(() => window.__game?.game?.mode === 'play', 30000), 'the game reached play'); await until(() => window.HT.startReport().lastT > (window.HT.startReport().playAt ?? 1e9) + 2400, 8000); const r = window.HT.startReport(); expect(r.legendAt !== null, 'the legend opened at the start', r); expect(r.tabSeen === 0, 'no tab flashed up while the game opened the legend', r); return JSON.stringify(r); })()"},
+  {"eval": "(() => { const s = window.HT.state(); window.HT.expect(s.legend && !s.tab, 'legend open: the tab is hidden', s); return JSON.stringify(s); })()"},
+  {"shot": "01_legend_open"},
+  {"press": "KeyH"},
+  {"wait": 900},
+  {"eval": "(() => { const { state, expect } = window.HT; const s = state(); expect(!s.legend && s.tab, 'H folds the legend into its tab', s); expect(/^[A-Z]$/.test(s.keys ?? '') && s.keys === 'H', 'the tab shows the H keycap', s); expect(!!s.label && s.label.length > 0, 'the tab has its label', s); const a = s.art; expect(!!a && Math.abs(a.left - 10) < 1.01 && Math.abs(a.bottomGap - 10) < 1.01, 'the tab sits at the bottom left: 10 art px in, its bottom 10 art px above the frame', s); expect(s.box.x >= 0 && s.box.bottom <= s.viewport.h && s.box.w > 0 && s.box.h > 0, 'the tab is on screen', s); return JSON.stringify(s); })()"},
+  {"shot": "02_legend_folded_tab"},
+  {"eval": "(async () => { const { until, expect, state } = window.HT; const g = window.__game.game; const npc = g.npcs.find((n) => n.id); await until(() => !g.busy && !(g._talkCooldown > 0), 3000); const ok = window.__game.talkTo(npc.id); expect(ok, 'a talk starts', { id: npc.id }); expect(await until(() => g.ui.dialog.isOpen, 3000), 'the dialog opened'); await new Promise((r) => setTimeout(r, 700)); const s = state(); expect(!s.tab, 'the tab steps aside while a dialogue is open', s); return JSON.stringify({ npc: npc.id, ...s }); })()"},
+  {"shot": "03_dialog_no_tab"},
+  {"eval": "(async () => { const { until, expect, state } = window.HT; const g = window.__game.game; for (let i = 0; i < 20 && (g.ui.dialog.isOpen || g.busy); i++) { if (g.ui.dialog.isOpen) g.ui.dialog.close(); await new Promise((r) => setTimeout(r, 200)); } expect(!g.ui.dialog.isOpen, 'the talk ended'); await new Promise((r) => setTimeout(r, 900)); const s = state(); expect(s.tab && !s.legend, 'the tab is back after the dialogue', s); return JSON.stringify(s); })()"},
+  {"press": "KeyH"},
+  {"wait": 900},
+  {"eval": "(() => { const s = window.HT.state(); window.HT.expect(s.legend && !s.tab, 'H opens the legend again; the tab goes', s); return JSON.stringify(s); })()"},
+  {"eval": "(() => { const h = window.__game.game.ui.hud; h.showHelp(false, { tab: false }); return 'folded without a tab'; })()"},
+  {"wait": 900},
+  {"eval": "(() => { const s = window.HT.state(); window.HT.expect(!s.legend && !s.tab, 'showHelp(false, { tab: false }) folds the legend without its tab', s); window.__game.game.ui.hud.showHelp(false); return JSON.stringify(s); })()"},
+  {"wait": 900},
+  {"eval": "(() => { const s = window.HT.state(); window.HT.expect(!s.legend && s.tab, 'showHelp(false) leaves the tab', s); return JSON.stringify(s); })()"}
+]

@@ -1,0 +1,15 @@
+[
+  {"eval": "Promise.all([import('/sandbox/evermere_story.js'), import('/sandbox/thaw.js')]).then(() => window.EV.ready())"},
+  {"eval": "(async () => { await EV.skip(); const g = EV.game(); await EV.look(32, 30, 2500); const s = TH.snow95(); TH.check(s.p95 <= 1.5, 'Saltcombe: lit snow ≤ 1.5 ' + JSON.stringify(s)); return JSON.stringify({ level: EV.info().level, time: EV.info().time, frozen: g.game.levelStates.frozen, ice: g.game.world.thawIce ? g.game.world.thawIce.chunks.filter((c) => c.on).length : null, snow: s, drawCalls: g.state().drawCalls }); })()"},
+  {"shot": "00-saltcombe-frozen"},
+  {"goto": "game.html?campaign=bells-of-evermere&autostart=1&new=1&story=harvest"},
+  {"eval": "Promise.all([import('/sandbox/evermere_story.js'), import('/sandbox/thaw.js')]).then(() => window.EV.ready())"},
+  {"eval": "(async () => { await EV.skip(); const g = EV.game(); await EV.look(32, 26, 2500); const s = TH.snow95(); TH.check(s.p95 <= 1.5, 'Amberfield: lit snow ≤ 1.5 ' + JSON.stringify(s)); return JSON.stringify({ level: EV.info().level, time: EV.info().time, frozen: g.game.levelStates.frozen, snow: s, drawCalls: g.state().drawCalls }); })()"},
+  {"shot": "01-amberfield-frozen"},
+  {"eval": "(async () => { const g = EV.game(); g.story.run(['set af-mill-1']); await EV.sleep(2500); await EV.look(13, 20, 2000); return JSON.stringify({ patch: 'af-mill-1', frozen: g.game.levelStates.frozen }); })()"},
+  {"shot": "02-amberfield-mill-patch"},
+  {"goto": "game.html?campaign=bells-of-evermere&autostart=1&new=1&story=rest"},
+  {"eval": "Promise.all([import('/sandbox/evermere_story.js'), import('/sandbox/thaw.js')]).then(() => window.EV.ready())"},
+  {"eval": "(async () => { await EV.skip(); const g = EV.game(); await EV.look(20, 40, 2500); const s = TH.snow95(); return JSON.stringify({ level: EV.info().level, time: EV.info().time, frozen: g.game.levelStates.frozen, snow: s, drawCalls: g.state().drawCalls }); })()"},
+  {"shot": "03-rimeholt-frozen"}
+]

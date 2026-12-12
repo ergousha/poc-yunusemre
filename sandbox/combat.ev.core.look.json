@@ -1,0 +1,14 @@
+[
+  { "eval": "import('/sandbox/evermere_story.js').then(() => window.EV.ready())" },
+  { "eval": "EV.skip()" },
+  { "eval": "import('/sandbox/combat_ev.js').then((m) => m.core.lookMarkers())" },
+  { "wait": 800 },
+  { "shot": "01_rimeholt_markers" },
+  { "eval": "import('/sandbox/combat_ev.js').then((m) => m.core.lookPrepare())" },
+  { "eval": "EV.travelTo('bell-court', 'entry')" },
+  { "eval": "EV.skip()" },
+  { "eval": "import('/sandbox/combat_ev.js').then((m) => m.core.lookGate())" },
+  { "wait": 2000 },
+  { "shot": "02_court_ice_gate" },
+  { "eval": "EV.samePrograms()" }
+]

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Luminati sandbox — the guardians of Evermere</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  html, body { margin: 0; background: #1b1a22; color: #f1e4c6; font: 12px/1.35 Georgia, serif; }
+  body { padding: 10px; }
+  h2 { font-size: 12px; margin: 10px 0 4px; letter-spacing: 0.08em; text-transform: uppercase; color: #e9c77e; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .cell span { font: 10px Consolas, monospace; color: #c9bba0; }
+  canvas { image-rendering: pixelated; display: block; }
+  .bg-snow { background: #dfe8f4; }
+  .bg-shade { background: #7d8fbe; }
+  .bg-wheat { background: #d8b456; }
+  .bg-stubble { background: #a8822e; }
+  .bg-ash { background: #2a2a36; }
+  pre { margin: 4px 0; font: 11px/1.3 Consolas, monospace; white-space: pre-wrap; color: #d9d0ba; }
+</style>
+</head>
+<body>
+<main id="guardians-viewer">
+<pre id="stats">…</pre>
+<div id="out"></div>
+</main>
+<script type="module" src="./guardians.js"></script>
+</body>
+</html>

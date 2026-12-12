@@ -1,0 +1,19 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "VQ.skip().then((ok) => { VQ.check(ok, 'the opening did not end'); return 'opening skipped'; })" },
+  { "eval": "(async () => { VQ.game().teleport(44, 70); await VQ.sleep(1500); return 'lower town'; })()" },
+  { "eval": "VQ.killPacks().then(async () => { const ran = await VQ.until(() => /ev_victory/.test(VQ.game().story.info().running), 8000); VQ.check(ran, 'the victory cutscene did not start'); return 'victory'; })" },
+  { "eval": "VQ.talkThrough(() => VQ.game().story.get('village-saved') > 0).then(() => { window.__esc = []; const t0 = performance.now(); window.__escT = setInterval(() => { const g = VQ.game(); const d = (g.state().combat?.sky ?? [])[0]; const f = g.game.rig.focusPoint; if (d) window.__esc.push([Math.round(performance.now() - t0), +d.x.toFixed(1), +d.z.toFixed(1), +d.alpha.toFixed(2), +f.x.toFixed(1), +f.z.toFixed(1)]); }, 250); return JSON.stringify(VQ.game().state().combat?.sky); })" },
+  { "wait": 900 },
+  { "shot": "a_escape_09" },
+  { "wait": 900 },
+  { "shot": "b_escape_18" },
+  { "wait": 1200 },
+  { "shot": "c_escape_30" },
+  { "wait": 1500 },
+  { "shot": "d_escape_45" },
+  { "wait": 1500 },
+  { "shot": "e_escape_60" },
+  { "wait": 2500 },
+  { "eval": "(() => { clearInterval(window.__escT); const s = window.__esc; const seen = s.filter((r) => r[3] > 0 && Math.abs(r[1] - r[4]) < 14 && r[2] - r[5] > -24 && r[2] - r[5] < 11); VQ.check(s.length > 0 && s[0][2] - s[0][5] > 0, 'the escape did not start behind the look point (its leave is north: z − focus z > 0): ' + JSON.stringify(s[0])); VQ.check(seen.length >= 16, 'the escape was not in the camera\\'s view for 4 s: ' + JSON.stringify(s)); return JSON.stringify({ inView: seen.length / 4, first: s[0], samples: s }); })()" }
+]

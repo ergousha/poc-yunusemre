@@ -1,0 +1,17 @@
+[
+  { "eval": "import('/sandbox/game_look.js').then(() => window.LK.ready())" },
+  { "wait": 1000 },
+  { "eval": "window.LK.diorama()" },
+  { "shot": "01_emberfall_diorama" },
+  { "goto": "game.html?autostart=1&look=cinematic" },
+  { "eval": "import('/sandbox/game_look.js').then(() => window.LK.ready())" },
+  { "wait": 1000 },
+  { "eval": "window.LK.cinematic()" },
+  { "shot": "02_emberfall_cinematic_night" },
+  { "goto": "game.html?campaign=emberfall-interiors&autostart=1&new=1&look=cinematic" },
+  { "eval": "import('/sandbox/game_look.js').then(() => window.LK.ready())" },
+  { "wait": 1000 },
+  { "eval": "window.LK.cinematic({ night: false })" },
+  { "eval": "(async () => { window.__was = window.LK.before(); const ok = await window.__game.campaign.travel('inn', 'front-door'); if (!ok) window.LK.fail('campaign.travel(inn, front-door) refused or failed'); for (let i = 0; i < 100 && window.__game.state().campaign?.level !== 'inn'; i++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 1500)); return window.LK.travelled(window.__was, 'inn'); })()" },
+  { "shot": "03_inn_cinematic" }
+]

@@ -1,0 +1,15 @@
+[
+  {"eval": "new Promise((r) => { const w = () => window.__gf ? r('ready') : setTimeout(w, 100); w(); })"},
+  {"eval": "__gf.setView('game'); __gf.at(0.3); new Promise((r) => setTimeout(() => r(JSON.stringify(__gf.info())), 600))"},
+  {"shot": "01_game_cracks"},
+  {"eval": "__gf.setView('close'); __gf.at(1.2); new Promise((r) => setTimeout(() => r('close hold'), 600))"},
+  {"shot": "02_close_hold"},
+  {"eval": "__gf.setView('step'); new Promise((r) => setTimeout(() => r('step'), 600))"},
+  {"shot": "03_step"},
+  {"eval": "__gf.setView('blizzard'); __gf.at(3.0); new Promise((r) => setTimeout(() => r('blizzard'), 600))"},
+  {"shot": "04_blizzard"},
+  {"eval": "__gf.setView('soft'); new Promise((r) => setTimeout(() => r('soft'), 600))"},
+  {"shot": "05_soft_halo"},
+  {"eval": "__gf.setTime(22.5); __gf.setView('close'); __gf.at(1.2); new Promise((r) => setTimeout(() => r(JSON.stringify({ ...__gf.info(), halo: !!__gf.quads.halo && __gf.quads.halo.visible })), 600))"},
+  {"shot": "06_close_night"}
+]

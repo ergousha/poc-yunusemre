@@ -1,0 +1,14 @@
+[
+  {"eval":"import('/sandbox/vq_compare.js').then((m) => m.armMusicWatch()).then((r) => JSON.stringify(r))"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); const F = await m.campaignSetup(); return { level: F.G.campaign.info().level, file: F.G.campaign.info().file, story: F.G.story.info().running }; })()"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkWhiteTravel(); })()"},
+  {"shot": "festival_fade_in"},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.festivalEnding(); })()"},
+  {"shot": "festival_endcard"},
+  {"eval":"import('/sandbox/vq_compare.js').then((m) => m.musicReport('fix_director.travel')).then((r) => JSON.stringify(r))"},
+  {"eval": "(async () => { const F = window.FIXC; return { failed: F.failed }; })()"},
+  {"press": "Space"},
+  {"wait": 6000},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkTitleBack(); })()"},
+  {"shot": "title_back"}
+]

@@ -1,0 +1,4 @@
+[
+  { "eval": "(async () => { for (let k = 0; k < 200 && !window.__propsEv; k++) await new Promise((r) => setTimeout(r, 100)); return JSON.stringify(window.__propsEv); })()" },
+  { "shot": "textures" }
+]

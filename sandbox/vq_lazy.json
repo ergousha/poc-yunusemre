@@ -1,0 +1,10 @@
+[
+  { "eval": "import('/sandbox/vq_compare.js').then((m) => m.lazyCheck('emberfall')).then((r) => JSON.stringify(r))" },
+  { "shot": "01_emberfall" },
+  { "goto": "game.html?campaign=ferrymans-lantern&autostart=1&new=1" },
+  { "eval": "import('/sandbox/vq_compare.js').then((m) => m.lazyCheck('ferrymans-lantern')).then((r) => JSON.stringify(r))" },
+  { "shot": "02_ferrymans_lantern" },
+  { "goto": "game.html?level=cinderwatch-pass&autostart=1" },
+  { "eval": "import('/sandbox/vq_compare.js').then((m) => m.lazyCheck('cinderwatch-pass')).then((r) => JSON.stringify(r))" },
+  { "shot": "03_cinderwatch_pass" }
+]

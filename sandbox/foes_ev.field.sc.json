@@ -1,0 +1,22 @@
+[
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldReady()).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('beach', { bot: 'careful', seed: 1 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('beach', { bot: 'careful', seed: 2 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('beach', { bot: 'careful', seed: 3 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('beach', { bot: 'careless', seed: 1 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('beach', { bot: 'careless', seed: 2 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('beach', { bot: 'careless', seed: 3 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('check', { bot: 'careful', seed: 1 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('check', { bot: 'careful', seed: 2 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('check', { bot: 'careful', seed: 3 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('check', { bot: 'careless', seed: 1 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('check', { bot: 'careless', seed: 2 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('check', { bot: 'careless', seed: 3 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('quay', { bot: 'careful', seed: 1 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('quay', { bot: 'careful', seed: 2 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('quay', { bot: 'careful', seed: 3 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('quay', { bot: 'careless', seed: 1 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('quay', { bot: 'careless', seed: 2 })).then((r) => JSON.stringify(r))" },
+  { "eval": "import('/sandbox/foes_ev_field.js').then((m) => m.fieldProbe('quay', { bot: 'careless', seed: 3 })).then((r) => JSON.stringify(r))" },
+  { "eval": "JSON.stringify(window.__game.combat.stats().programs)" }
+]

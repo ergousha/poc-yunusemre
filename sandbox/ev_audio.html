@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Luminati sandbox — The Bells of Evermere audio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #0b0d14; --panel: rgba(18, 16, 26, 0.92); --line: rgba(201, 164, 92, 0.45); --gold: #e9c77e;
+    --text: #f1e4c6; --muted: #a99d84; --ok: #a8e07a; --bad: #ff8a70;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 Georgia, serif; }
+  body { padding: 12px 16px 40px; }
+  h1 { font-size: 18px; margin: 0 0 2px; color: var(--gold); font-weight: 600; letter-spacing: 0.04em; }
+  h2 { font-size: 12px; margin: 14px 0 6px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  p { margin: 4px 0; max-width: 1100px; }
+  .muted { color: var(--muted); }
+  #status { font: 12px Consolas, monospace; color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
+  button {
+    font: 12px Georgia, serif; color: var(--text); background: rgba(40, 34, 52, 0.95); border: 1px solid rgba(201, 164, 92, 0.55);
+    border-radius: 2px; padding: 2px 7px; cursor: pointer;
+  }
+  button:hover { background: rgba(70, 58, 84, 0.95); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; font: 11.5px Consolas, monospace; white-space: nowrap; }
+  th, td { padding: 2px 6px; border-bottom: 1px solid rgba(201, 164, 92, 0.14); text-align: right; }
+  th { color: var(--gold); font-weight: 600; background: #14121c; }
+  td.name, th.name { text-align: left; }
+  .bad { color: var(--bad); }
+  .ok { color: var(--ok); }
+  pre.block { font: 11.5px/1.35 Consolas, monospace; white-space: pre-wrap; color: #d9d0ba; margin: 0; }
+</style>
+</head>
+<body>
+<h1>The Bells of Evermere — the bells, the score, the sounds, the ambience</h1>
+<p class="muted">Nine tracks (one loop of every section), 28 sound effects, the surf / howl / ice layers and the frozen year's director
+  (EVERMERE_CAMPAIGN.md §6.8), rendered offline with the game's audio settings and measured against "Emberfall Evening", the combat tracks
+  and sounds: loudness (BS.1770), true peak, the low end and the centroid, the lead against the rest (two stems), through a 200 Hz
+  highpass (small speakers), the voices and nodes a section keeps alive, the renders (bytes, blocks, notes missed), the stop probe, the bells'
+  tails, nodes per play. <code>?only=cost</code>: the render-time gates (run alone); <code>?only=music|sfx|amb</code> one part.
+  Buttons play the real <code>AudioSystem</code> (the first click unlocks audio). Nobody has listened: judged by numbers.
+  Headless checks read <code>window.__eva</code>.</p>
+<div id="status">analysing…</div>
+
+<h2>Listen (live)</h2>
+<div class="bar" id="musicBar"></div>
+<div class="bar" id="sfxBar"></div>
+<div class="bar" id="ambBar"></div>
+
+<h2>Music</h2>
+<div class="tablewrap card"><table id="music"></table></div>
+
+<h2>Sound effects</h2>
+<div class="tablewrap card"><table id="sfx"></table></div>
+
+<h2>Ambience</h2>
+<div class="tablewrap card"><table id="amb"></table></div>
+
+<h2>Checks</h2>
+<div class="card"><pre class="block" id="checks">…</pre></div>
+
+<span id="ev-qa" hidden></span>
+<script type="module" src="./ev_audio.js"></script>
+</body>
+</html>

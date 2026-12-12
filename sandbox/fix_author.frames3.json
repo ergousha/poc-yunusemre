@@ -1,0 +1,17 @@
+[
+  { "eval": "import('/sandbox/vanquish_story.js').then(() => window.VQ.ready())" },
+  { "eval": "VQ.skip().then(() => { VQ.game().combat.god(true); VQ.game().combat.freezeAI(true); return 'ok'; })" },
+  { "eval": "(async () => { const g = VQ.game(); g.teleport(48, 115.5); await VQ.sleep(400); g.teleport(48, 113); VQ.check(await VQ.until(() => /ev_wave_1$/.test(VQ.game().story.info().running), 6000), 'wave 1: its cutscene did not start'); await VQ.sleep(1500); return JSON.stringify({ cam: VQ.game().state().camera }); })()" },
+  { "shot": "w1a_canyon_floor" },
+  { "eval": "(async () => { VQ.check(await VQ.until(() => VQ.dialog(), 8000), 'wave 1: no line within 8 s of its cutscene'); await VQ.sleep(900); return JSON.stringify({ foes: VQ.foesOf(VQ.WAVES[1]).length, cam: VQ.game().state().camera }); })()" },
+  { "shot": "w1b_brannoc_holds_the_line" },
+  { "eval": "VQ.talkThrough().then(() => VQ.idle()).then(() => VQ.killGroups(VQ.WAVES[1]))" },
+  { "eval": "(async () => { const g = VQ.game(); for (const n of [2, 3, 4, 5]) g.story.set('wave-' + n, 1); await VQ.sleep(600); await VQ.killGroups([...VQ.WAVES[2], ...VQ.WAVES[3], ...VQ.WAVES[4], ...VQ.WAVES[5]]); g.teleport(48, 35.2); await VQ.sleep(400); g.teleport(48, 33); VQ.check(await VQ.until(() => /ev_wave_6$/.test(VQ.game().story.info().running), 6000), 'wave 6: its cutscene did not start'); await VQ.sleep(1600); return JSON.stringify({ cam: VQ.game().state().camera }); })()" },
+  { "shot": "w6a_down_into_the_vents" },
+  { "eval": "VQ.sleep(2200).then(() => JSON.stringify({ cam: VQ.game().state().camera }))" },
+  { "shot": "w6b_the_imps" },
+  { "eval": "(async () => { VQ.check(await VQ.until(() => VQ.dialog(), 8000), 'wave 6: no line within 8 s of its cutscene'); await VQ.sleep(900); return JSON.stringify({ foes: VQ.foesOf(VQ.WAVES[6]).length, speaker: VQ.dialog()?.speaker, cam: VQ.game().state().camera }); })()" },
+  { "shot": "w6c_seraphine" },
+  { "eval": "VQ.next('Brannoc')" },
+  { "shot": "w6d_brannoc" }
+]

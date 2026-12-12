@@ -1,0 +1,20 @@
+[
+  { "eval": "(async () => { const GOV = (await import('/sandbox/governor_check.js')).default; return GOV.ready(); })()" },
+  { "eval": "window.GOV.api()" },
+  { "shot": "start" },
+  { "eval": "window.GOV.tour(0)" },
+  { "eval": "window.GOV.tour(3)" },
+  { "shot": "toured" },
+  { "eval": "window.GOV.overload(12)" },
+  { "eval": "window.GOV.overload(20)" },
+  { "eval": "window.GOV.cpu(25)" },
+  { "eval": "window.GOV.cadence(2)" },
+  { "eval": "window.GOV.trace('tour+0')" },
+  { "eval": "window.GOV.trace('tour+3')" },
+  { "eval": "window.GOV.trace('overload+12')" },
+  { "eval": "window.GOV.trace('overload+20')" },
+  { "eval": "window.GOV.trace('cpu+25')" },
+  { "eval": "window.GOV.trace('cadence/2')" },
+  { "eval": "(() => { const G = window.__game, s = G.state(); return JSON.stringify({ scale: G.engine.renderScale, gpuMs: s.gpuMs, frameMs: G.game.resolution.frameMs, programs: G.engine.renderer.info.programs.length, drawCalls: s.drawCalls }); })()" },
+  { "shot": "end" }
+]

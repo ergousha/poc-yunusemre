@@ -1,0 +1,8 @@
+[
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); await m.campaignSetup(); return m.checkLegendCampaign(); })()"},
+  {"shot": "legend_folded"},
+  {"press": "KeyH"},
+  {"wait": 600},
+  {"eval": "(async () => { const m = await import('/sandbox/fix_director.js'); return m.checkLegendOpened(); })()"},
+  {"shot": "legend_open"}
+]
