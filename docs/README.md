@@ -176,6 +176,10 @@ describes the code.
   (*level*, *emitter*, *light*, *marker*…) and the combat terms (hit-stop, telegraph, attack token…).
 - **`assets/screenshots/`** — 35 curated JPEG captures used by the docs (game, combat, editor,
   sandboxes).
+- **game/** — full game design documents built on top of the `poc-yunusemre` PoC and Luminati engine
+  - [README.md](game/README.md) — index of the full game's GDD and scenario documents.
+  - [tasavvuf_oyun_tasarim_sablonu.md](game/tasavvuf_oyun_tasarim_sablonu.md) — Master Game Design Document (GDD v0.5): spiritual vision, ontological 4-layer architecture, scoreless tezkiye system, 4 Kapı 40 Makam structure, and Luminati engine modules.
+  - [scenarios/salik_senaryo_bolum0_ve_amaki_hayal_sahneleri.md](game/scenarios/salik_senaryo_bolum0_ve_amaki_hayal_sahneleri.md) — Chapter 0 (Prologue) and 3 playable *A'mâk-ı Hayâl*-inspired scenes.
 - **ai/** — for AI agents (and humans who want the fast tour)
   - [AGENT_ONBOARDING.md](ai/AGENT_ONBOARDING.md) — start here: what Luminati is, the 10-minute
     orientation, repository map, golden rules, verification loop, environment and git facts.
